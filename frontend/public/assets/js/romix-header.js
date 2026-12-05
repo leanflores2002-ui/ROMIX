@@ -985,7 +985,8 @@
       index = (nextIndex + messages.length) % messages.length;
       messages.forEach(function (message, messageIndex) {
         var active = messageIndex === index;
-        message.hidden = !active;
+        message.hidden = false;
+        message.classList.toggle("is-active", active);
         message.setAttribute("aria-hidden", active ? "false" : "true");
       });
     }

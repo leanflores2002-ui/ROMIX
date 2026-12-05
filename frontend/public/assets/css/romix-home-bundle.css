@@ -5969,12 +5969,20 @@ header.romix-shared-header .global-search.romix-search-form .romix-search-result
 /* Final announcement alignment: keep both rotating messages vertically
    centered and give the black strip enough room for the full line. */
 .romix-announcement { min-height: 40px; line-height: 1.25; }
-.romix-announcement__messages { display: inline-flex; align-items: center; justify-content: center; min-width: 245px; min-height: 1.25em; }
-.romix-announcement__messages > [hidden] { display: none; }
+.romix-announcement__messages { position: relative; display: grid; min-width: 245px; min-height: 26px; place-items: center; }
+.romix-announcement__message { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; visibility: hidden; transform: translateY(7px); transition: opacity 360ms ease, transform 360ms ease, visibility 360ms ease; white-space: nowrap; }
+.romix-announcement__message.is-active { opacity: 1; visibility: visible; transform: translateY(0); }
+.romix-announcement__message[hidden] { display: inline-flex; }
+.romix-announcement__message .romix-announcement__icon { width: 26px; height: 26px; flex: 0 0 auto; }
 
 @media (max-width: 900px) {
   .romix-announcement { min-height: 40px; line-height: 1.25; }
   .romix-announcement__messages { min-width: 0; }
+  .romix-announcement__message { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .romix-announcement__message { transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

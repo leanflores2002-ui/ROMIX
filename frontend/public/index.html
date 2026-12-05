@@ -42,12 +42,16 @@
 <body>
 <!-- ROMIX:SHELL:HEADER:START -->
 <div class="romix-announcement" role="status" aria-live="polite">
-  <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Truck" data-romix-icon-size="sm"></span></span>
   <span class="romix-announcement__messages">
-    <span data-romix-announcement-message>ENV&Iacute;OS Y RETIROS COORDINADOS</span>
-    <span data-romix-announcement-message hidden>CONSULT&Aacute; DISPONIBILIDAD</span>
+    <span class="romix-announcement__message is-active" data-romix-announcement-message aria-hidden="false">
+      <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Truck" data-romix-icon-size="sm"></span></span>
+      <span>ENV&Iacute;OS Y RETIROS COORDINADOS</span>
+    </span>
+    <span class="romix-announcement__message" data-romix-announcement-message aria-hidden="true" hidden>
+      <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Package" data-romix-icon-size="sm"></span></span>
+      <span>CONSULT&Aacute; DISPONIBILIDAD</span>
+    </span>
   </span>
-  <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Package" data-romix-icon-size="sm"></span></span>
 </div>
 <header class="site-header romix-shared-header" data-romix-shell="header-v1">
   <div class="container header-row">
@@ -327,7 +331,7 @@
   <script src="assets/js/romix-pricing.js?v=26"></script>
   <script src="assets/js/products-store.js?v=22"></script>
   <script src="assets/js/catalog-relevance-order.js?v=19"></script>
-  <script src="assets/js/romix-header.js?v=24"></script>
+  <script src="assets/js/romix-header.js?v=25"></script>
   <script>
     const imageUtils = window.romixImageUtils || {};
     const pricing = window.romixPricing || {};

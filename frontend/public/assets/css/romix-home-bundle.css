@@ -718,6 +718,14 @@ h1, h2, .sec-title, .catalog-heading, .cart-title, .product-title {
   .video-hero__progress.is-running .video-hero__progress-item.is-active span { animation: none; width: 100%; }
 }
 
+/* Desktop banners use their native wide proportion so artwork and campaign
+   copy stay fully visible instead of being cropped by object-fit: cover. */
+@media (min-width: 601px) {
+  .home .unified-hero { height: clamp(360px, 34.37vw, 653px); min-height: 0; }
+  .video-hero__slide picture img,
+  .video-hero__slide--video .video-hero__video { object-fit: contain; background: #131317; }
+}
+
 /*
  * ROMIX Minimal Storefront Theme
  * Visual layer only: preserves existing DOM hooks and JavaScript behavior.

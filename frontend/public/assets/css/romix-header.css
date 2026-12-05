@@ -4018,6 +4018,17 @@ header.romix-shared-header .global-search.romix-search-form .romix-search-result
   }
 }
 
+/* Final announcement alignment: keep both rotating messages vertically
+   centered and give the black strip enough room for the full line. */
+.romix-announcement { min-height: 40px; line-height: 1.25; }
+.romix-announcement__messages { display: inline-flex; align-items: center; justify-content: center; min-width: 245px; min-height: 1.25em; }
+.romix-announcement__messages > [hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .romix-announcement { min-height: 40px; line-height: 1.25; }
+  .romix-announcement__messages { min-width: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .romix-search-product__media img {
     transition: none;

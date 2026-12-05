@@ -652,6 +652,31 @@ h1, h2, .sec-title, .catalog-heading, .cart-title, .product-title {
 
 .home :is(.main-hero-carousel__arrow, .main-hero-carousel__dot):focus-visible { outline: 3px solid var(--romix-pink); outline-offset: 2px; }
 
+/* Current home direction: concise actions, a shorter mobile hero and compact
+   category shortcuts that remain swipeable without changing their links. */
+.video-hero__actions { gap: 10px; }
+.video-hero__explore, .video-hero__catalog { min-width: 148px; }
+.video-hero__toggle { width: 38px; height: 38px; padding: 8px; border-color: rgba(255,255,255,.68); background: rgba(0,0,0,.38); }
+.video-hero__toggle .video-icon { width: 18px; height: 18px; }
+.home .quick-category-section .categories-grid { grid-template-columns: repeat(5, minmax(90px, 100px)); justify-content: center; gap: 14px; }
+.home .quick-category-section .category-thumb { width: 96px; height: 96px; aspect-ratio: 1; background: #f7f7f7; }
+.home .quick-category-section .category-item span { font-size: 14px; }
+.home .main-hero-carousel__toggle { width: 38px; height: 38px; min-height: 38px; background: rgba(19,19,23,.52); border-color: rgba(255,255,255,.68); }
+
+@media (max-width: 600px) {
+  .home .video-hero { height: clamp(420px, 74svh, 620px); }
+  .video-hero__actions { width: 100%; max-width: 350px; }
+  .video-hero__explore, .video-hero__catalog { flex: 1 1 0; min-width: 0; padding-inline: 12px; font-size: 11px; }
+  .home .quick-category-section .categories-grid { width: calc(100% + 16px); grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 96px; justify-content: start; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 2px 16px 10px 0; margin: 0; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .home .quick-category-section .categories-grid::-webkit-scrollbar { display: none; }
+  .home .quick-category-section .category-item { scroll-snap-align: start; }
+}
+
+@media (max-width: 380px) {
+  .video-hero__actions { flex-direction: column; align-items: stretch; }
+  .video-hero__explore, .video-hero__catalog { width: 100%; flex-basis: auto; }
+}
+
 /*
  * ROMIX Minimal Storefront Theme
  * Visual layer only: preserves existing DOM hooks and JavaScript behavior.
@@ -5939,6 +5964,17 @@ header.romix-shared-header .global-search.romix-search-form .romix-search-result
     margin: 0;
     padding: 0;
   }
+}
+
+/* Final announcement alignment: keep both rotating messages vertically
+   centered and give the black strip enough room for the full line. */
+.romix-announcement { min-height: 40px; line-height: 1.25; }
+.romix-announcement__messages { display: inline-flex; align-items: center; justify-content: center; min-width: 245px; min-height: 1.25em; }
+.romix-announcement__messages > [hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .romix-announcement { min-height: 40px; line-height: 1.25; }
+  .romix-announcement__messages { min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

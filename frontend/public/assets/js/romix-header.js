@@ -970,7 +970,49 @@
     });
   }
 
+  function initAnnouncementRotation() {
+    var announcement = document.querySelector(".romix-announcement");
+    if (!announcement || announcement.dataset.romixAnnouncementReady === "1") return;
+    var messages = Array.prototype.slice.call(announcement.querySelectorAll("[data-romix-announcement-message]"));
+    if (messages.length < 2) return;
+
+    announcement.dataset.romixAnnouncementReady = "1";
+    var index = 0;
+    var timer = null;
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function render(nextIndex) {
+      index = (nextIndex + messages.length) % messages.length;
+      messages.forEach(function (message, messageIndex) {
+        var active = messageIndex === index;
+        message.hidden = !active;
+        message.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      stop();
+      if (reducedMotion || document.hidden) return;
+      timer = window.setInterval(function () { render(index + 1); }, 4200);
+    }
+
+    render(0);
+    start();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else start();
+    });
+  }
+
   function init() {
+    initAnnouncementRotation();
     var current = getCurrentPage();
     var activeKey = getCurrentNavKey(current);
     var header = document.querySelector("header.site-header.romix-shared-header");

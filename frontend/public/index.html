@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="assets/css/romix-home-bundle.css?v=51" />
   <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2" />
   <link rel="stylesheet" href="assets/css/romix-footer.css?v=23" />
-  <script defer src="/assets/js/home-video.js?v=2"></script>
+  <script defer src="/assets/js/home-video.js?v=3"></script>
   <script defer src="/assets/js/romix-analytics.js?v=3"></script>
 </head>
 <body>
@@ -127,25 +127,64 @@
 
 
   <main class="home">
-    <section class="video-hero" data-home-video aria-labelledby="video-hero-title">
-      <picture class="video-hero__poster">
-        <source media="(max-width: 960px)" srcset="videos/romix-principal-mobile-poster.webp?v=2" />
-        <img src="videos/romix-principal-poster.webp?v=2" alt="Atletas entrenando en un gimnasio con indumentaria deportiva ROMIX" width="1600" height="556" fetchpriority="high" loading="eager" decoding="async" />
-      </picture>
-      <video class="video-hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1600" height="556" data-desktop-src="videos/romix-principal.mp4?v=2" data-mobile-src="videos/romix-principal-mobile.mp4?v=2" data-desktop-poster="videos/romix-principal-poster.webp?v=2" data-mobile-poster="videos/romix-principal-mobile-poster.webp?v=2"></video>
-      <div class="video-hero__copy">
-        <h1 id="video-hero-title">NO PARES DE MOVERTE</h1>
-        <p>Ropa deportiva y urbana para entrenar y para todos los d&iacute;as.</p>
-        <div class="video-hero__actions" aria-label="Acciones principales">
-          <a class="video-hero__explore" href="/mujer/">COMPRAR MUJER</a>
-          <a class="video-hero__catalog" href="/hombre/">COMPRAR HOMBRE</a>
-        </div>
+    <section class="video-hero unified-hero" data-home-video aria-labelledby="video-hero-title">
+      <div class="video-hero__viewport" data-hero-viewport>
+        <article class="video-hero__slide video-hero__slide--video is-active" data-hero-slide data-hero-kind="video" aria-hidden="false">
+          <picture class="video-hero__poster">
+            <source media="(max-width: 960px)" srcset="videos/romix-principal-mobile-poster.webp?v=2" />
+            <img src="videos/romix-principal-poster.webp?v=2" alt="Atletas entrenando en un gimnasio con indumentaria deportiva ROMIX" width="1600" height="556" fetchpriority="high" loading="eager" decoding="async" />
+          </picture>
+          <video class="video-hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1600" height="556" data-desktop-src="videos/romix-principal.mp4?v=2" data-mobile-src="videos/romix-principal-mobile.mp4?v=2" data-desktop-poster="videos/romix-principal-poster.webp?v=2" data-mobile-poster="videos/romix-principal-mobile-poster.webp?v=2"></video>
+          <div class="video-hero__copy">
+            <h1 id="video-hero-title">NO PARES DE MOVERTE</h1>
+            <p>Ropa deportiva y urbana para entrenar y para todos los d&iacute;as.</p>
+            <div class="video-hero__actions" aria-label="Acciones principales">
+              <a class="video-hero__explore" href="/mujer/">COMPRAR MUJER</a>
+              <a class="video-hero__catalog" href="/hombre/">COMPRAR HOMBRE</a>
+            </div>
+          </div>
+        </article>
+        <article class="video-hero__slide video-hero__slide--lycra" data-hero-slide aria-hidden="true">
+          <a class="video-hero__slide-link" href="catalogo.html?q=lycra" aria-label="Ver todos los productos de lycra">
+            <picture>
+              <source media="(max-width: 760px)" srcset="images/optimized/banners/banner-lycra-mobile-480.webp 480w, images/optimized/banners/banner-lycra-mobile-768.webp 768w" sizes="100vw" type="image/webp" />
+              <source srcset="images/optimized/banners/banner-lycra-960.webp 960w, images/optimized/banners/banner-lycra-1440.webp 1440w, images/optimized/banners/banner-lycra-1920.webp 1920w" sizes="100vw" type="image/webp" />
+              <img src="images/optimized/banners/banner-lycra-1440.webp" alt="Outlet ROMIX - productos de lycra" width="1900" height="653" loading="lazy" decoding="async" sizes="100vw" />
+            </picture>
+          </a>
+        </article>
+        <article class="video-hero__slide video-hero__slide--kids" data-hero-slide aria-hidden="true">
+          <a class="video-hero__slide-link" href="/ninos/" aria-label="Ver todos los productos para ni&ntilde;os">
+            <picture>
+              <source media="(max-width: 760px)" srcset="images/optimized/banners/banner-3-mobile-480.webp 480w, images/optimized/banners/banner-3-mobile-768.webp 768w" sizes="100vw" type="image/webp" />
+              <source srcset="images/optimized/banners/banner-3-960.webp 960w, images/optimized/banners/banner-3-1440.webp 1440w, images/optimized/banners/banner-3-1920.webp 1920w" sizes="100vw" type="image/webp" />
+              <img src="images/optimized/banners/banner-3-1440.webp" alt="Coleccion infantil ROMIX" width="2139" height="735" loading="lazy" decoding="async" sizes="100vw" />
+            </picture>
+          </a>
+        </article>
+        <article class="video-hero__slide video-hero__slide--offers" data-hero-slide aria-hidden="true">
+          <a class="video-hero__slide-link" href="catalogo.html?q=oferta" aria-label="Ver todos los productos en oferta">
+            <picture>
+              <source media="(max-width: 760px)" srcset="images/optimized/banners/banner-ofertas-mobile-480.webp 480w, images/optimized/banners/banner-ofertas-mobile-768.webp 768w" sizes="100vw" type="image/webp" />
+              <source srcset="images/optimized/banners/banner-ofertas-960.webp 960w, images/optimized/banners/banner-ofertas-1440.webp 1440w, images/optimized/banners/banner-ofertas-1920.webp 1920w" sizes="100vw" type="image/webp" />
+              <img src="images/optimized/banners/banner-ofertas-1440.webp" alt="Liquidaci&oacute;n final de temporada ROMIX - productos seleccionados en oferta" width="1900" height="635" loading="lazy" decoding="async" sizes="100vw" />
+            </picture>
+          </a>
+        </article>
+
+        <button class="romix-icon-btn video-hero__arrow video-hero__arrow--prev" type="button" data-hero-prev aria-label="Anuncio anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button class="romix-icon-btn video-hero__arrow video-hero__arrow--next" type="button" data-hero-next aria-label="Anuncio siguiente">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <div class="video-hero__progress" data-hero-progress aria-label="Progreso de anuncios"></div>
+        <button class="video-hero__toggle" type="button" data-video-toggle data-playing="false" aria-label="Reproducir anuncios" hidden>
+          <span class="sr-only">Reproducir anuncios</span>
+          <svg class="video-icon video-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" /></svg>
+          <svg class="video-icon video-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" /></svg>
+        </button>
       </div>
-      <button class="video-hero__toggle" type="button" data-video-toggle data-playing="false" aria-label="Reproducir video" hidden>
-        <span class="sr-only">Reproducir video</span>
-        <svg class="video-icon video-icon--play" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" /></svg>
-        <svg class="video-icon video-icon--pause" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" /></svg>
-      </button>
     </section>
 
     <section class="categories-section surface-section quick-category-section" aria-labelledby="category-title">
@@ -200,7 +239,7 @@
       <p class="products-hint" id="productsHint" aria-live="polite">Deslizá o usá las flechas para ver más productos</p>
     </section>
 
-    <section class="main-hero-carousel home-campaigns" aria-label="Campa&ntilde;as ROMIX">
+    <section class="main-hero-carousel home-campaigns" aria-label="Campa&ntilde;as ROMIX" aria-hidden="true" hidden>
       <div class="main-hero-carousel__viewport" id="mainImageCarousel">
         <div class="main-hero-carousel__track">
           <figure class="main-hero-carousel__slide main-hero-carousel__slide--lycra is-active">
@@ -938,7 +977,7 @@
 
     (function initHeroCarousel() {
       const carousel = document.getElementById("mainImageCarousel");
-      if (!carousel) return;
+      if (!carousel || carousel.closest("[hidden]")) return;
 
       const heroSection = carousel.closest(".main-hero-carousel");
       const slides = Array.from(carousel.querySelectorAll(".main-hero-carousel__slide"));

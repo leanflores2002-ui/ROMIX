@@ -1092,7 +1092,7 @@
 .romix-product-card .related-products__image-wrap > img,
 .romix-product-card .related-products__image {
   object-fit: cover;
-  object-position: center;
+  object-position: center bottom;
 }
 
 .romix-product-card .product-body,
@@ -1585,5 +1585,348 @@
 @media (max-width: 640px) {
   .product-detail-page .related-products__list {
     column-gap: 8px;
+  }
+}
+
+/* Latest shared card reference: a square editorial image, a generous variant
+   strip and compact size-price pills. This is intentionally shared by catalog,
+   home and related-product cards; badge markup and labels remain untouched. */
+.romix-product-card,
+.product-card.romix-product-card,
+.home .romix-product-card,
+.related-products__card.romix-product-card {
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(31, 29, 35, .08);
+}
+
+.romix-product-card .product-thumb,
+.romix-product-card .related-products__image-wrap {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  border-radius: 18px 18px 0 0;
+  background: #f7f6f7;
+}
+
+.romix-product-card .product-thumb picture,
+.romix-product-card .product-thumb picture img,
+.romix-product-card .product-thumb > img,
+.romix-product-card .related-products__image-wrap > img,
+.romix-product-card .related-products__image {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.romix-product-card .product-thumb picture img,
+.romix-product-card .product-thumb > img,
+.romix-product-card .related-products__image-wrap > img,
+.romix-product-card .related-products__image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.romix-product-card .product-body,
+.romix-product-card .related-products__content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 20px 22px;
+}
+
+.romix-product-card .product-variant-thumbs,
+.romix-product-card .related-products__thumbs {
+  display: flex !important;
+  flex: 0 0 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 18px;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.romix-product-card .product-variant-thumbs::-webkit-scrollbar,
+.romix-product-card .related-products__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.romix-product-card .product-variant-thumb,
+.romix-product-card .related-products__thumb,
+.romix-product-card .product-variant-more,
+.romix-product-card .related-products__more {
+  flex: 0 0 calc((100% - 36px) / 4);
+  width: calc((100% - 36px) / 4);
+  min-width: calc((100% - 36px) / 4);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+}
+
+.romix-product-card .product-variant-thumb,
+.romix-product-card .related-products__thumb {
+  border: 3px solid #e2e0e5;
+}
+
+.romix-product-card .product-variant-more,
+.romix-product-card .related-products__more {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #e2e0e5;
+  color: var(--romix-ink);
+  background: #fff;
+  font-size: clamp(18px, 1.6vw, 28px);
+}
+
+.romix-product-card .product-name,
+.romix-product-card .related-products__name {
+  min-height: 0;
+  margin: 0 0 10px;
+  color: #17181c;
+  font-size: clamp(17px, 1.35vw, 25px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+
+.romix-product-card .price-row,
+.romix-product-card .related-products__footer {
+  margin: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
+.romix-product-card .romix-price-primary {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.romix-product-card .romix-price-prefix {
+  display: none;
+}
+
+.romix-product-card .product-price,
+.romix-product-card .related-products__price,
+.romix-product-card .romix-price-current {
+  color: #17181c;
+  font-size: clamp(24px, 2.1vw, 36px);
+  font-weight: 850;
+  letter-spacing: -.025em;
+  line-height: 1.05;
+}
+
+.romix-product-card .romix-price-size-groups {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto 2px minmax(0, 1fr);
+  align-items: stretch;
+  column-gap: 14px;
+  margin-top: 18px;
+}
+
+.romix-product-card .romix-price-size-groups__icon {
+  display: inline-flex;
+  width: clamp(28px, 2.2vw, 38px);
+  height: clamp(28px, 2.2vw, 38px);
+  align-items: center;
+  justify-content: center;
+  color: #68707b;
+}
+
+.romix-product-card .romix-price-size-groups__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.romix-product-card .romix-price-size-groups__divider {
+  width: 2px;
+  min-height: 42px;
+  border-radius: 999px;
+  background: #e0e1e4;
+}
+
+.romix-product-card .romix-price-size-groups__text {
+  min-width: 0;
+  color: #626873;
+  font-size: clamp(12px, 1.05vw, 18px);
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.romix-product-card .product-color-count {
+  min-height: 0;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #dedde2;
+  color: #545a63;
+  font-size: clamp(12px, 1vw, 16px);
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.romix-product-card .romix-price-display--sale .romix-price-current {
+  color: #e5242a;
+}
+
+@media (max-width: 640px) {
+  .romix-product-card,
+  .product-card.romix-product-card,
+  .home .romix-product-card,
+  .related-products__card.romix-product-card {
+    border-radius: 14px;
+  }
+
+  .romix-product-card .product-thumb,
+  .romix-product-card .related-products__image-wrap {
+    border-radius: 14px 14px 0 0;
+  }
+
+  .romix-product-card .product-body,
+  .romix-product-card .related-products__content {
+    padding: 0 12px 16px;
+  }
+
+  .romix-product-card .product-variant-thumbs,
+  .romix-product-card .related-products__thumbs {
+    gap: 8px;
+    margin: 12px 0 13px;
+  }
+
+  .romix-product-card .product-variant-thumb,
+  .romix-product-card .related-products__thumb,
+  .romix-product-card .product-variant-more,
+  .romix-product-card .related-products__more {
+    flex-basis: calc((100% - 24px) / 4);
+    width: calc((100% - 24px) / 4);
+    min-width: calc((100% - 24px) / 4);
+    border-radius: 11px;
+  }
+
+  .romix-product-card .product-variant-thumb,
+  .romix-product-card .related-products__thumb {
+    border-width: 2px;
+  }
+
+  .romix-product-card .product-name,
+  .romix-product-card .related-products__name {
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.18;
+  }
+
+  .romix-product-card .product-price,
+  .romix-product-card .related-products__price,
+  .romix-product-card .romix-price-current {
+    font-size: 24px;
+  }
+
+  .romix-product-card .romix-price-size-groups {
+    column-gap: 9px;
+    margin-top: 12px;
+  }
+
+  .romix-product-card .romix-price-size-groups__icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .romix-product-card .romix-price-size-groups__divider {
+    min-height: 34px;
+  }
+
+  .romix-product-card .romix-price-size-groups__text {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .romix-product-card .product-color-count {
+    margin-top: 12px;
+    padding-top: 11px;
+    font-size: 12px;
+  }
+}
+
+/* The home bundle has legacy, more-specific selectors for its horizontal
+   product rail. Keep that rail on the same shared card contract as catalogs. */
+.home .products-row .romix-product-card {
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(31, 29, 35, .08);
+}
+
+.home .products-row .romix-product-card .product-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  border-radius: 18px 18px 0 0;
+}
+
+.home .products-row .romix-product-card .product-body {
+  gap: 0;
+  padding: 0 20px 22px;
+}
+
+.home .products-row .romix-product-card .product-variant-thumbs {
+  gap: 12px;
+  margin: 18px 0;
+}
+
+@media (max-width: 640px) {
+  .home .products-row .romix-product-card {
+    border-radius: 14px;
+  }
+
+  .home .products-row .romix-product-card .product-thumb {
+    border-radius: 14px 14px 0 0;
+  }
+
+  .home .products-row .romix-product-card .product-body {
+    padding: 0 12px 16px;
+  }
+
+  .home .products-row .romix-product-card .product-variant-thumbs {
+    gap: 8px;
+    margin: 12px 0 13px;
+  }
+}
+
+/* The catalog card keeps only the size-price sentence. Color availability is
+   intentionally omitted here, while the full product detail still exposes it. */
+.romix-product-card .product-color-count {
+  display: none !important;
+}
+
+.romix-product-card .romix-price-size-groups {
+  display: block;
+  margin-top: 14px;
+}
+
+.romix-product-card .romix-price-size-groups__icon,
+.romix-product-card .romix-price-size-groups__divider {
+  display: none;
+}
+
+.romix-product-card .romix-price-size-groups__text {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .romix-product-card .romix-price-size-groups {
+    margin-top: 10px;
   }
 }

@@ -226,10 +226,27 @@
       current.parentElement?.insertBefore(prefix, current);
     }
     if (values.length > 1) {
+      const groups = document.createElement("div");
+      groups.className = "romix-price-size-groups";
+      groups.setAttribute("aria-label", "Precios por talle");
+
+      const icon = document.createElement("span");
+      icon.className = "romix-price-size-groups__icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" focusable=\"false\"><path d=\"m3.5 11.5 8-8H19a2 2 0 0 1 2 2V12l-8 8-9.5-8.5Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><circle cx=\"16.5\" cy=\"7.5\" r=\"1.2\" fill=\"currentColor\"/></svg>";
+      groups.appendChild(icon);
+
+      const divider = document.createElement("span");
+      divider.className = "romix-price-size-groups__divider";
+      divider.setAttribute("aria-hidden", "true");
+      groups.appendChild(divider);
+
       const note = document.createElement("span");
-      note.className = "romix-price-range-note";
+      note.className = "romix-price-size-groups__text";
       note.textContent = entries.map((entry) => `${entry.label}: ${formatPrice(entry.value)}`).join(" · ");
-      root.appendChild(note);
+      groups.appendChild(note);
+
+      root.appendChild(groups);
     }
     return root;
   }

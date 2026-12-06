@@ -47,7 +47,7 @@
   <link rel="preload" as="fetch" href="assets/data/products.json" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=23" />
-  <link rel="stylesheet" href="assets/css/romix-catalog-pages.css?v=39" />
+  <link rel="stylesheet" href="assets/css/romix-catalog-pages.css?v=42" />
   <link rel="icon" href="images/branding/romix-logo-icon.webp" type="image/webp" sizes="180x180" />
   <link rel="apple-touch-icon" href="images/branding/romix-logo-icon.webp" sizes="180x180" />
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
@@ -187,7 +187,7 @@
             <h2 class="filters-title">Filtros</h2>
             <span class="filters-line" aria-hidden="true"></span>
           </div>
-          <button id="clear-filters" type="button" class="filters-clear romix-btn romix-btn--ghost">Eliminar todo</button>
+          <button id="clear-filters" type="button" class="filters-clear romix-btn romix-btn--ghost">Limpiar filtros</button>
           <button id="close-filters" type="button" class="sidebar-close" aria-label="Cerrar filtros">
             <span data-romix-icon="X" data-romix-icon-size="sm"></span>
             Cerrar
@@ -247,6 +247,10 @@
             <span class="filter-price-range__dash" aria-hidden="true">&mdash;</span>
             <label for="price-max"><span>Precio m&aacute;ximo</span><input id="price-max" type="number" min="0" inputmode="numeric" placeholder="$ m&aacute;ximo" /></label>
             <button id="apply-price-filter" type="button" class="romix-btn romix-btn--secondary romix-btn--sm">Aplicar</button>
+          </div>
+          <div class="price-range-slider" aria-label="Rango de precios">
+            <input id="price-range-min" type="range" min="0" max="100000" value="0" step="100" aria-label="Precio mínimo" />
+            <input id="price-range-max" type="range" min="0" max="100000" value="100000" step="100" aria-label="Precio máximo" />
           </div>
           <p id="price-filter-error" class="filter-helper" role="alert" hidden>El m&aacute;ximo debe ser mayor o igual al m&iacute;nimo.</p>
         </section>
@@ -1931,7 +1935,7 @@
   <script src="assets/js/romix-pricing.js?v=28" defer></script>
   <script src="assets/js/products-store.js?v=22" defer></script>
   <script src="assets/js/catalog-relevance-order.js?v=19" defer></script>
-  <script src="assets/js/romix-catalog-pages.js?v=39" defer></script>
+  <script src="assets/js/romix-catalog-pages.js?v=42" defer></script>
   <script src="assets/js/romix-header.js?v=25" defer></script>
   <romix-toast></romix-toast>
   <script type="module" src="assets/js/ts/main.js?v=19"></script>

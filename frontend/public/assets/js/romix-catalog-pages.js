@@ -1958,7 +1958,7 @@
 
     const hasActiveFilters = activeFilters.length > 0;
     exclusiveFilterGroups.forEach(syncExclusiveFilterGroup);
-    if (filtersTitle) filtersTitle.textContent = hasActiveFilters ? "Filtros (" + activeFilters.length + ")" : "Filtros";
+    if (filtersTitle) filtersTitle.textContent = "Filtros";
     title.textContent = "Filtros activos (" + activeFilters.length + ")";
     clear.disabled = !hasActiveFilters;
     bar.hidden = !hasActiveFilters;
@@ -2216,9 +2216,30 @@
   function renderPriceFilters() {
     const minInput = document.getElementById("price-min");
     const maxInput = document.getElementById("price-max");
+    const rangeMin = document.getElementById("price-range-min");
+    const rangeMax = document.getElementById("price-range-max");
     const error = document.getElementById("price-filter-error");
     if (minInput) minInput.value = state.priceMin;
     if (maxInput) maxInput.value = state.priceMax;
+
+    const prices = state.products.map((product) => Number(product.price)).filter((price) => Number.isFinite(price) && price >= 0);
+    const lowerBound = prices.length ? Math.floor(Math.min(...prices) / 100) * 100 : 0;
+    const upperBound = prices.length ? Math.ceil(Math.max(...prices) / 100) * 100 : 100000;
+    const safeUpperBound = upperBound > lowerBound ? upperBound : lowerBound + 100;
+    const selectedMin = state.priceMin === "" ? lowerBound : Math.max(lowerBound, Number(state.priceMin));
+    const selectedMax = state.priceMax === "" ? safeUpperBound : Math.min(safeUpperBound, Number(state.priceMax));
+    if (rangeMin) {
+      rangeMin.min = String(lowerBound);
+      rangeMin.max = String(safeUpperBound);
+      rangeMin.step = "100";
+      rangeMin.value = String(Math.min(selectedMin, selectedMax));
+    }
+    if (rangeMax) {
+      rangeMax.min = String(lowerBound);
+      rangeMax.max = String(safeUpperBound);
+      rangeMax.step = "100";
+      rangeMax.value = String(Math.max(selectedMax, selectedMin));
+    }
     const saleInput = document.querySelector('.filters-sidebar input[data-group="sale"]');
     if (saleInput) {
       saleInput.checked = state.selected.sale.has("1");
@@ -2332,6 +2353,7 @@
 
       label.appendChild(input);
       label.appendChild(text);
+      appendFilterCount(label, count);
       container.appendChild(label);
     });
   }
@@ -2414,6 +2436,20 @@
       return;
     }
 
+    const sizeSource = (state.scope === "catalogo" || state.scope === "novedades")
+      ? state.products.filter((product) => product.section === (Array.from(state.selected.sections)[0] || ""))
+      : state.products;
+    const sizeCounts = new Map();
+    sizeSource.forEach((product) => {
+      const seen = new Set();
+      (Array.isArray(product.sizes) ? product.sizes : []).forEach((entry) => {
+        const size = String(entry?.value || "").trim();
+        if (!size || seen.has(size)) return;
+        seen.add(size);
+        sizeCounts.set(size, (sizeCounts.get(size) || 0) + 1);
+      });
+    });
+
     state.sizeValues.forEach((value, index) => {
       const holder = document.createElement("div");
       holder.className = "size-chip" + (index >= SIZE_BASE.length && !state.showAllSizes ? " is-hidden" : "");
@@ -2427,7 +2463,14 @@
 
       const label = document.createElement("label");
       label.setAttribute("for", input.id);
-      label.textContent = value;
+      const text = document.createElement("span");
+      text.textContent = value;
+      const count = document.createElement("span");
+      count.className = "filter-option-count";
+      count.textContent = "(" + (sizeCounts.get(value) || 0) + ")";
+      count.setAttribute("aria-label", (sizeCounts.get(value) || 0) + " productos");
+      label.appendChild(text);
+      label.appendChild(count);
       setOptionLabel("sizes", value, value);
 
       holder.appendChild(input);
@@ -2554,6 +2597,8 @@
     const applyPrice = document.getElementById("apply-price-filter");
     const minPriceInput = document.getElementById("price-min");
     const maxPriceInput = document.getElementById("price-max");
+    const minPriceRange = document.getElementById("price-range-min");
+    const maxPriceRange = document.getElementById("price-range-max");
     const commitPriceFilter = function () {
       const minRaw = String(minPriceInput && minPriceInput.value || "").trim();
       const maxRaw = String(maxPriceInput && maxPriceInput.value || "").trim();
@@ -2570,6 +2615,27 @@
       applyFilters();
     };
     if (applyPrice) applyPrice.addEventListener("click", commitPriceFilter);
+    const syncPriceInputsFromRange = function () {
+      if (!minPriceRange || !maxPriceRange) return;
+      let min = Number(minPriceRange.value);
+      let max = Number(maxPriceRange.value);
+      if (min > max) {
+        if (this === minPriceRange) min = max;
+        else max = min;
+      }
+      if (minPriceRange) minPriceRange.value = String(min);
+      if (maxPriceRange) maxPriceRange.value = String(max);
+      if (minPriceInput) minPriceInput.value = String(min);
+      if (maxPriceInput) maxPriceInput.value = String(max);
+    };
+    [minPriceRange, maxPriceRange].forEach((range) => {
+      if (!range) return;
+      range.addEventListener("input", syncPriceInputsFromRange);
+      range.addEventListener("change", function () {
+        syncPriceInputsFromRange.call(range);
+        commitPriceFilter();
+      });
+    });
     [minPriceInput, maxPriceInput].forEach((input) => {
       if (!input) return;
       input.addEventListener("keydown", function (event) {

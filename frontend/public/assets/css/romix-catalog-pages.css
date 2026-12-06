@@ -886,3 +886,120 @@ body[data-catalog-scope] select { font: inherit; }
   #color-options { grid-template-columns: repeat(5, minmax(38px, 1fr)); gap: 14px 8px; }
   #color-options .color-dot { width: 38px; height: 38px; flex-basis: 38px; }
 }
+
+/* Compact variant of the shared panel. Keep the controls readable while reducing
+   the vertical footprint, and render named color swatches in two columns. */
+.catalog-layout {
+  grid-template-columns: minmax(280px, 310px) minmax(0, 1fr);
+  gap: 24px;
+}
+.filters-sidebar { padding-right: 8px; }
+.filters-head { min-height: 48px; padding-bottom: 12px; }
+.filters-title { font-size: 25px; }
+.filters-head .filters-clear { font-size: 16px; }
+.filters-group { padding: 16px 0 18px; }
+.filters-group h3,
+.mobile-sort-title { margin-bottom: 12px; font-size: 20px; }
+.filter-list { gap: 6px; }
+.filters-sidebar .filter-option {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  min-height: 26px;
+  gap: 8px;
+  font-size: 16px;
+}
+.filters-sidebar #color-options .filter-option { font-size: 16px; }
+.filters-sidebar .filter-option input {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+}
+.filters-sidebar .filter-option input:checked::after {
+  width: 12px;
+  height: 7px;
+  margin: 5px 0 0 5px;
+  border-width: 2px;
+}
+.filters-sidebar .filter-option-count { font-size: 16px; }
+.filter-more { min-height: 26px; margin: 8px 0 -2px; font-size: 15px; }
+.size-grid { gap: 6px 20px; }
+.filters-sidebar .size-chip label {
+  min-height: 26px;
+  gap: 8px;
+  font-size: 16px;
+}
+.size-chip label::before {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  border-radius: 5px;
+}
+.size-chip input:checked + label::before {
+  box-shadow: inset 0 0 0 5px var(--catalog-pink), inset 0 0 0 7px #fff;
+}
+#color-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  padding: 0;
+}
+#color-options .filter-option {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  justify-content: initial;
+  min-height: 34px;
+  gap: 8px;
+  font-size: 16px;
+}
+#color-options .filter-option > span:last-child {
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: nowrap;
+}
+#color-options .filter-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#color-options .color-dot {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+.filters-sidebar #color-options .color-dot {
+  width: 30px;
+  height: 30px;
+  flex-basis: 30px;
+}
+.filter-price-range { gap: 8px 12px; }
+.filter-price-range label { gap: 5px; font-size: 15px; }
+.filter-price-range input { min-height: 42px; padding: 0 10px; border-radius: 8px; font-size: 16px; }
+.filter-price-range .romix-btn { min-height: 40px; margin-top: 0; padding: 0 16px; border-radius: 8px; font-size: 15px; }
+.price-range-slider { height: 22px; margin: 12px 4px 0; }
+.price-range-slider::before { top: 9px; height: 4px; }
+.price-range-slider input[type="range"] { height: 22px; }
+.price-range-slider input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -9px; border-width: 3px; }
+
+@media (max-width: 1180px) and (min-width: 961px) {
+  .catalog-layout { grid-template-columns: minmax(260px, 290px) minmax(0, 1fr); gap: 18px; }
+}
+@media (max-width: 960px) {
+  .filters-sidebar { padding: 14px 16px 18px; }
+  .filters-head { min-height: 44px; padding-bottom: 10px; }
+  .filters-title { font-size: 24px; }
+  .filters-head .filters-clear { font-size: 15px; }
+  .filters-group { padding: 14px 0 16px; }
+}
+@media (max-width: 640px) {
+  .filters-sidebar .filter-option,
+  .filters-sidebar .size-chip label { font-size: 16px; }
+  .filters-sidebar .filter-option-count { font-size: 15px; }
+  .filters-group h3 { font-size: 19px; }
+  #color-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 12px; }
+  .filters-sidebar #color-options .filter-option { font-size: 16px; }
+  .filters-sidebar #color-options .color-dot { width: 28px; height: 28px; flex-basis: 28px; }
+}

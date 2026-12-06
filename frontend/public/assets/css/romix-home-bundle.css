@@ -741,6 +741,66 @@ h1, h2, .sec-title, .catalog-heading, .cart-title, .product-title {
    removed to keep the banner clean and closer to the reference layout. */
 .video-hero__arrow { display: none; }
 
+/* Campaign copy sits on the artwork's side, with a condensed advertising
+   hierarchy. The heading and supporting copy are one link so the message
+   itself is actionable, while the CTA remains an explicit secondary action. */
+.video-hero__copy-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.video-hero__copy-link:focus-visible {
+  border-radius: 5px;
+  outline: 3px solid var(--romix-pink);
+  outline-offset: 7px;
+}
+.video-hero__copy-link h1,
+.video-hero__copy-link p { cursor: pointer; }
+
+@media (min-width: 601px) {
+  .video-hero__copy {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: clamp(24px, 3.2vw, 64px);
+    width: min(54vw, 780px);
+    max-width: calc(100% - 96px);
+    transform: translateY(-50%);
+  }
+  .video-hero__copy--campaign h1 {
+    max-width: 100%;
+    font-family: "Anton", "Arial Narrow", sans-serif !important;
+    font-size: clamp(56px, 6.4vw, 104px);
+    font-weight: 400;
+    line-height: .93;
+    letter-spacing: .012em;
+  }
+  .video-hero__copy--campaign p { max-width: 650px; }
+}
+
+@media (max-width: 600px) {
+  .video-hero__copy {
+    top: auto;
+    right: 20px;
+    bottom: 32px;
+    left: 20px;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+  .video-hero__copy-link { gap: 10px; }
+  .video-hero__copy--campaign h1 {
+    font-family: "Anton", "Arial Narrow", sans-serif !important;
+    font-size: clamp(42px, 11vw, 64px);
+    line-height: .94;
+  }
+}
+
 /*
  * ROMIX Minimal Storefront Theme
  * Visual layer only: preserves existing DOM hooks and JavaScript behavior.

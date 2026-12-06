@@ -39,9 +39,9 @@
   --romix-warning: #C66C12;
   --romix-danger: #B4233A;
 
-  /* Condensed campaign titles; Manrope stays on body and commerce controls. */
-  --romix-font-heading: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --romix-font-body: "Manrope", system-ui, sans-serif;
+  /* Poppins is the shared ROMIX type system for headings, body and controls. */
+  --romix-font-heading: "Poppins", system-ui, sans-serif;
+  --romix-font-body: "Poppins", system-ui, sans-serif;
   --romix-text-xs: 12px;
   --romix-text-sm: 14px;
   --romix-text-base: 16px;
@@ -104,6 +104,13 @@
   --muted: var(--romix-text-muted);
   --line: var(--romix-border);
   --line-strong: var(--romix-border-strong);
+}
+
+/* Keep every storefront surface on the same Poppins family, including legacy
+   components that still declare their own fallback stack. */
+body,
+body * {
+  font-family: "Poppins", system-ui, sans-serif !important;
 }
 
 /* Opt-in button primitives. Existing classes remain supported by page CSS. */
@@ -2407,7 +2414,7 @@ header.romix-shared-header .mega-panel .mega-panel-link {
   border-radius: 0;
   color: #17151a;
   text-decoration: none;
-  font-family: "Manrope", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
@@ -3671,7 +3678,7 @@ body.romix-cart-drawer-open {
 .romix-cart-drawer__header h2 {
   margin: 0;
   color: var(--romix-ink, #242426);
-  font-family: var(--romix-font-body, Manrope, sans-serif);
+  font-family: var(--romix-font-body, Poppins, sans-serif);
   font-size: 20px;
   font-weight: 800;
   line-height: 1.15;
@@ -4081,7 +4088,7 @@ body.romix-cart-drawer-open {
   border-radius: 0;
   color: var(--romix-ink, #242426);
   background: #fff;
-  font: 600 11px/1.1 var(--romix-font-body, Manrope, sans-serif);
+  font: 600 11px/1.1 var(--romix-font-body, Poppins, sans-serif);
   appearance: none;
 }
 

@@ -10,7 +10,7 @@
   border: 0;
   background: var(--romix-footer-bg);
   color: var(--romix-footer-text);
-  font-family: "Manrope", Arial, sans-serif;
+  font-family: "Poppins", Arial, sans-serif;
 }
 
 .site-footer[data-romix-shell="footer-v1"],

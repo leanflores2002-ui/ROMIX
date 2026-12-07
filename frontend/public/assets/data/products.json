@@ -7146,6 +7146,66 @@
   {
     "section": "hombre",
     "type": "remeras",
+    "name": "Musculosa lycra dry fit hombre",
+    "season": "verano",
+    "featured": true,
+    "featuredBadge": "Nuevo",
+    "image": "images/products/musculosa_lycra_dry_fit_hombre_negro.webp",
+    "price": 8500,
+    "priceByGroup": {
+      "common": 8500,
+      "special": 9000
+    },
+    "specialSizes": [
+      6,
+      7,
+      8
+    ],
+    "colors": [
+      {
+        "name": "Negro",
+        "hex": "#000000",
+        "image": "images/products/musculosa_lycra_dry_fit_hombre_negro.webp"
+      },
+      {
+        "name": "Beige",
+        "hex": "#F5F5DC",
+        "image": "images/products/musculosa_lycra_dry_fit_hombre_beige.webp"
+      },
+      {
+        "name": "Azul",
+        "hex": "#0B1F5B",
+        "image": "images/products/musculosa_lycra_dry_fit_hombre_azul.webp"
+      },
+      {
+        "name": "Verde agua",
+        "hex": "#008000",
+        "image": "images/products/musculosa_lycra_dry_fit_hombre_verde_agua.webp"
+      },
+      {
+        "name": "Chocolate",
+        "hex": "#A52A2A",
+        "image": "images/products/musculosa_lycra_dry_fit_hombre_chocolate.webp"
+      },
+      {
+        "name": "Lila",
+        "hex": "#E6E6FA",
+        "image": "images/products/musculosa_lycra_dry_fit_hombre_lila.webp"
+      }
+    ],
+    "sizes": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  {
+    "section": "hombre",
+    "type": "remeras",
     "name": "Remera algodon moline hombre",
     "season": "verano",
     "image": "images/products/remera_algodon_molino_hombre_gris_oscuro.webp",
@@ -10512,6 +10572,80 @@
       "8"
     ]
   },
+  {
+    "section": "mujer",
+    "type": "palazos",
+    "name": "Palazo poplin cuadrille dama",
+    "season": "verano",
+    "featured": true,
+    "featuredBadge": "Nuevo",
+    "image": "images/products/palazo_poplin_cuadrille_estampado_1.webp",
+    "price": 7000,
+    "priceByGroup": {
+      "common": 7000,
+      "special": 7800,
+      "special2": 8600
+    },
+    "specialSizes": [
+      6,
+      7,
+      8
+    ],
+    "specialSizes2": [
+      9,
+      10
+    ],
+    "colors": [
+      {
+        "name": "Estampado 1",
+        "hex": "#888888",
+        "swatch": "images/products/palazo_poplin_cuadrille_estampado_1.webp",
+        "image": "images/products/palazo_poplin_cuadrille_estampado_1.webp"
+      },
+      {
+        "name": "Estampado 2",
+        "hex": "#888888",
+        "swatch": "images/products/palazo_poplin_cuadrille_estampado_2.webp",
+        "image": "images/products/palazo_poplin_cuadrille_estampado_2.webp"
+      },
+      {
+        "name": "Estampado 3",
+        "hex": "#888888",
+        "swatch": "images/products/palazo_poplin_cuadrille_estampado_3.webp",
+        "image": "images/products/palazo_poplin_cuadrille_estampado_3.webp"
+      },
+      {
+        "name": "Estampado 4",
+        "hex": "#888888",
+        "swatch": "images/products/palazo_poplin_cuadrille_estampado_4.webp",
+        "image": "images/products/palazo_poplin_cuadrille_estampado_4.webp"
+      },
+      {
+        "name": "Estampado 5",
+        "hex": "#888888",
+        "swatch": "images/products/palazo_poplin_cuadrille_estampado_5.webp",
+        "image": "images/products/palazo_poplin_cuadrille_estampado_5.webp"
+      },
+      {
+        "name": "Estampado 6",
+        "hex": "#888888",
+        "swatch": "images/products/palazo_poplin_cuadrille_estampado_6.webp",
+        "image": "images/products/palazo_poplin_cuadrille_estampado_6.webp"
+      }
+    ],
+    "sizes": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ]
+  },
+
   {
     "section": "mujer",
     "type": "accesorios",

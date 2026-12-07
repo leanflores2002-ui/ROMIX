@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/size-guide-drawer.css?v=19">
-  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=39">
+  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=40">
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-header.css?v=32" />
   <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
@@ -1969,8 +1969,8 @@
                   ${primaryImage.webpSrc ? `<source srcset="${srcsetUrl(primaryImage.webpSrc)}" sizes="${PRODUCT_IMAGE_SIZES}" type="image/webp" />` : ''}
                   <img id="main-image" role="button" tabindex="0" aria-haspopup="dialog" src="${primaryImageSrc}" alt="${product.name || 'Producto'}" width="${productImageSize.width}" height="${productImageSize.height}" loading="eager" decoding="async" fetchpriority="high" sizes="${PRODUCT_IMAGE_SIZES}" onerror="this.onerror=null;this.src='${primaryImageFallback}';" />
                 </picture>
-                <button type="button" class="romix-icon-btn zoom-btn" id="zoom-open" aria-label="Acercar imagen" aria-haspopup="dialog">
-                  ${window.romixIcon("Search", { size: "md" })}
+                <button type="button" class="romix-icon-btn zoom-btn" id="zoom-open" aria-label="Ver imagen ampliada" aria-haspopup="dialog">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
               </div>
               <div class="gallery-pager" id="gallery-pager" ${gallery.length > 1 ? '' : 'hidden'} aria-label="Navegación de imágenes">
@@ -2000,10 +2000,10 @@
             </div>
             <div class="info-panel">
               <div>
+                ${badge}
                 <p class="product-context">${['ROMIX', sectionLabel, typeLabel].filter(Boolean).join(' &middot; ')}</p>
                 <div class="title-row">
                   <h1>${product.name || 'Producto'}</h1>
-                  ${badge}
                 </div>
               </div>
               <div class="price-area" id="product-price-display"></div>
@@ -2033,8 +2033,8 @@
                   </div>
                 </div>
                 <div class="purchase-actions" id="purchase-actions">
-                  <button id="btn-add" class="btn primary romix-btn romix-btn--primary romix-btn--lg" type="button">${window.romixIcon("ShoppingCart", { size: "md" })}<span>Agregar al carrito</span></button>
-                  <button id="btn-buy" class="btn outline romix-btn romix-btn--secondary romix-btn--lg product-buy-now" type="button">${window.romixIcon("ShoppingBag", { size: "md" })}<span>Comprar ahora</span></button>
+                  <button id="btn-buy" class="btn primary romix-btn romix-btn--primary romix-btn--lg product-buy-now" type="button">${window.romixIcon("ShoppingCart", { size: "md" })}<span>Comprar ahora</span></button>
+                  <button id="btn-add" class="btn outline romix-btn romix-btn--secondary romix-btn--lg" type="button">${window.romixIcon("ShoppingCart", { size: "md" })}<span>Agregar al carrito</span></button>
                 </div>
               </div>
               <div class="share-panel" id="share-panel">
@@ -2775,8 +2775,9 @@
 
         section.hidden = false;
         setupProductAccordion(section);
-        const firstAccordionItem = accordion.querySelector('.product-accordion__item');
-        if (firstAccordionItem) setAccordionItemState(firstAccordionItem, true);
+        // Keep the information rows collapsed initially, matching the compact
+        // reference layout while preserving independent accordion interaction.
+        accordion.querySelectorAll('.product-accordion__item').forEach(item => setAccordionItemState(item, false));
       }
 
     function setupRelatedProductsCarousel(section, listEl, prevBtn, nextBtn) {

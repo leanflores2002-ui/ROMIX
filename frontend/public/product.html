@@ -2154,18 +2154,18 @@
                 <p id="size-error" class="product-size-error" aria-live="polite" hidden></p>
               </div>
               <div class="product-buy-section">
-                <div class="quantity-row">
-                  <div class="selector-label">Cantidad</div>
+                <div class="selector-label quantity-label">Cantidad</div>
+                <div class="purchase-actions" id="purchase-actions">
+                  <div class="quantity-row">
                   <div class="qty-control">
                     <button type="button" class="romix-icon-btn" id="quantity-minus" aria-label="Disminuir cantidad">${window.romixIcon("Minus", { size: "sm" })}</button>
                     <input id="quantity-input" type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad" />
                     <button type="button" class="romix-icon-btn" id="quantity-plus" aria-label="Aumentar cantidad">${window.romixIcon("Plus", { size: "sm" })}</button>
                   </div>
+                  </div>
+                  <button id="btn-add" class="btn primary romix-btn romix-btn--primary romix-btn--lg" type="button">${window.romixIcon("ShoppingBag", { size: "md" })}<span>Agregar al carrito</span></button>
                 </div>
-                <div class="purchase-actions" id="purchase-actions">
-                  <button id="btn-buy" class="btn primary romix-btn romix-btn--primary romix-btn--lg product-buy-now" type="button">${window.romixIcon("ShoppingCart", { size: "md" })}<span>Comprar ahora</span></button>
-                  <button id="btn-add" class="btn outline romix-btn romix-btn--secondary romix-btn--lg" type="button">${window.romixIcon("ShoppingCart", { size: "md" })}<span>Agregar al carrito</span></button>
-                </div>
+                <button id="btn-buy" class="btn outline romix-btn romix-btn--secondary romix-btn--lg product-buy-now" type="button"><span>Comprar ahora</span></button>
               </div>
               <div class="share-panel" id="share-panel">
                 <p class="share-heading">Compartir producto</p>

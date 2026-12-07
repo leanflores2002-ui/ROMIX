@@ -801,6 +801,150 @@ h1, h2, .sec-title, .catalog-heading, .cart-title, .product-title {
   }
 }
 
+/* Editorial style collection cards are intentionally desktop-only until mobile is requested. */
+.home .style-discovery-section {
+  display: grid;
+  gap: 0;
+}
+.home .style-discovery-section__head {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  margin: 0 0 22px;
+  text-align: center;
+}
+.home .style-discovery-section__head h2 {
+  color: var(--romix-ink, #242426);
+  font-family: var(--romix-font-heading, Arial, sans-serif);
+  font-size: clamp(28px, 2.2vw, 32px);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-transform: none;
+}
+.home .style-discovery-section__head p {
+  color: #77777a;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.home .style-discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, .8vw, 12px);
+}
+.home .home-style-card,
+.home .home-style-card__media {
+  position: relative;
+  min-width: 0;
+}
+.home .home-style-card__media {
+  isolation: isolate;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid #e3e3e5;
+  background: #f1f1f2;
+  color: var(--romix-ink, #242426);
+}
+.home .home-style-card__image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 280ms ease;
+}
+.home .home-style-card__image[hidden],
+.home .home-style-card__link[hidden] {
+  display: none !important;
+}
+.home .home-style-card__placeholder {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  color: #a7a7aa;
+}
+.home .home-style-card__placeholder svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+.home .home-style-card__media::after {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: 42%;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0));
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+.home .home-style-card.has-image .home-style-card__media::after {
+  opacity: 1;
+}
+.home .home-style-card.has-image .home-style-card__copy {
+  color: #fff;
+}
+.home .home-style-card__copy {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  color: #242426;
+  pointer-events: none;
+}
+.home .home-style-card__title {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.home .home-style-card__copy p {
+  font-size: clamp(17px, 1.45vw, 20px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.home .home-style-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+}
+.home .home-style-card__link:focus-visible {
+  outline: 3px solid var(--romix-pink, #f22797);
+  outline-offset: -4px;
+}
+.home .home-style-card.is-linked:hover .home-style-card__image {
+  transform: scale(1.02);
+}
+.home .home-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 1023px) {
+  .home .style-discovery-section {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .home-style-card__image {
+    transition: none;
+  }
+}
+
 /*
  * ROMIX Minimal Storefront Theme
  * Visual layer only: preserves existing DOM hooks and JavaScript behavior.

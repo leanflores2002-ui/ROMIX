@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "id": "active",
+      "title": "ROMIX Active",
+      "description": "Diseñado para moverte",
+      "image": "",
+      "alt": "",
+      "href": ""
+    },
+    {
+      "id": "everyday",
+      "title": "ROMIX Everyday",
+      "description": "Comodidad todos los días",
+      "image": "",
+      "alt": "",
+      "href": ""
+    },
+    {
+      "id": "elegance",
+      "title": "ROMIX Elegance",
+      "description": "Tu estilo, tu esencia",
+      "image": "",
+      "alt": "",
+      "href": ""
+    }
+  ]
+}

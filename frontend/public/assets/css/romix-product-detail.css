@@ -774,3 +774,55 @@
   .features-panel { padding: 0 6px; border: 1px solid var(--product-line); border-radius: 14px; }
   .features-panel .product-accordion__item:first-child .product-accordion__button { background: var(--product-pink-soft); }
 }
+
+/* Product detail extras: keep the descriptive area intentionally monochrome.
+   Brand pink remains available for purchase actions and product selections,
+   while this information block stays calm, white and black like a reading
+   surface. */
+.product-detail-page .detail-extras {
+  color: #171719;
+}
+.product-detail-page .info-panel > .benefit-strip {
+  background: #fff;
+}
+.product-detail-page .info-panel > .benefit-strip .benefit-item__icon,
+.product-detail-page .info-panel > .benefit-strip .benefit-item strong {
+  color: #171719;
+}
+.product-detail-page .info-panel > .benefit-strip .benefit-item,
+.product-detail-page .info-panel > .benefit-strip {
+  border-color: #dedee2;
+}
+.product-detail-page .detail-extras .benefit-item__icon,
+.product-detail-page .detail-extras .product-accordion__button,
+.product-detail-page .detail-extras .product-accordion__item.is-open .product-accordion__button,
+.product-detail-page .detail-extras .product-accordion__title,
+.product-detail-page .detail-extras .product-accordion__icon,
+.product-detail-page .detail-extras .product-accordion__label,
+.product-detail-page .detail-extras .product-accordion__links a,
+.product-detail-page .detail-extras .product-description-features li::before {
+  color: #171719;
+}
+.product-detail-page .detail-extras .benefit-item__icon svg {
+  color: currentColor;
+}
+.product-detail-page .detail-extras .product-accordion__button:hover,
+.product-detail-page .detail-extras .product-accordion__button:focus-visible {
+  color: #171719;
+  background: #fff;
+}
+.product-detail-page .detail-extras .product-accordion__item:first-child .product-accordion__button,
+.product-detail-page .detail-extras .product-accordion__item.is-open .product-accordion__button {
+  background: #fff;
+}
+.product-detail-page .detail-extras .product-size-guide-tab-trigger {
+  border-color: #171719;
+  color: #171719;
+  background: #fff;
+}
+.product-detail-page .detail-extras .product-size-guide-tab-trigger:hover,
+.product-detail-page .detail-extras .product-size-guide-tab-trigger:focus-visible {
+  border-color: #171719;
+  color: #fff;
+  background: #171719;
+}

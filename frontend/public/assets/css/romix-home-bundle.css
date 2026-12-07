@@ -7410,6 +7410,185 @@ header.romix-shared-header .cart-pill__text { display: none; }
   }
 }
 
+/* Mobile header matching the compact ROMIX storefront reference. */
+@media (max-width: 900px) {
+  .romix-announcement {
+    min-height: 38px;
+    padding: 5px 10px;
+    color: #fff;
+    background: #000;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  .romix-announcement__messages {
+    min-width: 0;
+    min-height: 26px;
+  }
+
+  .romix-announcement__message {
+    gap: 10px;
+  }
+
+  .romix-announcement__message .romix-announcement__icon,
+  .romix-announcement__message .romix-announcement__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .romix-announcement__icon svg {
+    color: #fff;
+    stroke: currentColor;
+  }
+
+  .site-header,
+  header.romix-shared-header {
+    border-bottom: 0;
+    box-shadow: none;
+  }
+
+  .site-header .container,
+  header.romix-shared-header .container {
+    width: calc(100% - 32px);
+  }
+
+  .site-header .header-row,
+  header.romix-shared-header .header-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 44px minmax(0, 1fr) 44px;
+    grid-template-areas: "menu cart spacer search";
+    align-items: center;
+    gap: 0;
+    min-height: 76px;
+    padding: 0;
+  }
+
+  .site-header .header-actions-left,
+  header.romix-shared-header .header-actions-left {
+    grid-area: menu;
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 0;
+  }
+
+  .site-header .brand.site-logo-link,
+  header.romix-shared-header .brand.site-logo-link {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    display: inline-flex;
+    grid-area: auto;
+    justify-self: auto;
+    width: max-content;
+    max-width: calc(100% - 168px);
+    transform: translate(-50%, -50%);
+  }
+
+  .site-header .brand.site-logo-link .site-logo--header,
+  header.romix-shared-header .brand.site-logo-link .site-logo--header {
+    display: block;
+    width: clamp(124px, 37vw, 145px);
+    max-width: 100%;
+    max-height: 50px;
+    height: auto;
+  }
+
+  .site-header .header-icons,
+  header.romix-shared-header .header-icons {
+    display: contents;
+  }
+
+  .site-header .header-search-desktop,
+  header.romix-shared-header .header-search-desktop,
+  .site-header .header-utility-menu,
+  header.romix-shared-header .header-utility-menu {
+    display: none !important;
+  }
+
+  .site-header .header-search-mobile,
+  header.romix-shared-header .header-search-mobile {
+    grid-area: search;
+    justify-self: end;
+    display: inline-flex;
+  }
+
+  .site-header .cart-pill,
+  header.romix-shared-header .cart-pill {
+    grid-area: cart;
+    justify-self: start;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .site-header .mobile-menu-btn,
+  header.romix-shared-header .mobile-menu-btn,
+  .site-header .header-search-mobile,
+  header.romix-shared-header .header-search-mobile {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    color: #111;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-header .mobile-menu-btn svg,
+  header.romix-shared-header .mobile-menu-btn svg,
+  .site-header .header-search-mobile svg,
+  header.romix-shared-header .header-search-mobile svg,
+  .site-header .cart-pill__icon svg,
+  header.romix-shared-header .cart-pill__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .site-header .cart-pill__icon,
+  header.romix-shared-header .cart-pill__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-header .cart-pill .icon-badge,
+  header.romix-shared-header .cart-pill .icon-badge {
+    top: -2px;
+    right: -3px;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header .container,
+  header.romix-shared-header .container {
+    width: calc(100% - 24px);
+  }
+
+  .site-header .brand.site-logo-link,
+  header.romix-shared-header .brand.site-logo-link {
+    max-width: calc(100% - 156px);
+  }
+
+  .site-header .brand.site-logo-link .site-logo--header,
+  header.romix-shared-header .brand.site-logo-link .site-logo--header {
+    width: 124px;
+  }
+}
+
 /* Shared product-card anatomy used by home, catalog/category pages, search and related products. */
 .romix-product-card {
   --card-border: transparent;

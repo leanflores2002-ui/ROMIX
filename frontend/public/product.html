@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/size-guide-drawer.css?v=19">
-  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=41">
+  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=42">
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-header.css?v=32" />
   <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
@@ -1880,10 +1880,21 @@
           .replace(/^-|-$/g, '') || 'product';
       }
 
+      function escapeProductHtml(value){
+        return String(value ?? '').replace(/[&<>"']/g, character => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[character]);
+      }
+
       function buildProductDescription(product){
-        return hasProductValue(product?.description)
-          ? String(product.description).trim()
-          : 'No hay una descripción disponible para este producto.';
+        if (hasProductValue(product?.description)) return escapeProductHtml(product.description.trim());
+        const name = hasProductValue(product?.name) ? product.name.trim() : 'Este producto';
+        const type = hasProductValue(product?.type) ? ` de la categoría ${product.type.trim()}` : '';
+        const section = hasProductValue(product?.section) ? ` para ${product.section.trim()}` : '';
+        const season = hasProductValue(product?.season) ? ` Temporada indicada: ${String(product.season).replaceAll('-', ' ')}.` : '';
+        const features = Array.isArray(product?.features) ? product.features.filter(hasProductValue).map(value => String(value).trim()) : [];
+        const featureCopy = features.length ? ` ${features.join('. ')}.` : '';
+        return `${escapeProductHtml(name)} es una prenda${escapeProductHtml(type + section)}. Consultá en esta ficha los talles, colores y disponibilidad registrados para el modelo.${escapeProductHtml(season + featureCopy)}`;
       }
 
       function buildProductFeatureFallbacks(product){
@@ -1893,30 +1904,43 @@
 
       function buildProductAccordionItems(product){
         const featureItems = buildProductFeatureFallbacks(product)
-          .map(value => `<li>${value}</li>`)
+          .map(value => `<li>${escapeProductHtml(value)}</li>`)
           .join('');
         const description = `<p class="product-accordion__text">${buildProductDescription(product)}</p>`;
         const descriptionContent = `<div class="product-description-layout"><div>${description}</div>${featureItems ? `<ul class="product-description-features">${featureItems}</ul>` : ''}</div>`;
         const details = [
-          hasProductValue(product.type) ? `<li><span class="product-accordion__label">Tipo:</span> ${product.type}</li>` : '',
-          hasProductValue(product.season) ? `<li><span class="product-accordion__label">Temporada:</span> ${String(product.season).replaceAll('-', ' ')}</li>` : '',
+          hasProductValue(product.type) ? `<li><span class="product-accordion__label">Tipo de prenda:</span> ${escapeProductHtml(product.type)}</li>` : '',
+          hasProductValue(product.season) ? `<li><span class="product-accordion__label">Temporada:</span> ${escapeProductHtml(String(product.season).replaceAll('-', ' '))}</li>` : '',
           ...(product.specs && typeof product.specs === 'object'
             ? Object.entries(product.specs)
               .filter(([key, value]) => hasProductValue(key) && hasProductValue(value))
-              .map(([key, value]) => `<li><span class="product-accordion__label">${String(key).trim()}:</span> ${String(value).trim()}</li>`)
+              .map(([key, value]) => `<li><span class="product-accordion__label">${escapeProductHtml(String(key).trim())}:</span> ${escapeProductHtml(String(value).trim())}</li>`)
+            : []),
+          ...buildProductFeatureFallbacks(product).map(value => `<li><span class="product-accordion__label">Característica:</span> ${escapeProductHtml(value)}</li>`),
+          ...(Array.isArray(product.colors) && product.colors.length
+            ? [`<li><span class="product-accordion__label">Colores:</span> ${product.colors.map(color => escapeProductHtml(color?.name || color)).join(', ')}</li>`]
+            : []),
+          ...(getOrderedProductSizes(product).length
+            ? [`<li><span class="product-accordion__label">Talles:</span> ${getOrderedProductSizes(product).map(escapeProductHtml).join(', ')}</li>`]
             : [])
         ];
         const detailsContent = buildAccordionList(details);
+        const guide = window.romixSizeGuides?.getSizeGuideForProduct?.(product || {});
+        const guideTable = guide && Array.isArray(guide.rows) && guide.rows.length
+          ? `<div class="product-size-table-wrap"><table class="product-size-table"><thead><tr>${guide.columns.map((column, index) => `<th scope="col"><span>${escapeProductHtml(column)}</span>${index ? '<small>cm</small>' : ''}</th>`).join('')}</tr></thead><tbody>${guide.rows.map(row => `<tr>${row.map(value => `<td>${escapeProductHtml(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+          : '<p class="product-accordion__text">La guía general está disponible desde el botón de talles. Las medidas pueden variar según el modelo.</p>';
+        const guideNote = '<p class="product-accordion__text product-size-guide-note">Las medidas están expresadas en centímetros y pueden variar levemente según el modelo. Si tenés dudas, <a href="https://wa.me/5491154272065" target="_blank" rel="noopener noreferrer">consultanos por WhatsApp</a>.</p>';
+        const shippingContent = '<div class="product-information-copy"><p class="product-accordion__text">Coordiná la entrega o el retiro junto con tu compra. Las opciones y los tiempos se confirman según el destino y la disponibilidad.</p><p class="product-accordion__text">Para solicitar un cambio, contactanos dentro de los 15 días posteriores a la compra. La prenda debe estar sin usar y conservar sus etiquetas originales.</p><p class="product-accordion__text product-accordion__links"><a href="ayuda.html#returns">Ver condiciones de cambios</a><a href="ayuda.html#contact">Consultar entrega o retiro</a><a href="https://wa.me/5491154272065" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></p></div>';
         return [
           { title: 'Descripción', content: descriptionContent },
           { title: 'Detalles', content: detailsContent || '<p class="product-accordion__text">No hay detalles adicionales disponibles para este producto.</p>' },
           {
             title: 'Guía de talles',
-            content: `<div class="product-accordion__size-guide"><p class="product-accordion__text">¿Necesitás ayuda para elegir tu talle?</p><button type="button" class="product-size-guide-tab-trigger">${window.romixIcon("Ruler", { size: "sm" })}<span>Abrir guía de talles</span></button></div>`
+            content: `<div class="product-accordion__size-guide"><p class="product-accordion__text">${escapeProductHtml(guide?.title || 'Guía orientativa de talles')}</p>${guideTable}${guideNote}<button type="button" class="product-size-guide-tab-trigger">${window.romixIcon("Ruler", { size: "sm" })}<span>Abrir guía de talles</span></button></div>`
           },
           {
             title: 'Envíos y cambios',
-          content: '<p class="product-accordion__text product-accordion__links"><a href="ayuda.html#returns">Ver política de cambios</a><a href="ayuda.html#contact">Consultar entrega</a></p>'
+            content: shippingContent
           },
         ];
       }
@@ -2067,14 +2091,14 @@
               <h1>${product.name || 'Producto'}</h1>
             </div>
             <div class="info-panel">
-              <div>
+              <div class="product-heading">
                 ${badge}
                 <p class="product-context">${['ROMIX', sectionLabel, typeLabel].filter(Boolean).join(' / ')}</p>
+                <button type="button" class="product-share-trigger" id="btn-share-native" aria-label="Compartir producto">
+                  ${window.romixIcon("Share2", { size: "md" })}
+                </button>
                 <div class="title-row">
                   <h1>${product.name || 'Producto'}</h1>
-                  <button type="button" class="product-share-trigger" id="btn-share-native" aria-label="Compartir producto">
-                    ${window.romixIcon("Share2", { size: "md" })}
-                  </button>
                 </div>
               </div>
               <div class="price-area" id="product-price-display"></div>

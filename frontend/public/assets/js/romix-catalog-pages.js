@@ -117,8 +117,10 @@
       types: new Set(),
       seasons: new Set(),
       sizes: new Set(),
-      sale: new Set()
+      sale: new Set(),
+      materials: new Set()
     },
+    editorialCollection: "",
     optionLabels: {
       audiences: new Map(),
       sections: new Map(),
@@ -256,6 +258,7 @@
       if (key === "nino") return "Niño";
     }
     if (group === "sizes") return key;
+    if (group === "materials") return "Material: " + titleCase(key);
     return titleCase(key);
   }
 
@@ -279,6 +282,13 @@
     }
     if (state.selected.sale.has("1")) {
       result.push({ group: "sale", value: "1", label: "Ofertas" });
+    }
+    if (state.editorialCollection === "elegance") {
+      result.push({
+        group: "collection",
+        value: "elegance",
+        label: "ROMIX Elegance: Nuevo, media estación, remeras válidas o camperas"
+      });
     }
     return result;
   }
@@ -618,6 +628,30 @@
     return Array.from(new Set(keys));
   }
 
+  function readInitialMaterialFilterKeys() {
+    let params = null;
+    try {
+      params = new URLSearchParams(window.location.search || "");
+    } catch (_error) {
+      return [];
+    }
+    return Array.from(new Set(params.getAll("material")
+      .flatMap((value) => String(value || "").split(","))
+      .map((value) => normalizeText(value))
+      .filter((value) => value === "lycra")));
+  }
+
+  function readInitialEditorialCollection() {
+    let params = null;
+    try {
+      params = new URLSearchParams(window.location.search || "");
+    } catch (_error) {
+      return "";
+    }
+    const key = normalizeText(params.get("collection") || "");
+    return key === "elegance" ? key : "";
+  }
+
   function readInitialSectionFilterKeys() {
     let params = null;
     try {
@@ -762,6 +796,7 @@
     const requestedCategories = readInitialCategoryFilterKeys();
     const requestedTypes = readInitialTypeFilterKeys();
     const requestedSeasons = readInitialSeasonFilterKeys();
+    const requestedMaterials = readInitialMaterialFilterKeys();
     const requestedSizes = readInitialSizeFilterKeys();
     const requestedSale = hasInitialQueryFlag("sale", "1") || normalizeText(readInitialSearchQuery()) === "oferta";
     state.priceMin = readInitialPriceValue("price_min");
@@ -772,6 +807,7 @@
     applyCategoryFilter(requestedCategories);
     applyTypeFilter(requestedTypes);
     applySeasonFilter(requestedSeasons);
+    requestedMaterials.forEach((value) => state.selected.materials.add(value));
     applySizeFilter(requestedSizes);
   }
 
@@ -1443,6 +1479,11 @@
   }
 
   function sortProductsView() {
+    if (state.sortBy === "recommended" && state.scope === "catalogo" && typeof window.catalogDefaultSort === "function") {
+      state.view = window.catalogDefaultSort(state.view);
+      return;
+    }
+
     if (state.sortBy === "recommended" && typeof window.recommendedSort === "function") {
       state.view = window.recommendedSort(state.view);
       return;
@@ -1872,6 +1913,9 @@
   }
 
   function matchFilters(product) {
+    if (state.editorialCollection && typeof window.matchesEditorialCollection === "function"
+      && !window.matchesEditorialCollection(product, state.editorialCollection)) return false;
+
     if (state.selected.audiences.size) {
       const selectedAudience = getSingleSelectedValue("audiences");
       const isNinosProduct = product.section === "ninos";
@@ -1902,6 +1946,9 @@
     if (state.selected.seasons.size) {
       if (!state.selected.seasons.has(product.seasonKey)) return false;
     }
+
+    if (state.selected.materials.has("lycra") && typeof window.productHasLycra === "function"
+      && !window.productHasLycra(product)) return false;
 
     if (state.selected.sizes.size) {
       const sizeValues = product.sizes.map((entry) => String(entry.value));
@@ -2008,7 +2055,7 @@
       "types", "type", "tipos", "tipo", "seasons", "season", "temporada", "temp",
       "sections", "section", "secciones", "seccion", "sizes", "size", "talles", "talle",
       "edad", "edades", "audiencia", "audience", "colors", "color", "colores", "sort", "order",
-      "price_min", "price_max", "sale", "stock"
+      "price_min", "price_max", "sale", "stock", "material", "collection"
     ];
     filterKeys.forEach((key) => params.delete(key));
     const mapping = {
@@ -2018,11 +2065,13 @@
       sections: state.selected.sections,
       sizes: state.selected.sizes,
       audience: state.selected.audiences,
-      colors: state.selected.colors
+      colors: state.selected.colors,
+      materials: state.selected.materials
     };
     Object.entries(mapping).forEach(([key, values]) => {
       const list = Array.from(values || []).sort(compareFilterValues);
-      if (list.length) params.set(key, list.join(","));
+      const paramName = key === "materials" ? "material" : key;
+      if (list.length) params.set(paramName, list.join(","));
     });
 
     if (state.catalogView.mode === "novedades") {
@@ -2038,6 +2087,7 @@
     if (state.priceMin !== "") params.set("price_min", state.priceMin);
     if (state.priceMax !== "") params.set("price_max", state.priceMax);
     if (state.selected.sale.has("1")) params.set("sale", "1");
+    if (state.editorialCollection) params.set("collection", state.editorialCollection);
     if (!state.selected.sale.has("1") && normalizeText(params.get("q") || "") === "oferta") params.delete("q");
     const query = params.toString();
     const nextUrl = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
@@ -2078,6 +2128,7 @@
 
   function resetFilters() {
     Object.keys(state.selected).forEach((key) => state.selected[key].clear());
+    state.editorialCollection = "";
     state.showAllSizes = false;
     state.priceMin = "";
     state.priceMax = "";
@@ -2090,6 +2141,11 @@
   }
 
   function removeActiveFilter(group, value) {
+    if (group === "collection" && String(value || "") === state.editorialCollection) {
+      state.editorialCollection = "";
+      applyFilters();
+      return;
+    }
     if (group === "price_min") {
       state.priceMin = "";
       renderPriceFilters();
@@ -2323,7 +2379,7 @@
     }
 
     const heading = group.querySelector("h3");
-    if (heading) heading.textContent = state.scope === "novedades" ? "Público" : "Sección";
+    if (heading) heading.textContent = state.scope === "novedades" ? "PÚBLICO" : "SECCIÓN";
 
     container.innerHTML = "";
     state.optionLabels.sections.clear();
@@ -2751,6 +2807,7 @@
     state.catalogView = resolveCatalogView();
     state.scope = state.catalogView.scope;
     state.sortBy = readInitialSortKey();
+    state.editorialCollection = readInitialEditorialCollection();
     state.desktopFiltersHidden = readDesktopFiltersHidden();
 
     initPageHeader();

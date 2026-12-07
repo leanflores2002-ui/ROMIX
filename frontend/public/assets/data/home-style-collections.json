@@ -7,7 +7,7 @@
       "description": "Diseñado para moverte",
       "image": "/images/Estilo 1.webp",
       "alt": "Mujer con conjunto deportivo negro en un parque",
-      "href": ""
+      "href": "/catalogo.html?season=verano&material=lycra"
     },
     {
       "id": "everyday",
@@ -15,7 +15,7 @@
       "description": "Comodidad todos los días",
       "image": "/images/Estilo 2.webp",
       "alt": "Mujer con ropa casual clara en una calle",
-      "href": ""
+      "href": "/catalogo.html?season=media-estacion"
     },
     {
       "id": "elegance",
@@ -23,7 +23,7 @@
       "description": "Tu estilo, tu esencia",
       "image": "/images/Estilo 3.webp",
       "alt": "Hombre con conjunto negro en un jardín",
-      "href": ""
+      "href": "/catalogo.html?season=media-estacion&collection=elegance"
     }
   ]
 }

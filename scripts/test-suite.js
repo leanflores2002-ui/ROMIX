@@ -5,7 +5,7 @@ const path = require('node:path');
 const tests = [
   'storefrontTemplate', 'catalogSync', 'page', 'romixIconButton', 'catalogRoute',
   'catalogFilter', 'cardVariant', 'productGallery', 'salePricing', 'cartOrder',
-  'colorName', 'seasonVisibility', 'recommendedOrder', 'storefrontStability',
+  'colorName', 'seasonVisibility', 'recommendedOrder', 'catalogEditorialCollections', 'storefrontStability',
   'sharePreview', 'productImageResolver', 'imageUtils', 'mediaStorage',
   'shareSecurity', 'seo', 'categoryPages', 'analytics', 'sharePrice',
   'productSeo', 'cartPersistence', 'productDerivative', 'catalogIdentity', 'productFormat', 'privacy', 'terms'

@@ -770,7 +770,7 @@
   .info-panel > .benefit-strip .benefit-item__icon svg { width: 28px; height: 28px; }
   .info-panel > .benefit-strip .benefit-item div { justify-items: center; }
   .info-panel > .benefit-strip .benefit-item strong { font-size: 13px; }
-  .info-panel > .benefit-strip .benefit-item div span { font-size: 11px; }
+  .info-panel > .benefit-strip .benefit-item div span { font-size: 12px; }
   .features-panel { padding: 0 6px; border: 1px solid var(--product-line); border-radius: 14px; }
   .features-panel .product-accordion__item:first-child .product-accordion__button { background: var(--product-pink-soft); }
 }
@@ -943,24 +943,27 @@
     border-radius: 8px;
     color: var(--product-pink-dark);
     background: var(--product-pink-soft);
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 800;
   }
   .product-detail-page .product-context {
     margin-bottom: 6px;
     color: #171719;
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 500;
   }
   .product-detail-page .title-row { display: block; }
   .product-detail-page .title-row h1 {
     max-width: 620px;
-    font-size: clamp(34px, 3.15vw, 48px);
-    line-height: 1.02;
-    letter-spacing: -.035em;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -.02em;
   }
   .product-detail-page .price-area { margin-top: 4px; }
-  .product-detail-page .current-price { font-size: clamp(36px, 3vw, 46px); font-weight: 850; }
+  .product-detail-page .current-price { font-size: 27px; font-weight: 700; }
+  .product-detail-page .stock-note,
+  .product-detail-page .stock-info-color { font-size: 12px; }
   .product-detail-page .stock-note:not(:empty)::before {
     display: grid;
     width: 18px;
@@ -974,13 +977,13 @@
     font-weight: 900;
   }
   .product-detail-page .selector { gap: 12px; }
-  .product-detail-page .selector-label { font-size: 20px; }
+  .product-detail-page .selector-label { font-size: 14px; }
   .product-detail-page .color-options { gap: 10px; }
   .product-detail-page .color-option,
   .product-detail-page .color-swatch {
-    width: 70px;
-    height: 76px;
-    min-width: 70px;
+    width: 52px;
+    height: 60px;
+    min-width: 52px;
     border-radius: 6px;
   }
   .product-detail-page .color-option.selected,
@@ -995,9 +998,10 @@
   .product-detail-page .size-options { gap: 12px; }
   .product-detail-page .size-chip,
   .product-detail-page .size-option {
-    min-height: 40px;
+    height: 40px;
+    min-height: 38px;
     border-radius: 8px;
-    font-size: 17px;
+    font-size: 15px;
   }
   .product-detail-page .product-size-guide-trigger {
     min-height: 30px;
@@ -1009,7 +1013,7 @@
   }
   .product-detail-page .product-size-guide-trigger__copy small { display: none; }
   .product-detail-page .product-size-guide-trigger__copy strong {
-    font-size: 16px;
+    font-size: 13px;
     text-decoration: underline;
   }
   .product-detail-page .qty-control {

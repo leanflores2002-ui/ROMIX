@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/size-guide-drawer.css?v=19">
-  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=42">
+  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=43">
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-header.css?v=32" />
   <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
@@ -642,58 +642,34 @@
         return new URL(buildHref(product, false), location.origin + '/').href;
       }
 
-      function buildShareMessageBody(product) {
-        const name = String(product && product.name ? product.name : 'Producto ROMIX').trim();
-        const priceLines = buildSharePriceLines(product);
-        const body = priceLines.length ? `\n${priceLines.join('\n')}` : '';
-        return `${name} -${body}`;
-      }
-
-      function buildShareText(product, shareUrl) {
-        const body = buildShareMessageBody(product);
-        return shareUrl ? `${body}\n\n${shareUrl}` : body;
-      }
-
       function updateSharePanel(product) {
         const nativeBtn = document.getElementById('btn-share-native');
         const waBtn = document.getElementById('btn-share-whatsapp');
+        const facebookBtn = document.getElementById('btn-share-facebook');
+        const xBtn = document.getElementById('btn-share-x');
         const copyBtn = document.getElementById('btn-share-copy');
         const telegramBtn = document.getElementById('btn-share-telegram');
         const emailBtn = document.getElementById('btn-share-email');
-        const shareInput = document.getElementById('share-link-input');
-        if (!nativeBtn || !copyBtn || !shareInput) return;
+        const status = document.getElementById('product-share-status');
+        if (!nativeBtn || !copyBtn) return;
 
         const shareUrl = buildShareUrl(product);
-        const shareText = buildShareText(product, shareUrl);
-        shareInput.value = shareUrl;
-        if (waBtn) waBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-        if (telegramBtn) telegramBtn.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(buildShareMessageBody(product))}`;
-        if (emailBtn) emailBtn.href = `mailto:?subject=${encodeURIComponent(product.name || "Producto ROMIX")}&body=${encodeURIComponent(shareText)}`;
-
-        nativeBtn.onclick = async () => {
-          if (!navigator.share) {
-            copyBtn.click();
-            return;
-          }
-          try {
-            await navigator.share({
-              title: String(product && product.name ? product.name : 'Producto ROMIX'),
-              text: shareText
-            });
-          } catch (error) {
-            if (error && error.name !== 'AbortError') {
-              showToast('No se pudo abrir el panel de compartir.', 'error');
-            }
-          }
-        };
+        const name = String(product && product.name ? product.name : 'Producto ROMIX').trim();
+        const message = `Mirá este producto de ROMIX ROPAS: ${name}`;
+        const shareText = `${message} ${shareUrl}`;
+        if (waBtn) waBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+        if (facebookBtn) facebookBtn.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+        if (xBtn) xBtn.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}&url=${encodeURIComponent(shareUrl)}`;
+        if (telegramBtn) telegramBtn.href = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(message)}`;
+        if (emailBtn) emailBtn.href = `mailto:?subject=${encodeURIComponent('Mirá este producto de ROMIX ROPAS')}&body=${encodeURIComponent(`${name}\n${shareUrl}`)}`;
 
         copyBtn.onclick = async () => {
           try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(shareText);
+              await navigator.clipboard.writeText(shareUrl);
             } else {
               const copyArea = document.createElement("textarea");
-              copyArea.value = shareText;
+              copyArea.value = shareUrl;
               copyArea.setAttribute("readonly", "");
               copyArea.style.position = "fixed";
               copyArea.style.opacity = "0";
@@ -703,18 +679,89 @@
                 if (!document.execCommand('copy')) throw new Error('No se pudo copiar');
               } finally {
                 copyArea.remove();
-                copyBtn.focus();
               }
             }
-            showToast('Producto, precios y link copiados para compartir.');
+            if (status) status.textContent = 'Enlace copiado';
           } catch {
-            showToast('No se pudo copiar el link.', 'error');
+            if (status) status.textContent = 'No se pudo copiar el enlace';
           }
         };
 
         nativeBtn.hidden = false;
         nativeBtn.setAttribute('aria-label', 'Compartir producto');
+      }
 
+      function setupProductShareModal(detail){
+        const trigger = detail.querySelector('#btn-share-native');
+        const modal = detail.querySelector('#product-share-modal');
+        const panel = modal && modal.querySelector('.product-share-modal__panel');
+        const closeButton = detail.querySelector('#product-share-close');
+        const status = detail.querySelector('#product-share-status');
+        if (!trigger || !modal || !panel || !closeButton) return;
+        const existingModal = document.body.querySelector('.product-share-modal#product-share-modal');
+        if (existingModal && existingModal !== modal) existingModal.remove();
+        if (modal.parentElement !== document.body) document.body.appendChild(modal);
+
+        let lastActive = null;
+        let lockedScrollY = 0;
+        let bodyLockSnapshot = null;
+        let inertedSiblings = [];
+        const getFocusable = () => Array.from(modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])'))
+          .filter(node => !node.disabled && node.offsetParent !== null);
+
+        function open(){
+          if (status) status.textContent = '';
+          lastActive = document.activeElement;
+          lockedScrollY = window.scrollY;
+          bodyLockSnapshot = { overflow: document.body.style.overflow, position: document.body.style.position, top: document.body.style.top, width: document.body.style.width };
+          document.body.style.overflow = 'hidden';
+          document.body.style.position = 'fixed';
+          document.body.style.top = '-' + lockedScrollY + 'px';
+          document.body.style.width = '100%';
+          inertedSiblings = Array.from(document.body.children).filter(node => node !== modal && node.tagName !== 'SCRIPT').map(node => ({ node, inert: node.inert }));
+          inertedSiblings.forEach(entry => { entry.node.inert = true; });
+          modal.hidden = false;
+          modal.setAttribute('aria-hidden', 'false');
+          document.addEventListener('keydown', onKeyDown);
+          closeButton.focus();
+        }
+
+        function close(){
+          if (modal.hidden) return;
+          modal.setAttribute('aria-hidden', 'true');
+          modal.hidden = true;
+          document.removeEventListener('keydown', onKeyDown);
+          inertedSiblings.forEach(entry => { entry.node.inert = entry.inert; });
+          inertedSiblings = [];
+          if (bodyLockSnapshot) {
+            document.body.style.overflow = bodyLockSnapshot.overflow;
+            document.body.style.position = bodyLockSnapshot.position;
+            document.body.style.top = bodyLockSnapshot.top;
+            document.body.style.width = bodyLockSnapshot.width;
+          }
+          bodyLockSnapshot = null;
+          const root = document.documentElement;
+          const previousScrollBehavior = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo({ left: 0, top: lockedScrollY, behavior: 'auto' });
+          root.style.scrollBehavior = previousScrollBehavior;
+          if (lastActive && typeof lastActive.focus === 'function') lastActive.focus({ preventScroll: true });
+        }
+
+        function onKeyDown(event){
+          if (event.key === 'Escape') { event.preventDefault(); close(); return; }
+          if (event.key !== 'Tab') return;
+          const nodes = getFocusable();
+          if (!nodes.length) { event.preventDefault(); panel.focus(); return; }
+          const first = nodes[0];
+          const last = nodes[nodes.length - 1];
+          if (event.shiftKey && (document.activeElement === first || document.activeElement === modal)) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && (document.activeElement === last || document.activeElement === modal)) { event.preventDefault(); first.focus(); }
+        }
+
+        trigger.addEventListener('click', event => { event.preventDefault(); open(); });
+        closeButton.addEventListener('click', close);
+        modal.addEventListener('click', event => { if (event.target === modal) close(); });
       }
 
       function updateCartCount(){
@@ -2132,25 +2179,34 @@
                 </div>
                 <button id="btn-buy" class="btn outline romix-btn romix-btn--secondary romix-btn--lg product-buy-now" type="button"><span>Comprar ahora</span></button>
               </div>
-              <div class="share-panel" id="share-panel">
-                <p class="share-heading">Compartir producto</p>
-                <div class="share-actions">
-                  <a class="share-btn romix-btn romix-btn--outline" id="btn-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
-                    ${window.romixIcon("MessageCircle", { size: "sm" })}<span>WhatsApp</span>
-                  </a>
-                  <button type="button" class="share-btn romix-btn romix-btn--outline" id="btn-share-copy">
-                    ${window.romixIcon("Copy", { size: "sm" })}<span>Copiar mensaje</span>
-                  </button>
-                  <a class="share-btn romix-btn romix-btn--outline" id="btn-share-telegram" href="#" target="_blank" rel="noopener noreferrer">
-                    ${window.romixIcon("Send", { size: "sm" })}<span>Telegram</span>
-                  </a>
-                  <a class="share-btn romix-btn romix-btn--outline" id="btn-share-email" href="#">
-                    ${window.romixIcon("Mail", { size: "sm" })}<span>Correo</span>
-                  </a>
-                </div>
-                <p class="share-help">Incluye nombre, precios por talle y enlace.</p>
-                <a class="share-contact" id="btn-contact" href="ayuda.html#contact">Consultar sobre este producto</a>
-                <input id="share-link-input" type="text" readonly aria-label="Link para compartir" tabindex="-1" />
+              <div class="product-share-modal" id="product-share-modal" role="dialog" aria-modal="true" aria-labelledby="product-share-title" aria-hidden="true" hidden>
+                <section class="product-share-modal__panel" tabindex="-1">
+                  <header class="product-share-modal__header">
+                    <h2 id="product-share-title">Compartí este producto</h2>
+                    <button type="button" class="product-share-modal__close" id="product-share-close" aria-label="Cerrar">${window.romixIcon("X", { size: "md" })}</button>
+                  </header>
+                  <div class="product-share-grid" aria-label="Opciones para compartir">
+                    <a class="product-share-option" id="btn-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir por WhatsApp">
+                      <span class="product-share-option__icon product-share-option__icon--whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.4 3.6A11.8 11.8 0 0 0 1.8 17.8L.2 23.7l6-1.6A11.8 11.8 0 0 0 20.4 3.6ZM12 21a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.6 1 1-3.5-.3-.4A9.8 9.8 0 1 1 12 21Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.2-.6l.5-.6c.1-.2.2-.4.3-.5a.6.6 0 0 0 0-.6l-.9-2.1c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4a11 11 0 0 0 4.3 3.8c.6.2 1 .4 1.4.5.6.2 1.1.1 1.5.1.5-.1 1.8-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg></span><span>WhatsApp</span>
+                    </a>
+                    <a class="product-share-option" id="btn-share-facebook" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir por Facebook">
+                      <span class="product-share-option__icon product-share-option__icon--facebook" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg></span><span>Facebook</span>
+                    </a>
+                    <a class="product-share-option" id="btn-share-x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir por X">
+                      <span class="product-share-option__icon product-share-option__icon--x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.5L1.9 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg></span><span>X</span>
+                    </a>
+                    <a class="product-share-option" id="btn-share-telegram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir por Telegram">
+                      <span class="product-share-option__icon product-share-option__icon--telegram" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.8 2.2 18.5 21c-.2 1.3-.9 1.6-1.9 1L11 17.8l-2.7 2.6c-.3.3-.6.6-1.2.6l.4-5.7L18 5.8c.4-.4-.1-.6-.6-.3L4.7 13.4l-5.5-1.7c-1.2-.4-1.2-1.2.3-1.8L20.8 1.4c1-.4 1.8.2 1 0.8Z" transform="translate(1 0) scale(.92)"/></svg></span><span>Telegram</span>
+                    </a>
+                    <a class="product-share-option" id="btn-share-email" href="#" aria-label="Compartir por correo electrónico">
+                      <span class="product-share-option__icon" aria-hidden="true">${window.romixIcon("Mail", { size: "md" })}</span><span>Mail</span>
+                    </a>
+                    <button type="button" class="product-share-option" id="btn-share-copy" aria-label="Copiar enlace del producto">
+                      <span class="product-share-option__icon product-share-option__icon--link" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.8 1.8"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.8-1.8"/></svg></span><span>Copiar link</span>
+                    </button>
+                  </div>
+                  <p class="product-share-status" id="product-share-status" role="status" aria-live="polite"></p>
+                </section>
               </div>
               <section class="benefit-strip" aria-label="Beneficios de compra">
                 <div class="benefit-item"><span class="benefit-item__icon">${window.romixIcon("RotateCcw", { size: "md" })}</span><div><strong>Cambios fáciles</strong><span>Consultá condiciones</span></div></div>
@@ -2217,6 +2273,7 @@
         let activeGalleryIndex = 0;
         let colorPickerApi = null;
         const zoomApi = setupZoomModal(detail, gallery);
+        setupProductShareModal(detail);
         if (window.romixSizeGuides && typeof window.romixSizeGuides.mountProductButton === 'function') {
           window.romixSizeGuides.mountProductButton(product, detail.querySelector('#product-size-guide-slot'));
         }

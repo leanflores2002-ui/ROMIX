@@ -83,13 +83,15 @@ async function checkGeneratedPreview(product, section) {
 function checkSingleClientShareUrl() {
   const productHtml = read('frontend/public/product.html');
   const start = productHtml.indexOf('function buildShareUrl(product) {');
-  const end = productHtml.indexOf('function buildShareMessageBody', start);
+  const end = productHtml.indexOf('function updateSharePanel', start);
   const shareFunction = start >= 0 && end > start ? productHtml.slice(start, end) : '';
   assert(shareFunction.includes('share/${encodeURIComponent(slug)}/'), 'Client share URL must target the generated OG page');
-  assert(/waBtn\.href\s*=\s*`https:\/\/wa\.me\/\?text=\$\{encodeURIComponent\(shareText\)\}`/.test(productHtml), 'WhatsApp must use the shared URL text');
-  assert(/navigator\.share\(\{[^}]*text:\s*shareText/.test(productHtml), 'Native share must send the product, prices and URL together as text');
-  assert(!/navigator\.share\(\{[^}]*url:/.test(productHtml), 'Separate URL must not override the shared message');
-  assert(/clipboard\.writeText\(shareText\)/.test(productHtml), 'Copy must include the product, size prices and shared URL');
+  assert(/https:\/\/api\.whatsapp\.com\/send\?text=\$\{encodeURIComponent\(shareText\)\}/.test(productHtml), 'WhatsApp must use the requested endpoint and product URL');
+  assert(/https:\/\/www\.facebook\.com\/sharer\/sharer\.php\?u=\$\{encodeURIComponent\(shareUrl\)\}/.test(productHtml), 'Facebook must receive the current public share URL');
+  assert(/https:\/\/twitter\.com\/intent\/tweet\?text=\$\{encodeURIComponent\(message\)\}&url=\$\{encodeURIComponent\(shareUrl\)\}/.test(productHtml), 'X must receive the product message and link');
+  assert(/clipboard\.writeText\(shareUrl\)/.test(productHtml), 'Copy must include only the public product URL');
+  assert(productHtml.includes('role="dialog" aria-modal="true" aria-labelledby="product-share-title"'), 'Share dialog must expose its accessible dialog semantics');
+  assert(productHtml.includes('Compartí este producto') && productHtml.includes('Copiar link'), 'Share dialog must match the requested labels');
   assert(!/document\.querySelector\(['"]meta\[property=['"]og:image/.test(productHtml), 'Preview must not depend on client-side OG mutation');
 }
 

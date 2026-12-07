@@ -56,15 +56,30 @@ async function run(context, origin, width) {
   if (process.env.ROMIX_SCREENSHOTS) await page.screenshot({ path: path.join(process.env.ROMIX_SCREENSHOTS === '1' ? os.tmpdir() : process.env.ROMIX_SCREENSHOTS, `romix-zoom-${width}.png`) });
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => document.querySelector('#zoom-modal')?.getAttribute('aria-hidden') === 'true');
+  const shareUrl = new URL(await page.locator('#btn-share-facebook').getAttribute('href')).searchParams.get('u');
+  assert.ok(shareUrl.includes(origin + '/share/'), 'Shared URL preserves current navigation origin');
   const text = new URL(await page.locator('#btn-share-whatsapp').getAttribute('href')).searchParams.get('text');
-  assert.ok(text.includes(fixture.name) && text.includes('$5.000') && text.includes('$6.000'));
-  assert.ok(text.includes(origin + '/share/'), 'Shared URL preserves current navigation origin');
+  assert.equal(text, `Mirá este producto de ROMIX ROPAS: ${fixture.name} ${shareUrl}`);
   assert.ok((await page.locator('link[rel=canonical]').getAttribute('href')).startsWith('https://romix-ropas.vercel.app/'));
-  assert.equal(new URL(await page.locator('#btn-share-email').getAttribute('href')).searchParams.get('body'), text);
+  assert.equal(new URL(await page.locator('#btn-share-email').getAttribute('href')).searchParams.get('body'), `${fixture.name}\n${shareUrl}`);
   const telegram = new URL(await page.locator('#btn-share-telegram').getAttribute('href'));
-  assert.equal(telegram.searchParams.get('text') + '\n\n' + telegram.searchParams.get('url'), text);
+  assert.equal(telegram.searchParams.get('url'), shareUrl);
+  assert.equal(telegram.searchParams.get('text'), `Mirá este producto de ROMIX ROPAS: ${fixture.name}`);
+  const facebook = new URL(await page.locator('#btn-share-facebook').getAttribute('href'));
+  assert.equal(facebook.origin + facebook.pathname, 'https://www.facebook.com/sharer/sharer.php');
+  const x = new URL(await page.locator('#btn-share-x').getAttribute('href'));
+  assert.equal(x.origin + x.pathname, 'https://twitter.com/intent/tweet');
+  assert.equal(x.searchParams.get('url'), shareUrl);
   assert.equal(await page.locator('#btn-share-native').isVisible(), true);
-  // Clipboard fallback: execute the browser's real copy command, record the selected content.
+  assert.equal(await page.locator('#btn-share-copy').count(), 1);
+  assert.equal(await page.locator('#product-share-modal').getAttribute('aria-modal'), 'true');
+  await page.locator('#btn-share-native').click();
+  await page.locator('#product-share-modal[aria-hidden="false"]').waitFor();
+  assert.equal(await page.locator('#product-share-modal').evaluate(node => getComputedStyle(node).backgroundColor), 'rgba(0, 0, 0, 0.55)');
+  assert.equal(await page.evaluate(() => document.body.style.overflow), 'hidden');
+  assert.equal(await page.locator('.product-share-option').count(), 6);
+  if (width <= 540) assert.equal(await page.locator('.product-share-grid').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length), 3);
+  // Clipboard fallback copies only the canonical public product link.
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
     const copy = document.execCommand.bind(document);
@@ -74,34 +89,24 @@ async function run(context, origin, width) {
     };
   });
   await page.locator('#btn-share-copy').click();
-  assert.equal(await page.evaluate(() => window.copiedText), text);
-  assert.equal(await page.locator('#btn-share-copy').evaluate(node => node === document.activeElement), true);
-  await page.evaluate(() => {
-    navigator.share = async payload => { window.sharedPayload = payload; throw new DOMException('cancelled', 'AbortError'); };
-  });
-  // Reload initializes capability-dependent controls. Install the browser API before scripts execute.
-  await page.addInitScript(() => {
-    navigator.share = async payload => { window.sharedPayload = payload; throw new DOMException('cancelled', 'AbortError'); };
-  });
-  await page.reload();
-  await page.locator('#btn-share-native').click();
-  const payload = await page.evaluate(() => window.sharedPayload);
-  assert.equal(payload.text, text);
-  assert.equal(payload.url, undefined);
-  assert.equal(await page.locator('#romix-toast.romix-toast--success').count(), 0, 'Cancellation has no success toast');
-  await page.evaluate(() => { navigator.share = async () => { throw new Error('share unavailable'); }; });
-  await page.locator('#btn-share-native').click();
-  await page.locator('#romix-toast.romix-toast--error').waitFor();
-  assert.match(await page.locator('#romix-toast').textContent(), /No se pudo/);
+  assert.equal(await page.evaluate(() => window.copiedText), shareUrl);
+  assert.equal(await page.locator('#product-share-status').textContent(), 'Enlace copiado');
+  assert.equal(await page.locator('#product-share-modal').isVisible(), true, 'Copy confirmation leaves the modal open');
+  await page.keyboard.press('Escape');
+  await page.locator('#product-share-modal[aria-hidden="true"]').waitFor();
+  assert.equal(await page.evaluate(() => document.body.style.overflow), '');
+  assert.equal(await page.locator('#btn-share-native').evaluate(node => node === document.activeElement), true, 'Closing restores focus to the share button');
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async value => { window.clipboardText = value; } } });
   });
+  await page.locator('#btn-share-native').click();
   await page.locator('#btn-share-copy').click();
-  assert.equal(await page.evaluate(() => window.clipboardText), text);
+  assert.equal(await page.evaluate(() => window.clipboardText), shareUrl);
   await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('denied'); }; });
   await page.locator('#btn-share-copy').click();
-  await page.locator('#romix-toast.romix-toast--error').waitFor();
-  assert.match(await page.locator('#romix-toast').textContent(), /No se pudo copiar/);
+  assert.equal(await page.locator('#product-share-status').textContent(), 'No se pudo copiar el enlace');
+  await page.locator('#product-share-modal').click({ position: { x: 2, y: 2 } });
+  await page.locator('#product-share-modal[aria-hidden="true"]').waitFor();
   await page.getByRole('button', { name: 'Elegir color Rojo', exact: true }).click();
   await page.locator('#size-options button').filter({ hasText: /^6$/ }).click();
   await page.locator('#btn-add').click();

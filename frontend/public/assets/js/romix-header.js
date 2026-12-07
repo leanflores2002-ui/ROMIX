@@ -68,76 +68,6 @@
     nav.appendChild(shortcutNav);
   }
 
-  function buildMobileSubmenus(header) {
-    var nav = header.querySelector(".mega-nav");
-    if (!nav || nav.querySelector(".mobile-submenu-stack")) return;
-
-    var stack = document.createElement("div");
-    stack.className = "mobile-submenu-stack";
-    stack.setAttribute("aria-live", "polite");
-
-    MENU_CONFIG.forEach(function (item) {
-      var columns = item.mobileColumns || item.columns || [];
-      var submenu = document.createElement("section");
-      submenu.className = "mobile-submenu";
-      submenu.dataset.mobileSubmenuKey = item.key;
-      submenu.hidden = true;
-      submenu.setAttribute("aria-hidden", "true");
-
-      var headerRow = document.createElement("div");
-      headerRow.className = "mobile-submenu-header";
-      var back = document.createElement("button");
-      back.type = "button";
-      back.className = "mobile-submenu-back";
-      back.dataset.mobileSubmenuBack = "true";
-      back.setAttribute("aria-label", "Volver al menú principal");
-      back.appendChild(createArrowIcon("ArrowLeft"));
-      back.appendChild(document.createTextNode("Volver"));
-      headerRow.appendChild(back);
-
-      var title = document.createElement("h2");
-      title.className = "mobile-submenu-title";
-      title.textContent = item.label;
-      headerRow.appendChild(title);
-      submenu.appendChild(headerRow);
-
-      var groups = document.createElement("div");
-      groups.className = "mobile-submenu-groups";
-      columns.forEach(function (column) {
-        var group = document.createElement("section");
-        group.className = "mobile-submenu-group";
-        var groupTitle = document.createElement("h3");
-        groupTitle.textContent = column.title || "Categorías";
-        group.appendChild(groupTitle);
-        var list = document.createElement("ul");
-        (column.links || []).forEach(function (link) {
-          var listItem = document.createElement("li");
-          var anchor = document.createElement("a");
-          anchor.href = link.href || item.page;
-          anchor.dataset.megaLink = "true";
-          anchor.appendChild(document.createTextNode(link.label || "Ver productos"));
-          anchor.appendChild(createArrowIcon());
-          listItem.appendChild(anchor);
-          list.appendChild(listItem);
-        });
-        group.appendChild(list);
-        groups.appendChild(group);
-      });
-
-      var viewAll = document.createElement("a");
-      viewAll.className = "mobile-submenu-viewall";
-      viewAll.href = item.page;
-      viewAll.dataset.megaLink = "true";
-      viewAll.appendChild(document.createTextNode(item.viewAllLabel || "Ver todo"));
-      viewAll.appendChild(createArrowIcon());
-      groups.appendChild(viewAll);
-      submenu.appendChild(groups);
-      stack.appendChild(submenu);
-    });
-
-    nav.insertBefore(stack, nav.querySelector(".mobile-drawer-links"));
-  }
-
   function buildHref(page, params) {
     var rawPage = String(page || "");
     var hashIndex = rawPage.indexOf("#");
@@ -792,9 +722,6 @@
     var nav = header.querySelector(".mega-nav");
     var scrim = document.getElementById("mobile-nav-scrim");
     var closeButton = document.getElementById("close-mobile-nav");
-    var primaryNav = nav && nav.querySelector(".main-nav-wrap");
-    var shortcutNav = nav && nav.querySelector(".mobile-drawer-links");
-    var submenuStack = nav && nav.querySelector(".mobile-submenu-stack");
     if (!toggle || !nav || !scrim) return;
 
     var mobileMedia = window.matchMedia
@@ -806,43 +733,9 @@
     nav.setAttribute("aria-hidden", isMobile() ? "true" : "false");
     nav.inert = isMobile();
 
-    function setSubmenu(key, restoreFocus) {
-      var activeKey = String(key || "");
-      var open = !!activeKey;
-      if (primaryNav) primaryNav.hidden = open;
-      if (shortcutNav) shortcutNav.hidden = open;
-      if (submenuStack) {
-        submenuStack.classList.toggle("is-open", open);
-        submenuStack.querySelectorAll(".mobile-submenu").forEach(function (submenu) {
-          var active = submenu.dataset.mobileSubmenuKey === activeKey;
-          submenu.hidden = !active;
-          submenu.setAttribute("aria-hidden", active ? "false" : "true");
-        });
-      }
-      nav.dataset.mobileSubmenu = activeKey;
-      if (restoreFocus) {
-        var target = open
-          ? submenuStack && submenuStack.querySelector('[data-mobile-submenu-key="' + activeKey + '"] .mobile-submenu-back')
-          : nav.querySelector('.main-nav .mega-trigger');
-        if (target) window.requestAnimationFrame(function () { target.focus(); });
-      }
-    }
-
-    function openSubmenu(key) {
-      if (!isMobile() || !key || !submenuStack) return;
-      setSubmenu(key, true);
-    }
-
-    function closeSubmenu(restoreFocus) {
-      setSubmenu("", !!restoreFocus);
-    }
-
-    closeSubmenu(false);
-
     function setOpen(open, options) {
       var active = !!(open && isMobile());
       var wasOpen = document.body.classList.contains("mobile-nav-open");
-      if (!active) closeSubmenu(false);
       document.body.classList.toggle("mobile-nav-open", active);
       header.classList.toggle("mobile-nav-open", active);
       toggle.setAttribute("aria-expanded", active ? "true" : "false");
@@ -860,12 +753,10 @@
       if (typeof headerState.closeMega === "function") {
         headerState.closeMega();
       }
-      closeSubmenu(false);
       setOpen(false, { restoreFocus: true });
     }
 
     headerState.closeMobileMenu = closeMenu;
-    headerState.closeMobileSubmenu = function () { closeSubmenu(false); };
 
     toggle.addEventListener("click", function () {
       var willOpen = !document.body.classList.contains("mobile-nav-open");
@@ -881,24 +772,7 @@
     nav.addEventListener("click", function (event) {
       var target = event.target;
       if (!target || typeof target.closest !== "function") return;
-      var backButton = target.closest("[data-mobile-submenu-back]");
-      if (backButton && isMobile()) {
-        event.preventDefault();
-        event.stopPropagation();
-        closeSubmenu(true);
-        return;
-      }
       var directLink = target.closest("a[href]");
-      var trigger = directLink && directLink.closest(".mega-trigger");
-      if (trigger && isMobile()) {
-        var item = trigger.closest("[data-menu-key]");
-        if (item) {
-          event.preventDefault();
-          event.stopPropagation();
-          openSubmenu(item.dataset.menuKey || "");
-          return;
-        }
-      }
       if (directLink) {
         closeMenu();
       }
@@ -911,7 +785,9 @@
       }
       if (event.key !== "Tab" || !document.body.classList.contains("mobile-nav-open")) return;
       var focusable = Array.prototype.slice.call(nav.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-        .filter(function (node) { return !node.hidden && node.getAttribute("aria-hidden") !== "true"; });
+        .filter(function (node) {
+          return !node.hidden && node.getAttribute("aria-hidden") !== "true" && node.getClientRects().length > 0;
+        });
       if (!focusable.length) return;
       var first = focusable[0];
       var last = focusable.at(-1) || first;
@@ -925,7 +801,6 @@
     });
 
     function handleViewportChange() {
-      closeSubmenu(false);
       if (!isMobile()) setOpen(false);
       nav.setAttribute("aria-hidden", isMobile() ? "true" : "false");
     }
@@ -1042,8 +917,6 @@
     });
 
     ensureMobileDrawerLinks(header);
-    buildMobileSubmenus(header);
-
     bindSearchToggle(headerState);
     bindMegaMenu(header, headerState);
     bindMobileMenu(header, headerState);

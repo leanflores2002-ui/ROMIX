@@ -5,24 +5,24 @@
       "id": "active",
       "title": "ROMIX Active",
       "description": "Diseñado para moverte",
-      "image": "",
-      "alt": "",
+      "image": "/images/Estilo 1.webp",
+      "alt": "Mujer con conjunto deportivo negro en un parque",
       "href": ""
     },
     {
       "id": "everyday",
       "title": "ROMIX Everyday",
       "description": "Comodidad todos los días",
-      "image": "",
-      "alt": "",
+      "image": "/images/Estilo 2.webp",
+      "alt": "Mujer con ropa casual clara en una calle",
       "href": ""
     },
     {
       "id": "elegance",
       "title": "ROMIX Elegance",
       "description": "Tu estilo, tu esencia",
-      "image": "",
-      "alt": "",
+      "image": "/images/Estilo 3.webp",
+      "alt": "Hombre con conjunto negro en un jardín",
       "href": ""
     }
   ]

@@ -1423,3 +1423,74 @@
   .product-detail-page .gallery-pager__button { display: none; }
   .product-detail-page .product-tab-panels { display: none; }
 }
+
+@media (max-width: 640px) {
+  .product-detail-page .gallery-pager .mobile-gallery-dots {
+    top: auto;
+    right: auto;
+    bottom: 14px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    min-height: 0;
+    padding: 6px 9px;
+    gap: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: blur(6px);
+    transform: translateX(-50%);
+  }
+  .product-detail-page .gallery-pager .mobile-gallery-dot {
+    flex: 0 0 6px;
+    width: 6px;
+    height: 6px;
+    transition: width 140ms ease, height 140ms ease, background-color 140ms ease;
+  }
+  .product-detail-page .gallery-pager .mobile-gallery-dot.is-active {
+    flex-basis: 8px;
+    width: 8px;
+    height: 8px;
+  }
+  .product-detail-page .size-selector.is-highlighted {
+    outline: 2px solid rgba(229, 0, 113, .55);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+  .product-detail-page .mobile-sticky-buy {
+    min-height: 64px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+  .product-detail-page .mobile-sticky-buy.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .product-detail-page .mobile-sticky-buy__price {
+    overflow: hidden;
+    font-size: clamp(16px, 4.5vw, 19px);
+    text-overflow: ellipsis;
+  }
+  .product-detail-page .mobile-sticky-buy__button {
+    min-height: 44px;
+    gap: 7px;
+    padding-inline: 12px;
+    font-size: clamp(13px, 3.6vw, 14px);
+    white-space: nowrap;
+  }
+  .product-detail-page .mobile-sticky-buy__icon svg { width: 17px; height: 17px; }
+  .product-detail-page .mobile-sticky-buy__button.is-size-choice .mobile-sticky-buy__icon { display: none; }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .product-detail-page .gallery-pager .mobile-gallery-dot,
+  .product-detail-page .mobile-sticky-buy { transition: none; }
+}

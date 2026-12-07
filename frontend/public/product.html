@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/size-guide-drawer.css?v=19">
-  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=43">
+  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=44">
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-header.css?v=33" />
   <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
@@ -823,6 +823,14 @@
         });
       }
 
+      function hasRequiredProductSize(product) {
+        const declaredSizes = getOrderedProductSizes(product);
+        const inventorySizes = Object.values(product && product.stockByColor || {})
+          .flatMap((colorStock) => Object.keys(colorStock || {}));
+        const sizes = declaredSizes.length ? declaredSizes : inventorySizes;
+        return sizes.some((size) => String(size).trim().toUpperCase() !== 'U');
+      }
+
       function sizeListIncludes(sizeList, sizeValue) {
         if (!Array.isArray(sizeList) || !sizeList.length) return false;
         const rawTarget = String(sizeValue ?? '').trim();
@@ -1097,7 +1105,7 @@
         }
 
         const size = getSelectedSizeValue();
-        if (!size) {
+        if (hasRequiredProductSize(currentProduct) && !size) {
           showSizeError();
           return null;
         }
@@ -2226,7 +2234,7 @@
           <div class="mobile-sticky-buy" id="mobile-sticky-buy" hidden aria-hidden="true">
             <span class="mobile-sticky-buy__price" id="mobile-sticky-price" aria-live="polite"></span>
             <button type="button" class="mobile-sticky-buy__button" id="mobile-sticky-add">
-              ${window.romixIcon("ShoppingCart", { size: "sm" })}<span>Agregar al carrito</span>
+              <span class="mobile-sticky-buy__icon" aria-hidden="true">${window.romixIcon("ShoppingCart", { size: "sm" })}</span><span data-mobile-sticky-label>Elegir talle</span>
             </button>
           </div>
           <div class="zoom-modal" id="zoom-modal" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto" aria-describedby="zoom-help" aria-hidden="true">
@@ -2266,6 +2274,7 @@
         const mobileSticky = detail.querySelector('#mobile-sticky-buy');
         const mobileStickyPrice = detail.querySelector('#mobile-sticky-price');
         const mobileStickyAdd = detail.querySelector('#mobile-sticky-add');
+        const mobileStickyLabel = detail.querySelector('[data-mobile-sticky-label]');
         const galleryPager = detail.querySelector('#gallery-pager');
         const galleryPagerPrev = detail.querySelector('#gallery-pager-prev');
         const galleryPagerNext = detail.querySelector('#gallery-pager-next');
@@ -2336,6 +2345,7 @@
           STOCK_MAX = null;
         }
         const sizeOrder = Array.isArray(product.sizes) ? product.sizes.map(size => String(size.size || size)).filter(Boolean) : [];
+        const productHasRequiredSize = hasRequiredProductSize(product);
         let activeColor = defaultColorName;
         let activeSize = '';
 
@@ -2555,6 +2565,16 @@
             if (galleryPager) galleryPager.hidden = true;
             return;
           }
+          const mainImageFrame = detail.querySelector('.main-image');
+          const mobileQuery = window.matchMedia('(max-width: 640px)');
+          const syncPagerHeight = () => {
+            if (!galleryPager || !mainImageFrame) return;
+            if (mobileQuery.matches) {
+              galleryPager.style.height = Math.round(mainImageFrame.getBoundingClientRect().height) + 'px';
+            } else {
+              galleryPager.style.removeProperty('height');
+            }
+          };
           if (galleryPager) galleryPager.hidden = false;
           mobileGalleryDots.hidden = false;
           mobileGalleryDots.innerHTML = gallery.map((item, index) => `
@@ -2581,47 +2601,214 @@
             const nextIndex = Math.max(0, Math.min(gallery.length - 1, (currentIndex < 0 ? 0 : currentIndex) + (delta < 0 ? 1 : -1)));
             if (nextIndex !== currentIndex) selectVariant(nextIndex);
           }, { passive: true });
+
+          syncPagerHeight();
+          window.requestAnimationFrame(syncPagerHeight);
+          window.addEventListener('resize', syncPagerHeight, { passive: true });
+          mobileQuery.addEventListener?.('change', syncPagerHeight);
+          if (mainImageFrame && typeof ResizeObserver === 'function') {
+            new ResizeObserver(syncPagerHeight).observe(mainImageFrame);
+          }
         }
 
         function setupMobileStickyBuy() {
           if (!mobileSticky || !mobileStickyAdd || !btnAdd) return;
           const mobileQuery = window.matchMedia('(max-width: 640px)');
           const priceArea = detail.querySelector('#product-price-display');
+          const galleryRegion = detail.querySelector('.gallery');
+          const sizeSelector = detail.querySelector('#size-selector');
+          const purchaseRegion = detail.querySelector('.product-buy-section');
+          const observedControls = [galleryRegion, sizeSelector, purchaseRegion].filter(Boolean);
+          const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          let galleryVisible = false;
+          let sizeVisible = false;
+          let purchaseVisible = false;
+          let hideTimer = 0;
+          let focusTimer = 0;
+          let stateFrame = 0;
+
           const syncPrice = () => {
             if (!mobileStickyPrice) return;
             const source = priceArea?.querySelector('.romix-price-current, #product-price, .current-price');
             mobileStickyPrice.textContent = source?.textContent?.trim() || '';
           };
-          const setStickyState = (show) => {
-            const active = mobileQuery.matches && show;
-            mobileSticky.hidden = !active;
-            mobileSticky.setAttribute('aria-hidden', active ? 'false' : 'true');
-            mobileStickyAdd.disabled = btnAdd.disabled;
+
+          const selectedSizeChip = () => sizeWrapper?.querySelector(
+            '.size-chip[aria-pressed="true"], .size-option[aria-pressed="true"], .size-chip.is-active, .size-option.is-active'
+          ) || null;
+
+          const syncStickyAction = () => {
+            if (!mobileStickyLabel) return;
+            if (!productHasRequiredSize) {
+              mobileStickyLabel.textContent = 'Agregar al carrito';
+              mobileStickyAdd.classList.remove('is-size-choice');
+              mobileStickyAdd.disabled = !!btnAdd.disabled;
+              return;
+            }
+
+            const selected = selectedSizeChip();
+            if (!selected) {
+              mobileStickyLabel.textContent = 'Elegir talle';
+              mobileStickyAdd.classList.add('is-size-choice');
+              mobileStickyAdd.disabled = false;
+              return;
+            }
+
+            const unavailable = selected.disabled || selected.classList.contains('size-option--out') || selected.classList.contains('out');
+            mobileStickyLabel.textContent = unavailable ? 'Sin stock' : 'Agregar al carrito';
+            mobileStickyAdd.classList.remove('is-size-choice');
+            mobileStickyAdd.disabled = unavailable || !!btnAdd.disabled;
           };
+
+          const hasBlockingOverlay = () => {
+            const body = document.body;
+            const header = document.querySelector('.romix-shared-header');
+            if (
+              body.classList.contains('romix-cart-drawer-open') ||
+              body.classList.contains('mobile-nav-open') ||
+              body.classList.contains('romix-search-open') ||
+              body.classList.contains('header-search-open') ||
+              body.classList.contains('size-guide-drawer-open') ||
+              header?.classList.contains('utility-menu-open')
+            ) return true;
+
+            return Array.from(document.querySelectorAll('[aria-modal="true"]')).some((dialog) => (
+              !dialog.hidden &&
+              dialog.getAttribute('aria-hidden') !== 'true' &&
+              dialog.getClientRects().length > 0
+            ));
+          };
+
+          const setStickyState = (show) => {
+            syncStickyAction();
+            const active = mobileQuery.matches && show && !hasBlockingOverlay();
+            mobileSticky.setAttribute('aria-hidden', active ? 'false' : 'true');
+            if (active) {
+              window.clearTimeout(hideTimer);
+              if (mobileSticky.hidden) {
+                mobileSticky.hidden = false;
+                window.requestAnimationFrame(() => mobileSticky.classList.add('is-visible'));
+              } else {
+                mobileSticky.classList.add('is-visible');
+              }
+              return;
+            }
+
+            mobileSticky.classList.remove('is-visible');
+            window.clearTimeout(hideTimer);
+            hideTimer = window.setTimeout(() => {
+              if (!mobileSticky.classList.contains('is-visible')) mobileSticky.hidden = true;
+            }, reduceMotion() ? 0 : 180);
+          };
+
+          const elementIsVisible = (element) => {
+            if (!element) return false;
+            const rect = element.getBoundingClientRect();
+            return rect.bottom > 16 && rect.top < window.innerHeight - 16;
+          };
+
           const updateFromViewport = () => {
             if (!mobileQuery.matches) {
               setStickyState(false);
               return;
             }
-            const rect = btnAdd.getBoundingClientRect();
-            setStickyState(rect.bottom <= 0 || rect.top >= window.innerHeight);
+            galleryVisible = elementIsVisible(galleryRegion);
+            sizeVisible = elementIsVisible(sizeSelector);
+            purchaseVisible = elementIsVisible(purchaseRegion || btnAdd);
+            setStickyState(!galleryVisible && !sizeVisible && !purchaseVisible);
           };
-          mobileStickyAdd.addEventListener('click', () => btnAdd.click());
+
+          const scheduleViewportUpdate = () => {
+            if (stateFrame) return;
+            stateFrame = window.requestAnimationFrame(() => {
+              stateFrame = 0;
+              updateFromViewport();
+            });
+          };
+
+          const scrollToSizeSelector = () => {
+            if (!sizeSelector) return;
+            sizeSelector.classList.add('is-highlighted');
+            window.clearTimeout(focusTimer);
+
+            const header = document.querySelector('.romix-shared-header');
+            const headerStyle = header ? window.getComputedStyle(header) : null;
+            const headerOffset = header && headerStyle && ['fixed', 'sticky'].includes(headerStyle.position)
+              ? Math.max(0, header.getBoundingClientRect().height)
+              : 0;
+            const targetTop = Math.max(0, window.scrollY + sizeSelector.getBoundingClientRect().top - headerOffset - 12);
+            window.scrollTo({ top: targetTop, behavior: reduceMotion() ? 'auto' : 'smooth' });
+
+            let completed = false;
+            const finishScroll = () => {
+              if (completed) return;
+              completed = true;
+              const currentHeader = header && headerStyle && ['fixed', 'sticky'].includes(headerStyle.position)
+                ? Math.max(0, header.getBoundingClientRect().bottom)
+                : 0;
+              const correction = sizeSelector.getBoundingClientRect().top - currentHeader - 12;
+              if (correction < -1) window.scrollBy({ top: correction, behavior: 'auto' });
+              const firstAvailableSize = sizeWrapper?.querySelector('button.size-option:not(:disabled)');
+              firstAvailableSize?.focus({ preventScroll: true });
+              focusTimer = window.setTimeout(() => sizeSelector.classList.remove('is-highlighted'), 1400);
+            };
+            window.addEventListener('scrollend', finishScroll, { once: true });
+            window.setTimeout(finishScroll, reduceMotion() ? 0 : 900);
+          };
+
+          mobileStickyAdd.addEventListener('click', () => {
+            syncStickyAction();
+            if (mobileStickyAdd.disabled) return;
+            if (productHasRequiredSize && !getSelectedSizeValue()) {
+              scrollToSizeSelector();
+              return;
+            }
+            btnAdd.click();
+          });
+
           syncPrice();
+          syncStickyAction();
           if (priceArea && typeof MutationObserver === 'function') {
             new MutationObserver(syncPrice).observe(priceArea, { childList: true, subtree: true, characterData: true });
           }
           if ('IntersectionObserver' in window) {
             const observer = new IntersectionObserver((entries) => {
-              const entry = entries[0];
-              setStickyState(mobileQuery.matches && !entry.isIntersecting);
-            }, { threshold: 0.05 });
-            observer.observe(btnAdd);
+              entries.forEach((entry) => {
+                if (entry.target === galleryRegion) galleryVisible = entry.isIntersecting;
+                if (entry.target === sizeSelector) sizeVisible = entry.isIntersecting;
+                if (entry.target === purchaseRegion || entry.target === btnAdd) purchaseVisible = entry.isIntersecting;
+              });
+              setStickyState(mobileQuery.matches && !galleryVisible && !sizeVisible && !purchaseVisible);
+            }, { threshold: 0.01, rootMargin: '-12px 0px -12px 0px' });
+            observedControls.forEach((element) => observer.observe(element));
+            if (!purchaseRegion && !observedControls.includes(btnAdd)) observer.observe(btnAdd);
           } else {
-            window.addEventListener('scroll', updateFromViewport, { passive: true });
+            window.addEventListener('scroll', scheduleViewportUpdate, { passive: true });
           }
-          window.addEventListener('resize', updateFromViewport, { passive: true });
-          mobileQuery.addEventListener?.('change', updateFromViewport);
+          window.addEventListener('resize', scheduleViewportUpdate, { passive: true });
+          mobileQuery.addEventListener?.('change', scheduleViewportUpdate);
+
+          if (sizeWrapper && typeof MutationObserver === 'function') {
+            new MutationObserver(syncStickyAction).observe(sizeWrapper, {
+              attributes: true,
+              attributeFilter: ['aria-pressed', 'class', 'disabled', 'data-state'],
+              childList: true,
+              subtree: true
+            });
+          }
+          if (typeof MutationObserver === 'function') {
+            const overlayObserver = new MutationObserver(scheduleViewportUpdate);
+            overlayObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            const header = document.querySelector('.romix-shared-header');
+            if (header) overlayObserver.observe(header, { attributes: true, attributeFilter: ['class'] });
+            document.querySelectorAll('#header-search, #header-utility-panel, [aria-modal="true"]').forEach((overlay) => {
+              overlayObserver.observe(overlay, {
+                attributes: true,
+                attributeFilter: ['aria-hidden', 'class', 'hidden']
+              });
+            });
+            document.addEventListener('romix:cart-drawer-opened', scheduleViewportUpdate);
+          }
           updateFromViewport();
         }
 
@@ -2836,7 +3023,7 @@
           btnAdd.addEventListener('click', (event) => {
             event.preventDefault();
             const size = getSelectedSizeValue();
-            if (!size) {
+            if (productHasRequiredSize && !size) {
               showSizeError();
               return;
             }
@@ -2850,7 +3037,7 @@
           btnBuy.addEventListener('click', (event) => {
             event.preventDefault();
             const size = getSelectedSizeValue();
-            if (!size) {
+            if (productHasRequiredSize && !size) {
               showSizeError();
               return;
             }

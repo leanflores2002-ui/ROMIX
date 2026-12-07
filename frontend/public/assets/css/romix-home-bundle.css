@@ -694,8 +694,6 @@ h1, h2, .sec-title, .catalog-heading, .cart-title, .product-title {
 .video-hero__slide picture img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .video-hero__slide--video::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.65), rgba(0,0,0,.16) 58%, transparent), linear-gradient(0deg, rgba(0,0,0,.4), transparent 65%); }
 .video-hero__slide--video .video-hero__copy { z-index: 2; }
-.video-hero__slide:not(.video-hero__slide--video)::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,.66), rgba(0,0,0,.18) 58%, transparent), linear-gradient(0deg, rgba(0,0,0,.34), transparent 62%); }
-.video-hero__slide:not(.video-hero__slide--video) .video-hero__copy { z-index: 2; }
 .video-hero__arrow { position: absolute; top: calc(50% - 22px); z-index: 4; display: grid; width: 44px; height: 44px; min-height: 44px; place-items: center; border: 1px solid rgba(255,255,255,.78); border-radius: 50%; background: rgba(19,19,23,.38); color: var(--romix-white); }
 .video-hero__arrow--prev { left: 18px; }
 .video-hero__arrow--next { right: 18px; }

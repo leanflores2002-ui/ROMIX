@@ -63,7 +63,7 @@ async function run(context, origin, width) {
   assert.equal(new URL(await page.locator('#btn-share-email').getAttribute('href')).searchParams.get('body'), text);
   const telegram = new URL(await page.locator('#btn-share-telegram').getAttribute('href'));
   assert.equal(telegram.searchParams.get('text') + '\n\n' + telegram.searchParams.get('url'), text);
-  assert.equal(await page.locator('#btn-share-native').isVisible(), false);
+  assert.equal(await page.locator('#btn-share-native').isVisible(), true);
   // Clipboard fallback: execute the browser's real copy command, record the selected content.
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });

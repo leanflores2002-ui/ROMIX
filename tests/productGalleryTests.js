@@ -22,8 +22,8 @@ assert(!productHtml.includes('hoverZoomActive'), 'No debe quedar zoom por hover'
 assert(!productHtml.includes('--zoom-x') && !productHtml.includes('--zoom-y'), 'No deben quedar variables de zoom inline');
 assert(!productHtml.includes("addEventListener('wheel'"), 'No debe quedar wheel zoom');
 assert(productHtml.includes('zoomApi.setGallery(gallery)'), 'El cambio de color debe mantener sincronizado el lightbox');
-assert(productCss.includes('--product-gallery-height: clamp(520px, 68vh, 700px)'), 'Desktop debe limitar la altura de la galería');
-assert(productCss.includes('height: var(--product-gallery-height)'), 'La imagen y thumbs deben compartir altura controlada');
+assert(productCss.includes('height: 520px; max-height: min(520px, calc(100dvh - 170px))'), 'Desktop debe limitar la altura de la galería al diseño de referencia');
+assert(productCss.includes('height: min(520px, calc(100dvh - 170px))'), 'Las miniaturas deben compartir la altura controlada de la galería');
 assert(productCss.includes('overflow-y: auto; overflow-x: hidden'), 'Las miniaturas desktop deben scrollear internamente');
 assert(productCss.includes('flex-direction: row'), 'Las miniaturas mobile deben ser horizontales');
 assert(productCss.includes('.zoom-modal') && productCss.includes('background: #eef1f2'), 'El zoom debe usar un fondo claro');

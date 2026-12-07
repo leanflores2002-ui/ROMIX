@@ -53,8 +53,10 @@
     if (!image || !imageUrl) return;
 
     image.alt = String(collection.alt || (collection.title + ": " + collection.description)).trim();
+    // The image starts hidden in the markup. Unhide it before assigning src so
+    // loading="lazy" can observe it and dispatch load when it enters the viewport.
+    image.hidden = false;
     image.addEventListener("load", function () {
-      image.hidden = false;
       card.classList.add("has-image");
     }, { once: true });
     image.addEventListener("error", function () {

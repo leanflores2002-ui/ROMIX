@@ -467,7 +467,7 @@
   }
 }
 
-/* Editorial style collection cards are intentionally desktop-only until mobile is requested. */
+/* Editorial style collection cards adapt from a three-column desktop row to a touch rail. */
 .home .style-discovery-section {
   display: grid;
   gap: 0;
@@ -602,7 +602,52 @@
 }
 @media (max-width: 1023px) {
   .home .style-discovery-section {
-    display: none !important;
+    display: grid;
+  }
+  .home .style-discovery-section__head {
+    margin-bottom: 16px;
+  }
+  .home .style-discovery-section__head h2 {
+    font-size: clamp(24px, 4vw, 30px);
+  }
+  .home .style-discovery-section__head p {
+    font-size: 13px;
+  }
+  .home .style-discovery-grid {
+    gap: 8px;
+  }
+  .home .home-style-card__copy {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+  }
+  .home .home-style-card__title {
+    font-size: 12px;
+  }
+  .home .home-style-card__copy p {
+    font-size: clamp(15px, 2vw, 18px);
+  }
+}
+@media (max-width: 760px) {
+  .home .style-discovery-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 280px);
+    grid-template-columns: none;
+    justify-content: start;
+    gap: 12px;
+    width: auto;
+    margin: 0 -16px;
+    padding: 2px 16px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .home .style-discovery-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .home .home-style-card {
+    scroll-snap-align: start;
   }
 }
 @media (prefers-reduced-motion: reduce) {

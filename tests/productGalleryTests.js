@@ -34,6 +34,11 @@ assert(productHtml.includes('id="zoom-thumbs"'), 'El modal debe renderizar minia
 assert(productHtml.includes('id="gallery-pager"'), 'La galería debe renderizar un paginador inferior');
 assert(productHtml.includes('id="gallery-pager-prev"') && productHtml.includes('id="gallery-pager-next"'), 'El paginador debe incluir flechas anterior y siguiente');
 assert(productHtml.includes('id="mobile-gallery-dots"'), 'El paginador debe incluir indicadores de imagen');
+assert(productHtml.includes('gallery = allColorGallery;') && sourceHtml.includes('gallery = allColorGallery;'), 'En móvil el paginador debe conservar todas las fotos navegables al cambiar el color');
+assert(!productHtml.includes('gallery = matchesSelectedColor && selectedGallery.length ? selectedGallery : allColorGallery;'), 'El cambio de color no debe reducir la galería móvil a una sola foto y ocultar los puntos');
+assert(productHtml.includes('if (gallery.length < 2)') && productHtml.includes('mobileGalleryDots.hidden = true;'), 'Los indicadores deben ocultarse cuando solo queda una foto navegable');
+assert(productCss.includes('bottom: 16px;') && productCss.includes('padding: 8px 12px;') && productCss.includes('gap: 7px;'), 'La cápsula de indicadores debe quedar dentro del borde inferior de la foto con el espaciado de referencia');
+assert(productCss.includes('flex: 0 0 7px;') && productCss.includes('background: rgba(255, 255, 255, .82);'), 'Los puntos móviles deben tener el diámetro y la cápsula blanca semitransparente previstos');
 assert(productHtml.includes('activeGalleryIndex - 1') && productHtml.includes('activeGalleryIndex + 1'), 'Las flechas deben cambiar la imagen activa');
 assert(productCss.includes('.gallery-pager__button') && productCss.includes('.gallery-pager .mobile-gallery-dot'), 'El paginador debe tener estilos propios responsive');
 assert(productCss.includes('position: static; width: auto; height: auto'), 'La imagen del zoom no debe ocupar el stage por absolute 100%');

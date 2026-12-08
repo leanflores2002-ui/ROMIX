@@ -1428,7 +1428,7 @@
   .product-detail-page .gallery-pager .mobile-gallery-dots {
     top: auto;
     right: auto;
-    bottom: 14px;
+    bottom: 16px;
     left: 50%;
     display: flex;
     align-items: center;
@@ -1441,7 +1441,7 @@
     scrollbar-width: none;
     overscroll-behavior-x: contain;
     min-height: 0;
-    padding: 6px 9px;
+    padding: 8px 12px;
     gap: 7px;
     border-radius: 999px;
     background: rgba(255, 255, 255, .82);
@@ -1450,9 +1450,9 @@
   }
   .product-detail-page .gallery-pager .mobile-gallery-dots::-webkit-scrollbar { display: none; }
   .product-detail-page .gallery-pager .mobile-gallery-dot {
-    flex: 0 0 6px;
-    width: 6px;
-    height: 6px;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
     transition: width 140ms ease, height 140ms ease, background-color 140ms ease;
   }
   .product-detail-page .gallery-pager .mobile-gallery-dot.is-active {

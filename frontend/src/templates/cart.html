@@ -974,8 +974,20 @@
 <!-- ROMIX:INCLUDE:FOOTER -->
   <script src="assets/js/romix-image-utils.js?v=23"></script>
     <script src="assets/js/color-utils.js?v=19"></script>
-  <script src="assets/js/cart.js?v=26"></script>
+  <script src="assets/js/cart.js?v=27"></script>
   <script>
+    function decodeLegacyCartText(value) {
+      if (value == null) return '';
+      const text = String(value);
+      const bytes = Array.from(text, character => character.codePointAt(0));
+      if (bytes.some(byte => byte > 0xff) || typeof TextDecoder !== 'function') return text;
+      try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(bytes)) || text;
+      } catch {
+        return text;
+      }
+    }
+
     // Correccion basica de textos mal decodificados
     (function(){
       const map = [
@@ -992,12 +1004,7 @@
       }
       function fixUtf8(s){
         if (!s || typeof s !== 'string') return s;
-        try {
-          const decoded = decodeURIComponent(escape(s));
-          return decoded || s;
-        } catch {
-          return s;
-        }
+        return decodeLegacyCartText(s);
       }
       function fixAll(){ try{ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null); const ns=[]; while(w.nextNode()) ns.push(w.currentNode); ns.forEach(n=> { const fx=fixUtf8(fixText(n.nodeValue)); if(fx&&fx!==n.nodeValue) n.nodeValue=fx; }); }catch{} }
       document.addEventListener('DOMContentLoaded', fixAll);
@@ -1021,14 +1028,7 @@
     let inventoryLoading = true;
 
     function decodeCartValue(value) {
-      if (value == null) return '';
-      const text = String(value);
-      if (typeof window.decodeURIComponent === 'function') {
-        try {
-          return decodeURIComponent(escape(text));
-        } catch {}
-      }
-      return text;
+      return decodeLegacyCartText(value);
     }
 
     function getCartDisplayItem(item) {
@@ -1220,7 +1220,7 @@
         orderWindow = window.open('about:blank', '_blank');
         if (orderWindow) {
           orderWindow.opener = null;
-          orderWindow.location.href = `https://wa.me/${WA_NUMBER}?text=${message}`;
+          orderWindow.location.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
         }
       } catch {
         try { if (orderWindow) orderWindow.close(); } catch { /* Browser may deny access. */ }

@@ -17,18 +17,40 @@ async function load(seed = {}, blocked = false) {
   await new Promise(resolve => dom.window.addEventListener('load', resolve, { once: true }));
   return dom;
 }
-const product = { productId: 'p1', name: 'Remerón & algodón', color: 'Azul', size: '2', price: 5000, qty: 1 };
+const product = { productId: 'p1', name: 'Remerón & algodón', type: 'remeras', color: 'Azul', size: '2', price: 5000, qty: 1 };
 (async () => {
   const dom = await load();
   try {
     const { romixCart: cart } = dom.window;
-    const message = decodeURIComponent(cart.buildWhatsAppMessage([product, { ...product, name: 'Blusa 50% + algodón', size: 'U', qty: 2 }]));
-    assert.ok(message.startsWith('¡Hola! 👋 Te paso mi pedido de ROMIX.'));
-    assert.ok(message.includes('🛍️ *DETALLE DEL PEDIDO*'));
-    assert.ok(message.includes('*1. Remerón & algodón*') && message.includes('*2. Blusa 50% + algodón*'));
-    assert.ok(message.includes('Color: Azul · Talle: U · Cant: 2'));
-    assert.ok(message.includes('📦 *Total: 3 unidades*') && message.endsWith('¡Gracias! 😊'));
-    assert.ok(!message.includes('$'));
+    const message = cart.buildWhatsAppMessage([
+      product,
+      { ...product, name: 'Blusa niña 50% + algodón & lino', color: 'Rosa & coral', size: 'U', qty: 2 }
+    ]);
+    assert.equal(message, [
+      '¡Hola! Te paso mi pedido de ROMIX.',
+      '',
+      '*DETALLE DEL PEDIDO*',
+      '',
+      '*1. Remerón & algodón*',
+      'Color: Azul',
+      'Talle: 2',
+      'Cantidad: 1',
+      '',
+      '*2. Blusa niña 50% + algodón & lino*',
+      'Color: Rosa & coral',
+      'Talle: U',
+      'Cantidad: 2',
+      '',
+      '*Total: 3 unidades*',
+      '',
+      '¡Gracias!'
+    ].join('\n'));
+    assert.equal(cart.buildWhatsAppMessage([product]), [
+      '¡Hola! Te paso mi pedido de ROMIX.', '', '*DETALLE DEL PEDIDO*', '',
+      '*1. Remerón & algodón*', 'Color: Azul', 'Talle: 2', 'Cantidad: 1', '',
+      '*Total: 1 unidad*', '', '¡Gracias!'
+    ].join('\n'));
+    assert.doesNotMatch(message, /\p{Extended_Pictographic}|\uFFFD/u, 'Message must not contain emoji or replacement characters');
     const measured = [];
     dom.window.addEventListener('romix:analytics-cart-added', event => measured.push(event.detail.item.qty));
     cart.addToCart(product);

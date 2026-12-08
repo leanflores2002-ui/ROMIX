@@ -499,27 +499,28 @@
 
   const buildWhatsAppMessage = (cart = getCart()) => {
     if (!Array.isArray(cart) || !cart.length) return '';
-    const clean = (value) => decodeCartText(value).replace(/[\r\n]+/g, ' ').trim();
+    const clean = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
     const lines = [
-      '\u00a1Hola! \u{1f44b} Te paso mi pedido de ROMIX.',
+      '¡Hola! Te paso mi pedido de ROMIX.',
       '',
-      '\u{1f6cd}\ufe0f *DETALLE DEL PEDIDO*',
+      '*DETALLE DEL PEDIDO*',
       '',
     ];
     cart.forEach((item, index) => {
       const qty = Math.max(0, Number(item.qty ?? item.quantity) || 0);
       const name = clean(item.name) || 'Producto';
-      const type = clean(item.type);
       const color = clean(item.colorName ?? item.color) || 'A confirmar';
       const size = clean(item.talle ?? item.size) || 'A confirmar';
-      const label = type ? `${name} (${type})` : name;
-      lines.push(`*${index + 1}. ${label}*`);
-      lines.push(`Color: ${color} · Talle: ${size} · Cant: ${qty}`);
-      if (index < cart.length - 1) lines.push('');
+      if (index > 0) lines.push('');
+      lines.push(`*${index + 1}. ${name}*`);
+      lines.push(`Color: ${color}`);
+      lines.push(`Talle: ${size}`);
+      lines.push(`Cantidad: ${qty}`);
     });
     const totalItems = Math.max(0, Math.round(Number(getCartTotals(cart).totalItems) || 0));
-    lines.push('', `\u{1f4e6} *Total: ${totalItems} unidades*`, '', '\u00a1Gracias! \u{1f60a}');
-    return encodeURIComponent(lines.join('\n'));
+    const totalLabel = totalItems === 1 ? 'unidad' : 'unidades';
+    lines.push('', `*Total: ${totalItems} ${totalLabel}*`, '', '¡Gracias!');
+    return lines.join('\n');
   };
 
   const DRAWER_HIDE_MS = 220;

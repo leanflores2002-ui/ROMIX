@@ -53,9 +53,9 @@ function assert(condition, message) {
   const cart = [
     {
       id: '1',
-      name: 'Calza%20gofrada%20lycra%20dama',
+      name: 'Calza gofrada lycra dama',
       type: 'calzas',
-      color: 'Azul%20Intenso',
+      color: 'Azul Intenso',
       size: '2',
       quantity: 1,
       price: 11500,
@@ -63,9 +63,9 @@ function assert(condition, message) {
     },
     {
       id: '2',
-      name: 'Blusa%20clásica',
+      name: 'Blusa clásica 50% & niña',
       type: 'remeras',
-      color: 'Coral',
+      color: 'Coral & rosa',
       size: '4',
       quantity: 2,
       price: 7200,
@@ -79,15 +79,30 @@ function assert(condition, message) {
 
   const url = new URL(events[0].url);
   const textParam = url.searchParams.get('text') || '';
-  const message = decodeURIComponent(textParam);
-
-  assert(message.includes('Calza gofrada lycra dama (calzas)'), 'Product name should be decoded');
-  assert(message.includes('Color: Azul Intenso'), 'Color should be decoded');
-  assert(message.includes('Talle: 2'), 'Numeric size must appear in the message');
-  assert(message.includes('Talle: 4'), 'All cart entries must show their sizes');
-  assert(!message.includes('Total:') && !message.includes('$'), 'WhatsApp orders must not include prices or a total');
-  assert(message.includes('Cant: 1') && message.includes('Cant: 2'), 'Requested quantities must be preserved');
-  assert(!message.includes('Talle: U'), 'Fallback size marker should not leak into the message');
+  const message = textParam;
+  assert(url.pathname === '/5491154272065', 'The business WhatsApp number must remain unchanged');
+  assert(events[0].url.includes(`?text=${encodeURIComponent(message)}`), 'The Unicode message should be encoded exactly once in the URL');
+  assert(message === [
+    '¡Hola! Te paso mi pedido de ROMIX.',
+    '',
+    '*DETALLE DEL PEDIDO*',
+    '',
+    '*1. Calza gofrada lycra dama*',
+    'Color: Azul Intenso',
+    'Talle: 2',
+    'Cantidad: 1',
+    '',
+    '*2. Blusa clásica 50% & niña*',
+    'Color: Coral & rosa',
+    'Talle: 4',
+    'Cantidad: 2',
+    '',
+    '*Total: 3 unidades*',
+    '',
+    '¡Gracias!'
+  ].join('\n'), 'The final WhatsApp query should preserve the exact formatted Unicode message');
+  assert(!message.includes('$'), 'WhatsApp orders must not include monetary prices');
+  assert(!/\p{Extended_Pictographic}|\uFFFD/u.test(message), 'WhatsApp text must not contain emoji or replacement characters');
 
   dom.window.close();
   console.log('cartOrderTests: passed');

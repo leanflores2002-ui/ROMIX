@@ -499,22 +499,28 @@
 
   const buildWhatsAppMessage = (cart = getCart()) => {
     if (!Array.isArray(cart) || !cart.length) return '';
-    const lines = cart.map((item) => {
-      const qty = Number(item.qty ?? item.quantity) || 0;
-      const name = decodeCartText(item.name) || 'Producto';
-      const type = decodeCartText(item.type);
-      const color = decodeCartText(item.colorName ?? item.color);
-      const size = decodeCartText(item.talle ?? item.size);
-      const label = type ? `${name} (${type})` : name;
-      const parts = [
-        `- ${label}`,
-        color ? `Color: ${color}` : '',
-        size ? `Talle: ${size}` : '',
-        `Cant: ${qty}`,
-      ].filter(Boolean);
-      return parts.join(' | ');
+    const clean = (value) => String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
+    const lines = [
+      '¡Hola! Te paso mi pedido de ROMIX.',
+      '',
+      '*DETALLE DEL PEDIDO*',
+      '',
+    ];
+    cart.forEach((item, index) => {
+      const qty = Math.max(0, Number(item.qty ?? item.quantity) || 0);
+      const name = clean(item.name) || 'Producto';
+      const color = clean(item.colorName ?? item.color) || 'A confirmar';
+      const size = clean(item.talle ?? item.size) || 'A confirmar';
+      if (index > 0) lines.push('');
+      lines.push(`*${index + 1}. ${name}*`);
+      lines.push(`Color: ${color}`);
+      lines.push(`Talle: ${size}`);
+      lines.push(`Cantidad: ${qty}`);
     });
-    return encodeURIComponent(lines.join('\n'));
+    const totalItems = Math.max(0, Math.round(Number(getCartTotals(cart).totalItems) || 0));
+    const totalLabel = totalItems === 1 ? 'unidad' : 'unidades';
+    lines.push('', `*Total: ${totalItems} ${totalLabel}*`, '', '¡Gracias!');
+    return lines.join('\n');
   };
 
   const DRAWER_HIDE_MS = 220;
@@ -706,7 +712,7 @@
             <h3 id="romix-cart-drawer-recommendations-title">Te puede interesar</h3>
             <div class="romix-cart-drawer-recommendations__controls" aria-label="Controles de recomendaciones">
               <button id="romix-cart-drawer-recommendations-prev" class="romix-icon-btn" type="button" aria-label="Ver recomendaciones anteriores" aria-controls="romix-cart-drawer-recommendations-list"><span data-romix-icon="ChevronLeft" data-romix-icon-size="xs"></span></button>
-              <button id="romix-cart-drawer-recommendations-next" class="romix-icon-btn" type="button" aria-label="Ver recomendaciones siguientes" aria-controls="romix-cart-drawer-recommendations-list"><span data-romix-icon="ChevronRight" data-romix-icon-size="xs"></span></button>
+              <button id="romix-cart-drawer-recommendations-next" class="romix-icon-btn" type="button" aria-label="Ver más recomendaciones" aria-controls="romix-cart-drawer-recommendations-list"><span class="romix-cart-drawer-recommendations__more-label">Ver más</span><span data-romix-icon="ChevronRight" data-romix-icon-size="xs"></span></button>
             </div>
           </div>
           <div class="romix-cart-drawer-recommendations__viewport">
@@ -718,7 +724,7 @@
         <div class="romix-cart-drawer__subtotal"><span>Subtotal</span><strong>$0</strong></div>
         <div class="romix-cart-drawer__actions">
           <a class="romix-btn romix-btn--secondary" data-cart-drawer-link="cart" href="cart.html">Ver carrito</a>
-          <a class="romix-btn romix-btn--primary" data-cart-drawer-link="order" href="cart.html#order-btn">Enviar pedido</a>
+          <a class="romix-btn romix-btn--primary" data-cart-drawer-link="order" href="cart.html#order-btn"><span class="cart-drawer-order-label--desktop">Enviar pedido</span><span class="cart-drawer-order-label--mobile">Finalizar compra</span></a>
         </div>
       </div>`;
 

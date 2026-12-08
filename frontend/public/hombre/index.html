@@ -46,14 +46,14 @@
 <noscript>
 </noscript>
   <link rel="preload" as="fetch" href="assets/data/products.json" crossorigin="anonymous" />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/css/romix-design-system.css?v=23" />
-  <link rel="stylesheet" href="assets/css/romix-catalog-pages.css?v=26" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
+  <link rel="stylesheet" href="assets/css/romix-catalog-pages.css?v=43" />
   <link rel="icon" href="images/branding/romix-logo-icon.webp" type="image/webp" sizes="180x180" />
   <link rel="apple-touch-icon" href="images/branding/romix-logo-icon.webp" sizes="180x180" />
-  <link rel="stylesheet" href="assets/css/romix-pricing.css?v=23" />
-  <link rel="stylesheet" href="assets/css/romix-header.css?v=26" />
-  <link rel="stylesheet" href="assets/css/romix-product-card.css?v=4" />
+  <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
+  <link rel="stylesheet" href="assets/css/romix-header.css?v=33" />
+  <link rel="stylesheet" href="assets/css/romix-product-card.css?v=23" />
   <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2" />
   <link rel="stylesheet" href="assets/css/romix-footer.css?v=23" />
   <script defer src="/assets/js/romix-analytics.js?v=3"></script>
@@ -61,7 +61,18 @@
 <body data-catalog-scope="hombre" data-category-page="hombre">
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
 <!-- ROMIX:SHELL:HEADER:START -->
-<div class="romix-announcement" role="note">ENV&Iacute;OS Y RETIROS COORDINADOS &middot; CONSULT&Aacute; DISPONIBILIDAD</div>
+<div class="romix-announcement" role="status" aria-live="polite">
+  <span class="romix-announcement__messages">
+    <span class="romix-announcement__message is-active" data-romix-announcement-message aria-hidden="false">
+      <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Truck" data-romix-icon-size="sm"></span></span>
+      <span>ENV&Iacute;OS Y RETIROS COORDINADOS</span>
+    </span>
+    <span class="romix-announcement__message" data-romix-announcement-message aria-hidden="true" hidden>
+      <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Package" data-romix-icon-size="sm"></span></span>
+      <span>CONSULT&Aacute; DISPONIBILIDAD</span>
+    </span>
+  </span>
+</div>
 <header class="site-header romix-shared-header" data-romix-shell="header-v1">
   <div class="container header-row">
     <a class="brand site-logo-link" href="index.html" aria-label="ROMIX inicio"><picture><source srcset="images/optimized/branding/romix-logo-360.webp 360w, images/optimized/branding/romix-logo-720.webp 720w" sizes="(max-width: 900px) 156px, 184px" type="image/webp" /><img class="site-logo site-logo--header" src="images/optimized/branding/romix-logo-360.webp" alt="ROMIX" width="360" height="120" decoding="async" /></picture></a>
@@ -89,8 +100,7 @@
       <button class="icon-btn romix-icon-btn header-search-desktop" type="button" data-search-toggle="true" aria-label="Abrir buscador" aria-controls="header-search" aria-expanded="false"><span data-romix-icon="Search" data-romix-icon-size="md"></span></button>
       <button class="icon-btn romix-icon-btn header-search-mobile" type="button" data-search-toggle="true" aria-label="Abrir buscador" aria-controls="header-search" aria-expanded="false"><span data-romix-icon="Search" data-romix-icon-size="md"></span></button>
       <a class="cart-pill" href="cart.html" aria-label="Carrito de compras" aria-controls="romix-cart-drawer" aria-expanded="false">
-        <span class="cart-pill__icon" aria-hidden="true"><span data-romix-icon="ShoppingCart" data-romix-icon-size="md"></span></span>
-        <span class="cart-pill__text"><strong>Carrito</strong></span>
+        <span class="cart-pill__icon" aria-hidden="true"><span data-romix-icon="ShoppingBag" data-romix-icon-size="md"></span></span>
         <span class="icon-badge" id="cart-count" aria-hidden="true">0</span>
       </a>
       <button class="icon-btn romix-icon-btn header-utility-menu" id="toggle-utility-menu" type="button" aria-label="Abrir menú de utilidades" aria-controls="header-utility-panel" aria-expanded="false"><span data-romix-icon="Menu" data-romix-icon-size="md"></span></button>
@@ -130,98 +140,24 @@
   </div>
 </header>
 <script src="assets/js/romix-icons.js?v=19"></script>
-  <script src="assets/js/romix-product-card.js?v=4"></script>
-  <script src="assets/js/romix-pricing.js?v=24"></script>
-  <script src="assets/js/romix-cart-recommendations.js?v=3"></script>
+  <script src="assets/js/romix-product-card.js?v=5"></script>
+  <script src="assets/js/romix-pricing.js?v=28"></script>
+  <script src="assets/js/romix-cart-recommendations.js?v=5"></script>
 <!-- ROMIX:SHELL:HEADER:END -->
 
 
   <div id="filters-overlay" class="filters-overlay" aria-hidden="true"></div>
 
   <main id="main-content" class="catalog-page">
-    <h1 id="page-title" class="catalog-heading">Ropa para hombre ROMIX</h1>
-    <p class="catalog-intro">Recorré las prendas del catálogo de hombre. Consultá las opciones de cada producto y usá los filtros para encontrar lo que buscás.</p>
-    <nav class="catalog-nav" aria-label="Catálogos por sección"><a href="catalogo.html" data-scope="catalogo">Todo el catálogo</a> · <a href="/mujer/" data-scope="mujer">Mujer</a> · <a href="/hombre/" data-scope="hombre">Hombre</a> · <a href="/ninos/" data-scope="ninos">Niños</a></nav>
-    <noscript><p class="catalog-noscript">Podés abrir cada producto del listado. Activá JavaScript para usar los filtros interactivos.</p></noscript>
-
-    <div class="catalog-layout">
-      <aside id="filters-sidebar" class="filters-sidebar" aria-label="Filtros">
-        <div class="filters-head">
-          <div class="filters-title-wrap">
-            <h2 class="filters-title">FILTROS</h2>
-            <span class="filters-line" aria-hidden="true"></span>
-          </div>
-          <button id="close-filters" type="button" class="sidebar-close" aria-label="Cerrar filtros">
-            <span data-romix-icon="X" data-romix-icon-size="sm"></span>
-            Cerrar
-          </button>
-        </div>
-        <div class="filters-scroll">
-        <section class="filters-group mobile-sort-group" aria-labelledby="mobile-sort-title">
-          <h3 id="mobile-sort-title" class="mobile-sort-title">ORDENAR</h3>
-          <select id="products-sort-mobile" class="products-sort-select mobile-sort-select" aria-label="Ordenar productos" data-sort-control="true">
-            <option value="recommended" selected>Recomendados</option>
-            <option value="price-asc">Menor a mayor precio</option>
-            <option value="price-desc">Mayor a menor precio</option>
-          </select>
-        </section>
-
-        <button id="clear-filters" type="button" class="filters-clear romix-btn romix-btn--ghost">
-          <span data-romix-icon="RotateCcw" data-romix-icon-size="sm"></span>
-          Limpiar todo
-        </button>
-
-        <section class="filters-group" aria-labelledby="filters-category-title">
-          <h3 id="filters-category-title">CATEGOR&Iacute;AS</h3>
-          <div id="category-options" class="filter-list"></div>
-        </section>
-
-        <section class="filters-group" id="price-filter-group" aria-labelledby="filters-price-title">
-          <h3 id="filters-price-title"><span class="filter-heading-icon" aria-hidden="true"><span data-romix-icon="Tag" data-romix-icon-size="sm"></span></span>PRECIO</h3>
-          <div class="filter-price-range">
-            <label for="price-min"><span>Precio m&iacute;nimo</span><input id="price-min" type="number" min="0" inputmode="numeric" placeholder="$ m&iacute;nimo" /></label>
-            <span class="filter-price-range__dash" aria-hidden="true">&mdash;</span>
-            <label for="price-max"><span>Precio m&aacute;ximo</span><input id="price-max" type="number" min="0" inputmode="numeric" placeholder="$ m&aacute;ximo" /></label>
-            <button id="apply-price-filter" type="button" class="romix-btn romix-btn--secondary romix-btn--sm">Aplicar</button>
-          </div>
-          <p id="price-filter-error" class="filter-helper" role="alert" hidden>El m&aacute;ximo debe ser mayor o igual al m&iacute;nimo.</p>
-        </section>
-
-        <section class="filters-group" aria-labelledby="filters-season-title">
-          <h3 id="filters-season-title">TEMPORADA</h3>
-          <div id="season-options" class="filter-list"></div>
-        </section>
-
-        <section class="filters-group" id="section-filter-group" aria-labelledby="filters-section-title">
-          <h3 id="filters-section-title">SECCI&Oacute;N</h3>
-          <div id="section-options" class="filter-list"></div>
-        </section>
-
-        <section class="filters-group" id="size-filter-group" aria-labelledby="filters-size-title">
-          <h3 id="filters-size-title">TALLES</h3>
-          <p id="size-helper" class="filter-helper" hidden>Seleccioná una sección para ver los talles disponibles</p>
-          <div id="size-options" class="size-grid"></div>
-          <button id="size-more-btn" class="filter-more romix-btn romix-btn--ghost" type="button">Ver más</button>
-        </section>
-
-        <section class="filters-group" aria-labelledby="filters-colors-title">
-          <h3 id="filters-colors-title">COLORES</h3>
-          <div id="color-options" class="filter-list"></div>
-          <button id="color-more-btn" class="filter-more romix-btn romix-btn--ghost" type="button">Ver más</button>
-        </section>
-
-        <section class="filters-group" id="sale-filter-group" aria-labelledby="filters-sale-title">
-          <h3 id="filters-sale-title"><span class="filter-heading-icon" aria-hidden="true"><span data-romix-icon="Tag" data-romix-icon-size="sm"></span></span>OFERTAS</h3>
-          <label class="filter-option"><input type="checkbox" data-group="sale" value="1" /><span>Solo productos en oferta</span></label>
-        </section>
-
-        </div>
-      </aside>
-
-      <section class="products-wrap" aria-label="Listado de productos">
-        <div class="products-top">
-          <p id="products-summary" class="products-summary">15 productos publicados</p>
-          <button id="toggle-filters" type="button" class="filters-toggle-btn romix-btn romix-btn--outline" aria-controls="filters-sidebar" aria-expanded="true">
+    <header class="catalog-header">
+      <div class="catalog-breadcrumb-row">
+        <div class="catalog-breadcrumb-slot"></div>
+        <p id="products-summary" class="products-summary">15 productos publicados</p>
+      </div>
+      <div class="catalog-title-row">
+        <h1 id="page-title" class="catalog-heading">Ropa para hombre</h1>
+        <div class="products-top" aria-label="Controles del catálogo">
+          <button id="toggle-filters" type="button" class="filters-toggle-btn" aria-controls="filters-sidebar" aria-expanded="true">
             <span data-romix-icon="SlidersHorizontal" data-romix-icon-size="sm" aria-hidden="true"></span>
             <span class="filters-toggle-label">Ocultar filtros</span>
           </button>
@@ -238,6 +174,35 @@
             Filtros
           </button>
         </div>
+      </div>
+    </header>
+    <p class="catalog-intro">Recorré las prendas del catálogo de hombre. Consultá las opciones de cada producto y usá los filtros para encontrar lo que buscás.</p>
+    <nav class="catalog-nav" aria-label="Catálogos por sección"><a href="catalogo.html" data-scope="catalogo">Todo el catálogo</a> · <a href="/mujer/" data-scope="mujer">Mujer</a> · <a href="/hombre/" data-scope="hombre">Hombre</a> · <a href="/ninos/" data-scope="ninos">Niños</a></nav>
+    <noscript><p class="catalog-noscript">Podés abrir cada producto del listado. Activá JavaScript para usar los filtros interactivos.</p></noscript>
+
+    <div class="catalog-layout">
+      <aside id="filters-sidebar" class="filters-sidebar" aria-label="Filtros">
+        <div class="filters-head">
+          <div class="filters-title-wrap">
+            <span class="filters-title-icon" data-romix-icon="SlidersHorizontal" data-romix-icon-size="md" aria-hidden="true"></span>
+            <h2 class="filters-title">Filtros</h2>
+            <span class="filters-line" aria-hidden="true"></span>
+          </div>
+          <button id="clear-filters" type="button" class="filters-clear romix-btn romix-btn--ghost">Limpiar filtros</button>
+          <button id="close-filters" type="button" class="sidebar-close" aria-label="Cerrar filtros">
+            <span data-romix-icon="X" data-romix-icon-size="sm"></span>
+            Cerrar
+          </button>
+        </div>
+        <div class="filters-scroll">
+        <section class="filters-group mobile-sort-group" aria-labelledby="mobile-sort-title">
+          <h3 id="mobile-sort-title" class="mobile-sort-title">ORDENAR</h3>
+          <select id="products-sort-mobile" class="products-sort-select mobile-sort-select" aria-label="Ordenar productos" data-sort-control="true">
+            <option value="recommended" selected>Recomendados</option>
+            <option value="price-asc">Menor a mayor precio</option>
+            <option value="price-desc">Mayor a menor precio</option>
+          </select>
+        </section>
 
         <section id="active-filters-bar" class="active-filters-bar is-empty" aria-label="Filtros activos" aria-live="polite" hidden>
           <div class="active-filters-header">
@@ -247,213 +212,251 @@
           <div id="active-filters-list" class="active-filters-list"></div>
         </section>
 
+        <section class="filters-group" data-filter-group="categories" aria-labelledby="filters-category-title">
+          <h3 id="filters-category-title">Categor&iacute;as</h3>
+          <div id="category-options" class="filter-list"></div>
+          <button id="category-more-btn" class="filter-more romix-btn romix-btn--ghost" type="button">Ver m&aacute;s</button>
+        </section>
+
+        <section class="filters-group" data-filter-group="season" aria-labelledby="filters-season-title">
+          <h3 id="filters-season-title">Temporada</h3>
+          <div id="season-options" class="filter-list"></div>
+        </section>
+
+        <section class="filters-group" id="section-filter-group" data-filter-group="section" aria-labelledby="filters-section-title">
+          <h3 id="filters-section-title">Secci&oacute;n</h3>
+          <div id="section-options" class="filter-list"></div>
+        </section>
+
+        <section class="filters-group" id="size-filter-group" data-filter-group="sizes" aria-labelledby="filters-size-title">
+          <h3 id="filters-size-title">Talle</h3>
+          <p id="size-helper" class="filter-helper" hidden>Seleccioná una sección para ver los talles disponibles</p>
+          <div id="size-options" class="size-grid"></div>
+          <button id="size-more-btn" class="filter-more romix-btn romix-btn--ghost" type="button">Ver más</button>
+        </section>
+
+        <section class="filters-group" data-filter-group="colors" aria-labelledby="filters-colors-title">
+          <h3 id="filters-colors-title">Color</h3>
+          <div id="color-options" class="filter-list"></div>
+          <button id="color-more-btn" class="filter-more romix-btn romix-btn--ghost" type="button">Ver más</button>
+        </section>
+
+        <section class="filters-group" id="price-filter-group" data-filter-group="price" aria-labelledby="filters-price-title">
+          <h3 id="filters-price-title">Precio</h3>
+          <div class="filter-price-range">
+            <label for="price-min"><span>Precio m&iacute;nimo</span><input id="price-min" type="number" min="0" inputmode="numeric" placeholder="$ m&iacute;nimo" /></label>
+            <span class="filter-price-range__dash" aria-hidden="true">&mdash;</span>
+            <label for="price-max"><span>Precio m&aacute;ximo</span><input id="price-max" type="number" min="0" inputmode="numeric" placeholder="$ m&aacute;ximo" /></label>
+            <button id="apply-price-filter" type="button" class="romix-btn romix-btn--secondary romix-btn--sm">Aplicar</button>
+          </div>
+          <div class="price-range-slider" aria-label="Rango de precios">
+            <input id="price-range-min" type="range" min="0" max="100000" value="0" step="100" aria-label="Precio mínimo" />
+            <input id="price-range-max" type="range" min="0" max="100000" value="100000" step="100" aria-label="Precio máximo" />
+          </div>
+          <p id="price-filter-error" class="filter-helper" role="alert" hidden>El m&aacute;ximo debe ser mayor o igual al m&iacute;nimo.</p>
+        </section>
+
+        <section class="filters-group" id="sale-filter-group" data-filter-group="sale" aria-labelledby="filters-sale-title">
+          <h3 id="filters-sale-title">Ofertas</h3>
+          <label class="filter-option"><input type="checkbox" data-group="sale" value="1" /><span>Solo productos en oferta</span></label>
+        </section>
+
+        </div>
+      </aside>
+
+      <section class="products-wrap" aria-label="Listado de productos">
         <div id="product-grid" class="grid" aria-live="polite"><article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/babucha-rustico-con-lycra-hombre/" aria-label="Ver Babucha rustico con lycra hombre">
     <img src="images/thumbs/babucha_rustico_lycra_hombre_negro.webp" alt="Babucha rustico con lycra hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_negro.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/babucha_rustico_lycra_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_rustico_lycra_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_azul_marino.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_azul_marino.webp" aria-label="Ver variante Azul marino" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_rustico_lycra_hombre_azul_marino.webp" alt="Azul marino" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_rustico_lycra_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/babucha-rustico-con-lycra-hombre/">Babucha rustico con lycra hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">$14.500</span></span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>4 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_negro.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/babucha_rustico_lycra_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_rustico_lycra_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_azul_marino.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_azul_marino.webp" aria-label="Ver variante Azul marino" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_rustico_lycra_hombre_azul_marino.webp" alt="Azul marino" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/babucha_rustico_lycra_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/babucha_rustico_lycra_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_rustico_lycra_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/babucha-rustico-con-lycra-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/babucha-lycra-jogger-jaspeado-hombre/" aria-label="Ver Babucha lycra jogger jaspeado hombre">
     <img src="images/thumbs/babucha_lycra_jogger_hombre_gris_melange_jaspeado.webp" alt="Babucha lycra jogger jaspeado hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_gris_melange_jaspeado.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_gris_melange_jaspeado.webp" aria-label="Ver variante Gris melange" aria-pressed="true" aria-current="true"><img src="images/thumbs/babucha_lycra_jogger_hombre_gris_melange_jaspeado.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_azul_jaspeado.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_azul_jaspeado.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_lycra_jogger_hombre_azul_jaspeado.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_gris_oscuro_jaspeado.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_gris_oscuro_jaspeado.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_lycra_jogger_hombre_gris_oscuro_jaspeado.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/babucha-lycra-jogger-jaspeado-hombre/">Babucha lycra jogger jaspeado hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $16.000</span></span><span class="romix-price-range-note">Talles comunes: $16.000 · Talles 6, 7, 8: $16.800</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>3 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_gris_melange_jaspeado.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_gris_melange_jaspeado.webp" aria-label="Ver variante Gris melange" aria-pressed="true" aria-current="true"><img src="images/thumbs/babucha_lycra_jogger_hombre_gris_melange_jaspeado.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_azul_jaspeado.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_azul_jaspeado.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_lycra_jogger_hombre_azul_jaspeado.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_gris_oscuro_jaspeado.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_gris_oscuro_jaspeado.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/babucha_lycra_jogger_hombre_gris_oscuro_jaspeado.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/babucha-lycra-jogger-jaspeado-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/babucha-lycra-jogger-hombre/" aria-label="Ver Babucha lycra jogger hombre">
     <img src="images/thumbs/babucha_lycra_jogger_hombre_negro.webp" alt="Babucha lycra jogger hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_negro.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/babucha_lycra_jogger_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/babucha-lycra-jogger-hombre/">Babucha lycra jogger hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $16.000</span></span><span class="romix-price-range-note">Talles comunes: $16.000 · Talles 6, 7, 8: $16.800</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>1 color disponible</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/babucha_lycra_jogger_hombre_negro.webp" data-variant-main-src="images/thumbs/babucha_lycra_jogger_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/babucha_lycra_jogger_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/babucha-lycra-jogger-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/pantalon-rustico-con-cierre-en-bolsillos-hombre/" aria-label="Ver Pantalon rustico con cierre en bolsillos hombre">
     <img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_negro.webp" alt="Pantalon rustico con cierre en bolsillos hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_negro.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_azul.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/pantalon-rustico-con-cierre-en-bolsillos-hombre/">Pantalon rustico con cierre en bolsillos hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $16.500</span></span><span class="romix-price-range-note">Talles comunes: $16.500 · Talles 6, 7, 8: $17.300</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>4 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_negro.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_azul.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/pantalon_rustico_cierre_bolsillo_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/pantalon-rustico-con-cierre-en-bolsillos-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/campera-jaspeado-saplex-hombre/" aria-label="Ver Campera jaspeado saplex hombre">
     <img src="images/thumbs/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp" alt="Campera jaspeado saplex hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp" aria-label="Ver variante Gris oscuro" aria-pressed="true" aria-current="true"><img src="images/thumbs/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_azul_jaspeado.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_azul_jaspeado.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_jaspeado_saplex_hombre_azul_jaspeado.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_melange_jaspeado.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_melange_jaspeado.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_jaspeado_saplex_hombre_gris_melange_jaspeado.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/campera-jaspeado-saplex-hombre/">Campera jaspeado saplex hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $19.500</span></span><span class="romix-price-range-note">Talles comunes: $19.500 · Talles 6, 7, 8: $20.500</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>3 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp" aria-label="Ver variante Gris oscuro" aria-pressed="true" aria-current="true"><img src="images/thumbs/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_azul_jaspeado.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_azul_jaspeado.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_jaspeado_saplex_hombre_azul_jaspeado.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_melange_jaspeado.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_gris_melange_jaspeado.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_jaspeado_saplex_hombre_gris_melange_jaspeado.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/campera-jaspeado-saplex-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/campera-lycra-hombre/" aria-label="Ver Campera lycra hombre">
     <img src="images/thumbs/campera_jaspeado_saplex_hombre_negro.webp" alt="Campera lycra hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_negro.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/campera_jaspeado_saplex_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/campera-lycra-hombre/">Campera lycra hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $19.500</span></span><span class="romix-price-range-note">Talles comunes: $19.500 · Talles 6, 7, 8: $20.500</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>1 color disponible</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/campera_jaspeado_saplex_hombre_negro.webp" data-variant-main-src="images/thumbs/campera_jaspeado_saplex_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/campera_jaspeado_saplex_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/campera-lycra-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/campera-rustico-hombre/" aria-label="Ver Campera rustico hombre">
     <img src="images/thumbs/campera_rustico_hombre_negro.webp" alt="Campera rustico hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/campera_rustico_hombre_negro.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/campera_rustico_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/campera_rustico_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_rustico_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/campera_rustico_hombre_verde.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_verde.webp" aria-label="Ver variante Verde" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_rustico_hombre_verde.webp" alt="Verde" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/campera_rustico_hombre_azul_marino.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_azul_marino.webp" aria-label="Ver variante Azul marino" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_rustico_hombre_azul_marino.webp" alt="Azul marino" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/campera_rustico_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 1 variantes adicionales">+1</button></div>
+
     <a class="product-name" href="/productos/campera-rustico-hombre/">Campera rustico hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $20.500</span></span><span class="romix-price-range-note">Talles comunes: $20.500 · Talles 6, 7, 8: $21.500</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>5 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/campera_rustico_hombre_negro.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/campera_rustico_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/campera_rustico_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_rustico_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/campera_rustico_hombre_verde.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_verde.webp" aria-label="Ver variante Verde" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_rustico_hombre_verde.webp" alt="Verde" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/campera_rustico_hombre_azul_marino.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_azul_marino.webp" aria-label="Ver variante Azul marino" aria-pressed="false" aria-current="false"><img src="images/thumbs/campera_rustico_hombre_azul_marino.webp" alt="Azul marino" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/campera_rustico_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/campera_rustico_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 1 variantes adicionales">+1</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/campera-rustico-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/bermuda-rustico-hombre/" aria-label="Ver Bermuda rustico hombre">
     <img src="images/thumbs/bermuda_rustico_hombre_negro.webp" alt="Bermuda rustico hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/bermuda_rustico_hombre_negro.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/bermuda_rustico_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/bermuda_rustico_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_rustico_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/bermuda_rustico_hombre_azul.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_rustico_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/bermuda_rustico_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_rustico_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/bermuda_rustico_hombre_verde_oscuro.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_verde_oscuro.webp" aria-label="Ver variante Verde oscuro" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 1 variantes adicionales">+1</button></div>
+
     <a class="product-name" href="/productos/bermuda-rustico-hombre/">Bermuda rustico hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $9.500</span></span><span class="romix-price-range-note">Talles comunes: $9.500 · Talles 6, 7, 8: $10.300</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>5 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/bermuda_rustico_hombre_negro.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/bermuda_rustico_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/bermuda_rustico_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_rustico_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/bermuda_rustico_hombre_azul.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_rustico_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/bermuda_rustico_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_rustico_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/bermuda_rustico_hombre_verde_oscuro.webp" data-variant-main-src="images/thumbs/bermuda_rustico_hombre_verde_oscuro.webp" aria-label="Ver variante Verde oscuro" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 1 variantes adicionales">+1</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/bermuda-rustico-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/bermuda-lycra-hombre/" aria-label="Ver Bermuda lycra hombre">
     <img src="images/thumbs/bermuda_lycra_hombre_negro.webp" alt="Bermuda lycra hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/bermuda_lycra_hombre_negro.webp" data-variant-main-src="images/thumbs/bermuda_lycra_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/bermuda_lycra_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/bermuda-lycra-hombre/">Bermuda lycra hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $9.500</span></span><span class="romix-price-range-note">Talles comunes: $9.500 · Talles 6, 7, 8: $10.300</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>1 color disponible</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/bermuda_lycra_hombre_negro.webp" data-variant-main-src="images/thumbs/bermuda_lycra_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/bermuda_lycra_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/bermuda-lycra-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/bermuda-lycra-jaspeado-saplex-hombre/" aria-label="Ver Bermuda lycra jaspeado saplex hombre">
     <img src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_azul.webp" alt="Bermuda lycra jaspeado saplex hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_azul.webp" data-variant-main-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="true" aria-current="true"><img src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/bermuda_lycra_jaspeado_saplex_gris_oscuro.webp" data-variant-main-src="images/thumbs/bermuda_lycra_jaspeado_saplex_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_lycra_jaspeado_saplex_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/bermuda-lycra-jaspeado-saplex-hombre/">Bermuda lycra jaspeado saplex hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $9.500</span></span><span class="romix-price-range-note">Talles comunes: $9.500 · Talles 6, 7, 8: $10.300</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>3 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_azul.webp" data-variant-main-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="true" aria-current="true"><img src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_lycra_jaspeado_saplex_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/bermuda_lycra_jaspeado_saplex_gris_oscuro.webp" data-variant-main-src="images/thumbs/bermuda_lycra_jaspeado_saplex_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/bermuda_lycra_jaspeado_saplex_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/bermuda-lycra-jaspeado-saplex-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/remera-deportivo-dry-hombre/" aria-label="Ver Remera deportivo dry hombre">
     <img src="images/thumbs/remera_deportivo_dry_hombre_negro.webp" alt="Remera deportivo dry hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_negro.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_deportivo_dry_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_blanco.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_blanco.webp" aria-label="Ver variante Blanco" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_deportivo_dry_hombre_blanco.webp" alt="Blanco" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_azul.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_deportivo_dry_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_bordo.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_bordo.webp" aria-label="Ver variante Bordo" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_deportivo_dry_hombre_bordo.webp" alt="Bordo" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-thumb" data-variant-index="5" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_beige.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_beige.webp" aria-label="Ver variante Beige" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 2 variantes adicionales">+2</button></div>
+
     <a class="product-name" href="/productos/remera-deportivo-dry-hombre/">Remera deportivo dry hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $9.500</span></span><span class="romix-price-range-note">Talles comunes: $9.500 · Talles 6, 7, 8: $10.000</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>6 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_negro.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_deportivo_dry_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_blanco.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_blanco.webp" aria-label="Ver variante Blanco" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_deportivo_dry_hombre_blanco.webp" alt="Blanco" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_azul.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_deportivo_dry_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_bordo.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_bordo.webp" aria-label="Ver variante Bordo" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_deportivo_dry_hombre_bordo.webp" alt="Bordo" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-thumb" data-variant-index="5" data-variant-src="images/thumbs/remera_deportivo_dry_hombre_beige.webp" data-variant-main-src="images/thumbs/remera_deportivo_dry_hombre_beige.webp" aria-label="Ver variante Beige" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 2 variantes adicionales">+2</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/remera-deportivo-dry-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/remera-algodon-oversize-peinado-hombre/" aria-label="Ver Remera algodon oversize peinado hombre">
     <img src="images/thumbs/remera_algodon_peinado_hombre_azul.webp" alt="Remera algodon oversize peinado hombre" width="720" height="960" loading="lazy" decoding="async" />
-
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_algodon_peinado_hombre_azul.webp" data-variant-main-src="images/thumbs/remera_algodon_peinado_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_algodon_peinado_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_algodon_peinado_hombre_blanco.webp" data-variant-main-src="images/thumbs/remera_algodon_peinado_hombre_blanco.webp" aria-label="Ver variante Blanco" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_algodon_peinado_hombre_blanco.webp" alt="Blanco" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+
     <a class="product-name" href="/productos/remera-algodon-oversize-peinado-hombre/">Remera algodon oversize peinado hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $9.000</span></span><span class="romix-price-range-note">Talles comunes: $9.000 · Talles 6, 7, 8: $9.600</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>2 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_algodon_peinado_hombre_azul.webp" data-variant-main-src="images/thumbs/remera_algodon_peinado_hombre_azul.webp" aria-label="Ver variante Azul" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_algodon_peinado_hombre_azul.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_algodon_peinado_hombre_blanco.webp" data-variant-main-src="images/thumbs/remera_algodon_peinado_hombre_blanco.webp" aria-label="Ver variante Blanco" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_algodon_peinado_hombre_blanco.webp" alt="Blanco" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/remera-algodon-oversize-peinado-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/remera-algodon-peinado-hombre/" aria-label="Ver Remera algodon peinado hombre">
     <img src="images/thumbs/remera_peinado_hombre_negro_delivery.webp" alt="Remera algodon peinado hombre" width="720" height="960" loading="lazy" decoding="async" />
-<span class="product-tag">Nuevo</span>
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_peinado_hombre_negro_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_negro_delivery.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_peinado_hombre_negro_delivery.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_peinado_hombre_azul_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_azul_delivery.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_peinado_hombre_azul_delivery.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/remera_peinado_hombre_gris_melange_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_gris_melange_delivery.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_peinado_hombre_gris_melange_delivery.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/remera_peinado_hombre_gris_oscuro_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_gris_oscuro_delivery.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_peinado_hombre_gris_oscuro_delivery.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/remera_peinado_hombre_verde_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_verde_delivery.webp" aria-label="Ver variante Verde" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 1 variantes adicionales">+1</button></div>
+<span class="product-badge product-badge--nuevo"><span class="product-badge__icon" data-romix-icon="Sparkles" data-romix-icon-size="sm" aria-hidden="true"></span><span>Nuevo</span></span>
     <a class="product-name" href="/productos/remera-algodon-peinado-hombre/">Remera algodon peinado hombre</a>
     <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $8.500</span></span><span class="romix-price-range-note">Talles comunes: $8.500 · Talles 6, 7, 8: $9.000</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>5 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_peinado_hombre_negro_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_negro_delivery.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_peinado_hombre_negro_delivery.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_peinado_hombre_azul_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_azul_delivery.webp" aria-label="Ver variante Azul" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_peinado_hombre_azul_delivery.webp" alt="Azul" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/remera_peinado_hombre_gris_melange_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_gris_melange_delivery.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_peinado_hombre_gris_melange_delivery.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="3" data-variant-src="images/thumbs/remera_peinado_hombre_gris_oscuro_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_gris_oscuro_delivery.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_peinado_hombre_gris_oscuro_delivery.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="4" data-variant-src="images/thumbs/remera_peinado_hombre_verde_delivery.webp" data-variant-main-src="images/thumbs/remera_peinado_hombre_verde_delivery.webp" aria-label="Ver variante Verde" aria-pressed="false" aria-current="false" hidden aria-hidden="true" tabindex="-1"></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 1 variantes adicionales">+1</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/remera-algodon-peinado-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/remera-algodon-moline-hombre/" aria-label="Ver Remera algodon moline hombre">
     <img src="images/thumbs/remera_algodon_molino_hombre_gris_oscuro.webp" alt="Remera algodon moline hombre" width="720" height="960" loading="lazy" decoding="async" />
-<span class="product-tag">oferta</span>
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_algodon_molino_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/remera_algodon_molino_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_algodon_molino_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_algodon_molino_hombre_celeste.webp" data-variant-main-src="images/thumbs/remera_algodon_molino_hombre_celeste.webp" aria-label="Ver variante Celeste" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_algodon_molino_hombre_celeste.webp" alt="Celeste" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/remera_algodon_molino_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/remera_algodon_molino_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_algodon_molino_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+<span class="product-badge product-badge--oferta"><span class="product-badge__icon" data-romix-icon="Tag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Oferta</span></span>
     <a class="product-name" href="/productos/remera-algodon-moline-hombre/">Remera algodon moline hombre</a>
-    <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $4.500</span></span><span class="romix-price-range-note">Talles comunes: $4.500 · Talles 6, 7, 8: $5.000</span></div></div>
+    <div class="price-row"><div class="romix-price-display romix-price-display--sale"><span class="romix-price-original" aria-label="Precio anterior: $10.000">$10.000</span><span class="romix-price-primary"><span class="product-price romix-price-current">Desde $4.500</span><span class="discount-pill romix-discount-pill" aria-label="55 por ciento de descuento">55% OFF</span></span><span class="romix-price-range-note">Talles comunes: $4.500 · Talles 6, 7, 8: $5.000</span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>3 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/remera_algodon_molino_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/remera_algodon_molino_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="true" aria-current="true"><img src="images/thumbs/remera_algodon_molino_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/remera_algodon_molino_hombre_celeste.webp" data-variant-main-src="images/thumbs/remera_algodon_molino_hombre_celeste.webp" aria-label="Ver variante Celeste" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_algodon_molino_hombre_celeste.webp" alt="Celeste" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="2" data-variant-src="images/thumbs/remera_algodon_molino_hombre_gris_melange.webp" data-variant-main-src="images/thumbs/remera_algodon_molino_hombre_gris_melange.webp" aria-label="Ver variante Gris melange" aria-pressed="false" aria-current="false"><img src="images/thumbs/remera_algodon_molino_hombre_gris_melange.webp" alt="Gris melange" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/remera-algodon-moline-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 
 <article class="product-card romix-product-card">
   <a class="product-thumb" href="/productos/buzo-rustico-con-lycra-hombre/" aria-label="Ver Buzo rustico con lycra hombre">
     <img src="images/thumbs/buzo_rustico_lycra_hombre_negro.webp" alt="Buzo rustico con lycra hombre" width="720" height="960" loading="lazy" decoding="async" />
-<span class="product-tag">oferta</span>
   </a>
   <div class="product-body">
+<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/buzo_rustico_lycra_hombre_negro.webp" data-variant-main-src="images/thumbs/buzo_rustico_lycra_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/buzo_rustico_lycra_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/buzo_rustico_lycra_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/buzo_rustico_lycra_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/buzo_rustico_lycra_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button></div>
+<span class="product-badge product-badge--oferta"><span class="product-badge__icon" data-romix-icon="Tag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Oferta</span></span>
     <a class="product-name" href="/productos/buzo-rustico-con-lycra-hombre/">Buzo rustico con lycra hombre</a>
-    <div class="price-row"><div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">$9.300</span></span></div></div>
+    <div class="price-row"><div class="romix-price-display romix-price-display--sale"><span class="romix-price-original" aria-label="Precio anterior: $14.500">$14.500</span><span class="romix-price-primary"><span class="product-price romix-price-current">$9.300</span><span class="discount-pill romix-discount-pill" aria-label="36 por ciento de descuento">36% OFF</span></span></div></div>
 <p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>2 colores disponibles</span></p>
-<div class="product-variant-thumbs" aria-label="Variantes fotográficas"><button type="button" class="product-variant-thumb is-active" data-variant-index="0" data-variant-src="images/thumbs/buzo_rustico_lycra_hombre_negro.webp" data-variant-main-src="images/thumbs/buzo_rustico_lycra_hombre_negro.webp" aria-label="Ver variante Negro" aria-pressed="true" aria-current="true"><img src="images/thumbs/buzo_rustico_lycra_hombre_negro.webp" alt="Negro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-thumb" data-variant-index="1" data-variant-src="images/thumbs/buzo_rustico_lycra_hombre_gris_oscuro.webp" data-variant-main-src="images/thumbs/buzo_rustico_lycra_hombre_gris_oscuro.webp" aria-label="Ver variante Gris oscuro" aria-pressed="false" aria-current="false"><img src="images/thumbs/buzo_rustico_lycra_hombre_gris_oscuro.webp" alt="Gris oscuro" width="96" height="128" loading="lazy" decoding="async" /></button><button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay 0 variantes adicionales">+0</button></div>
-    <a class="catalog-cta romix-btn romix-btn--primary romix-btn--sm" href="/productos/buzo-rustico-con-lycra-hombre/"><span data-romix-icon="ShoppingBag" data-romix-icon-size="sm" aria-hidden="true"></span><span>Ver producto</span></a>
   </div>
 </article>
 </div>
@@ -512,12 +515,12 @@
 
   <script src="assets/js/romix-image-utils.js?v=23" defer></script>
   <script src="assets/js/catalog-sections.js?v=1" defer></script>
-  <script src="assets/js/cart.js?v=24" defer></script>
-  <script src="assets/js/romix-pricing.js?v=24" defer></script>
+  <script src="assets/js/cart.js?v=26" defer></script>
+  <script src="assets/js/romix-pricing.js?v=28" defer></script>
   <script src="assets/js/products-store.js?v=22" defer></script>
-  <script src="assets/js/catalog-relevance-order.js?v=19" defer></script>
-  <script src="assets/js/romix-catalog-pages.js?v=30" defer></script>
-  <script src="assets/js/romix-header.js?v=23" defer></script>
+  <script src="assets/js/catalog-relevance-order.js?v=21" defer></script>
+  <script src="assets/js/romix-catalog-pages.js?v=43" defer></script>
+  <script src="assets/js/romix-header.js?v=26" defer></script>
   <romix-toast></romix-toast>
   <script type="module" src="assets/js/ts/main.js?v=19"></script>
 </body>

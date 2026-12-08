@@ -29,11 +29,11 @@
       .replaceAll("'", "&#39;");
   }
 
-  function createArrowIcon() {
+  function createArrowIcon(iconName) {
     var arrow = document.createElement("span");
     arrow.className = "mobile-nav-arrow";
     arrow.setAttribute("aria-hidden", "true");
-    arrow.dataset.romixIcon = "ArrowRight";
+    arrow.dataset.romixIcon = iconName || "ArrowRight";
     arrow.dataset.romixIconSize = "sm";
     return arrow;
   }
@@ -280,7 +280,26 @@
         key: "ofertas",
         label: "Ofertas",
         page: ofertas,
-        utilityOnly: true
+        utilityOnly: true,
+        mobileColumns: [
+          {
+            title: "Ofertas por sección",
+            links: [
+              { label: "Mujer", href: buildHref(ofertas, { section: "mujer" }) },
+              { label: "Hombre", href: buildHref(ofertas, { section: "hombre" }) },
+              { label: "Niños", href: buildHref(ofertas, { section: "ninos" }) }
+            ]
+          },
+          {
+            title: "Categorías en oferta",
+            links: [
+              { label: "Calzas", href: buildHref(ofertas, { tipo: "calzas" }) },
+              { label: "Camperas", href: buildHref(ofertas, { tipo: "camperas" }) },
+              { label: "Pantalones", href: buildHref(ofertas, { tipo: "pantalones" }) },
+              { label: "Remeras", href: buildHref(ofertas, { tipo: "remeras" }) }
+            ]
+          }
+        ]
       }
     ];
   }
@@ -766,7 +785,9 @@
       }
       if (event.key !== "Tab" || !document.body.classList.contains("mobile-nav-open")) return;
       var focusable = Array.prototype.slice.call(nav.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'))
-        .filter(function (node) { return !node.hidden && node.getAttribute("aria-hidden") !== "true"; });
+        .filter(function (node) {
+          return !node.hidden && node.getAttribute("aria-hidden") !== "true" && node.getClientRects().length > 0;
+        });
       if (!focusable.length) return;
       var first = focusable[0];
       var last = focusable.at(-1) || first;
@@ -810,7 +831,7 @@
 
     return new Promise(function (resolve) {
       var script = document.createElement("script");
-      script.src = "assets/js/search.js?v=14";
+      script.src = "assets/js/search.js?v=15";
       script.async = false;
       script.dataset.romixSearch = "1";
       script.addEventListener("load", function () {
@@ -824,7 +845,50 @@
     });
   }
 
+  function initAnnouncementRotation() {
+    var announcement = document.querySelector(".romix-announcement");
+    if (!announcement || announcement.dataset.romixAnnouncementReady === "1") return;
+    var messages = Array.prototype.slice.call(announcement.querySelectorAll("[data-romix-announcement-message]"));
+    if (messages.length < 2) return;
+
+    announcement.dataset.romixAnnouncementReady = "1";
+    var index = 0;
+    var timer = null;
+    var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function render(nextIndex) {
+      index = (nextIndex + messages.length) % messages.length;
+      messages.forEach(function (message, messageIndex) {
+        var active = messageIndex === index;
+        message.hidden = false;
+        message.classList.toggle("is-active", active);
+        message.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      stop();
+      if (reducedMotion || document.hidden) return;
+      timer = window.setInterval(function () { render(index + 1); }, 4200);
+    }
+
+    render(0);
+    start();
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else start();
+    });
+  }
+
   function init() {
+    initAnnouncementRotation();
     var current = getCurrentPage();
     var activeKey = getCurrentNavKey(current);
     var header = document.querySelector("header.site-header.romix-shared-header");
@@ -853,7 +917,6 @@
     });
 
     ensureMobileDrawerLinks(header);
-
     bindSearchToggle(headerState);
     bindMegaMenu(header, headerState);
     bindMobileMenu(header, headerState);

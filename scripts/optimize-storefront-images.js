@@ -16,7 +16,9 @@ const BANNER_VARIANTS = [
   { source: 'banner-3-mobile.webp', outputBase: 'banner-3-mobile', widths: [480, 768] },
   { source: 'banner-ofertas.webp', outputBase: 'banner-ofertas', widths: [960, 1440, 1920] },
   { source: 'banner-ofertas-mobile.webp', outputBase: 'banner-ofertas-mobile', widths: [480, 768] },
-  { source: 'banner-lycra.webp', outputBase: 'banner-lycra', widths: [960, 1440, 1920] },
+  // The current wide lycra artwork was supplied as banner-lycra-mobile.webp;
+  // use it as the desktop source while preserving the existing mobile outputs.
+  { source: 'banner-lycra-mobile.webp', outputBase: 'banner-lycra', widths: [960, 1440, 1920] },
   { source: 'banner-lycra-mobile.webp', outputBase: 'banner-lycra-mobile', widths: [480, 768] }
 ];
 

@@ -212,14 +212,41 @@
       return root;
     }
 
-    renderInto(root, product, { ...opts, currentPrice: values[0], variant: "card" });
+    // Cards show the crossed-out reference price, current offer and badge,
+    // but keep the savings sentence for the detail view where there is more
+    // room to explain the promotion.
+    renderInto(root, product, { ...opts, currentPrice: values[0], variant: "card", showSavings: false });
     const current = root.querySelector(".romix-price-current");
-    if (current && values.length > 1) current.textContent = "Desde " + formatPrice(values[0]);
+    if (current && values.length > 1) {
+      current.textContent = formatPrice(values[0]);
+      current.classList.add("romix-price-current--range");
+      const prefix = document.createElement("span");
+      prefix.className = "romix-price-prefix";
+      prefix.textContent = "Desde";
+      current.parentElement?.insertBefore(prefix, current);
+    }
     if (values.length > 1) {
+      const groups = document.createElement("div");
+      groups.className = "romix-price-size-groups";
+      groups.setAttribute("aria-label", "Precios por talle");
+
+      const icon = document.createElement("span");
+      icon.className = "romix-price-size-groups__icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = "<svg viewBox=\"0 0 24 24\" fill=\"none\" focusable=\"false\"><path d=\"m3.5 11.5 8-8H19a2 2 0 0 1 2 2V12l-8 8-9.5-8.5Z\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><circle cx=\"16.5\" cy=\"7.5\" r=\"1.2\" fill=\"currentColor\"/></svg>";
+      groups.appendChild(icon);
+
+      const divider = document.createElement("span");
+      divider.className = "romix-price-size-groups__divider";
+      divider.setAttribute("aria-hidden", "true");
+      groups.appendChild(divider);
+
       const note = document.createElement("span");
-      note.className = "romix-price-range-note";
+      note.className = "romix-price-size-groups__text";
       note.textContent = entries.map((entry) => `${entry.label}: ${formatPrice(entry.value)}`).join(" · ");
-      root.appendChild(note);
+      groups.appendChild(note);
+
+      root.appendChild(groups);
     }
     return root;
   }
@@ -279,12 +306,13 @@
       }
       original.appendChild(document.createTextNode(formatPrice(sale.originalPrice)));
 
-      const savings = document.createElement("span");
-      savings.className = "savings-label romix-savings-label";
-      savings.textContent = "Ahorrás " + formatPrice(sale.savings);
-
       container.appendChild(original);
-      container.appendChild(savings);
+      if (opts.showSavings !== false) {
+        const savings = document.createElement("span");
+        savings.className = "savings-label romix-savings-label";
+        savings.textContent = "Ahorrás " + formatPrice(sale.savings);
+        container.appendChild(savings);
+      }
     }
 
     return sale;

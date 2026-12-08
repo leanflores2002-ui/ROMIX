@@ -117,8 +117,10 @@
       types: new Set(),
       seasons: new Set(),
       sizes: new Set(),
-      sale: new Set()
+      sale: new Set(),
+      materials: new Set()
     },
+    editorialCollection: "",
     optionLabels: {
       audiences: new Map(),
       sections: new Map(),
@@ -130,6 +132,7 @@
     },
     showAllColors: false,
     showAllSizes: false,
+    showAllCategories: false,
     priceMin: "",
     priceMax: "",
     sizeValues: [],
@@ -144,10 +147,11 @@
 
   function readDesktopFiltersHidden() {
     try {
-      return window.sessionStorage.getItem(FILTERS_SIDEBAR_STORAGE_KEY) === "1";
+      window.sessionStorage.removeItem(FILTERS_SIDEBAR_STORAGE_KEY);
     } catch (_error) {
-      return false;
+      // Continue with the sidebar visible when storage is unavailable.
     }
+    return false;
   }
 
   function persistDesktopFiltersHidden(hidden) {
@@ -254,6 +258,7 @@
       if (key === "nino") return "Niño";
     }
     if (group === "sizes") return key;
+    if (group === "materials") return "Material: " + titleCase(key);
     return titleCase(key);
   }
 
@@ -277,6 +282,13 @@
     }
     if (state.selected.sale.has("1")) {
       result.push({ group: "sale", value: "1", label: "Ofertas" });
+    }
+    if (state.editorialCollection === "elegance") {
+      result.push({
+        group: "collection",
+        value: "elegance",
+        label: "ROMIX Elegance: Nuevo, media estación, remeras válidas o camperas"
+      });
     }
     return result;
   }
@@ -616,6 +628,30 @@
     return Array.from(new Set(keys));
   }
 
+  function readInitialMaterialFilterKeys() {
+    let params = null;
+    try {
+      params = new URLSearchParams(window.location.search || "");
+    } catch (_error) {
+      return [];
+    }
+    return Array.from(new Set(params.getAll("material")
+      .flatMap((value) => String(value || "").split(","))
+      .map((value) => normalizeText(value))
+      .filter((value) => value === "lycra")));
+  }
+
+  function readInitialEditorialCollection() {
+    let params = null;
+    try {
+      params = new URLSearchParams(window.location.search || "");
+    } catch (_error) {
+      return "";
+    }
+    const key = normalizeText(params.get("collection") || "");
+    return key === "elegance" ? key : "";
+  }
+
   function readInitialSectionFilterKeys() {
     let params = null;
     try {
@@ -760,6 +796,7 @@
     const requestedCategories = readInitialCategoryFilterKeys();
     const requestedTypes = readInitialTypeFilterKeys();
     const requestedSeasons = readInitialSeasonFilterKeys();
+    const requestedMaterials = readInitialMaterialFilterKeys();
     const requestedSizes = readInitialSizeFilterKeys();
     const requestedSale = hasInitialQueryFlag("sale", "1") || normalizeText(readInitialSearchQuery()) === "oferta";
     state.priceMin = readInitialPriceValue("price_min");
@@ -770,6 +807,7 @@
     applyCategoryFilter(requestedCategories);
     applyTypeFilter(requestedTypes);
     applySeasonFilter(requestedSeasons);
+    requestedMaterials.forEach((value) => state.selected.materials.add(value));
     applySizeFilter(requestedSizes);
   }
 
@@ -1063,6 +1101,16 @@
     return badge === "oferta" || badge.includes("oferta") || (Number(product.originalPrice) > Number(product.price));
   }
 
+  function badgePresentation(value) {
+    const label = String(value || "").trim();
+    const normalized = normalizeText(label);
+    if (!label) return { label: "", icon: "" };
+    if (normalized.includes("vendido")) return { label: "Lo más vendido", icon: "Star" };
+    if (normalized.includes("nuevo") || normalized.includes("novedad")) return { label: "Nuevo", icon: "Sparkles" };
+    if (normalized.includes("oferta")) return { label: "Oferta", icon: "Tag" };
+    return { label, icon: "" };
+  }
+
   async function loadProducts() {
     if (window.romixProductsStore && typeof window.romixProductsStore.load === "function") {
       const data = await window.romixProductsStore.load();
@@ -1165,6 +1213,15 @@
     return Array.from(values).sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
   }
 
+  function appendFilterCount(label, count) {
+    if (!label || !Number.isFinite(Number(count))) return;
+    const countNode = document.createElement("span");
+    countNode.className = "filter-option-count";
+    countNode.textContent = "(" + Number(count) + ")";
+    countNode.setAttribute("aria-label", Number(count) + " productos");
+    label.appendChild(countNode);
+  }
+
   function collectCategoryOptions(list) {
     const predefinedOrder = new Map(CATEGORY_OPTIONS.map((entry, index) => [entry.key, index]));
     const predefinedLabels = new Map(CATEGORY_OPTIONS.map((entry) => [entry.key, entry.label]));
@@ -1222,8 +1279,7 @@
     const target = document.getElementById("products-summary");
     if (!target) return;
 
-    const visible = Math.min(state.visibleCount, state.view.length);
-    target.innerHTML = "Mostrando <strong>" + visible + "</strong> de <strong>" + state.view.length + "</strong> productos";
+    target.innerHTML = "<strong>" + state.view.length + "</strong> resultados";
   }
 
   function ensureLoadMoreControls() {
@@ -1324,7 +1380,11 @@
       mobileTrigger.innerHTML = triggerMarkup;
     }
 
-    if (heading.nextSibling !== mobileTrigger) {
+    const headingRow = heading.closest(".catalog-title-row");
+    const header = heading.closest(".catalog-header");
+    if (headingRow && header && headingRow.nextSibling !== mobileTrigger) {
+      header.insertBefore(mobileTrigger, headingRow.nextSibling);
+    } else if (!headingRow && heading.nextSibling !== mobileTrigger) {
       heading.parentNode.insertBefore(mobileTrigger, heading.nextSibling);
     }
   }
@@ -1337,6 +1397,7 @@
 
   function getBreadcrumbSectionLabel() {
     if (state.scope === "catalogo") {
+      if (hasInitialQueryFlag("sale", "1") || normalizeText(readInitialSearchQuery()) === "oferta") return "Ofertas";
       const sectionValue = getSingleSelectedValue("sections");
       if (sectionValue) return getOptionLabel("sections", sectionValue);
       return "Catálogo";
@@ -1357,7 +1418,9 @@
       breadcrumb.id = "catalog-breadcrumb";
       breadcrumb.className = "catalog-breadcrumb";
       breadcrumb.setAttribute("aria-label", "Breadcrumb");
-      main.insertBefore(breadcrumb, heading);
+      const slot = main.querySelector(".catalog-breadcrumb-slot");
+      if (slot) slot.appendChild(breadcrumb);
+      else main.insertBefore(breadcrumb, heading);
     }
 
     const backHref = state.scope === "catalogo" ? "index.html" : "catalogo.html";
@@ -1382,23 +1445,26 @@
       parts.push({ label: getOptionLabel("audiences", audienceValue) });
     }
 
+    const currentLabel = heading.textContent.trim();
+    if (currentLabel) parts.push({ label: currentLabel, current: true });
+
     breadcrumb.innerHTML = "";
     breadcrumb.appendChild(back);
 
     const trail = document.createElement("span");
     trail.className = "catalog-breadcrumb-trail";
     parts.forEach((part, index) => {
-      const node = part.href ? document.createElement("a") : document.createElement("span");
-      if (part.href) node.href = part.href;
-      node.textContent = part.label;
-
-      if (index < parts.length - 1) {
+      if (index > 0) {
         const sep = document.createElement("span");
         sep.className = "catalog-breadcrumb-sep";
         sep.setAttribute("aria-hidden", "true");
         sep.textContent = "/";
         trail.appendChild(sep);
       }
+      const node = part.href ? document.createElement("a") : document.createElement("span");
+      if (part.href) node.href = part.href;
+      node.textContent = part.label;
+      if (part.current) node.className = "catalog-breadcrumb-current";
       trail.appendChild(node);
     });
     breadcrumb.appendChild(trail);
@@ -1413,6 +1479,11 @@
   }
 
   function sortProductsView() {
+    if (state.sortBy === "recommended" && state.scope === "catalogo" && typeof window.catalogDefaultSort === "function") {
+      state.view = window.catalogDefaultSort(state.view);
+      return;
+    }
+
     if (state.sortBy === "recommended" && typeof window.recommendedSort === "function") {
       state.view = window.recommendedSort(state.view);
       return;
@@ -1660,14 +1731,6 @@
         console.warn("No se pudo cargar la imagen del producto", product.id, error);
       });
 
-      const badgeLabel = product.badge || product.featuredBadge;
-      if (badgeLabel) {
-        const tag = document.createElement("span");
-        tag.className = "product-tag";
-        tag.textContent = badgeLabel;
-        thumb.appendChild(tag);
-      }
-
       const body = document.createElement("div");
       body.className = "product-body";
 
@@ -1743,7 +1806,7 @@
           variantControls.push(button);
         });
 
-        if (product.colors.length > 1) {
+        if (product.colors.length > 4) {
           const more = document.createElement("button");
           more.type = "button";
           more.className = "product-variant-more variant-more";
@@ -1752,6 +1815,18 @@
           more.setAttribute("aria-expanded", "false");
           thumbs.appendChild(more);
         }
+      }
+
+      if (thumbs) body.appendChild(thumbs);
+
+      const badgeInfo = badgePresentation(product.badge || product.featuredBadge);
+      if (badgeInfo.label) {
+        const badge = document.createElement("span");
+        badge.className = "product-badge product-badge--" + normalizeText(badgeInfo.label).replace(/[^a-z0-9]+/g, "-");
+        badge.innerHTML = (badgeInfo.icon && typeof window.romixIcon === "function"
+          ? window.romixIcon(badgeInfo.icon, { size: "sm" })
+          : "") + "<span>" + badgeInfo.label + "</span>";
+        body.appendChild(badge);
       }
 
       const name = document.createElement("a");
@@ -1789,8 +1864,6 @@
         body.appendChild(colorCount);
       }
 
-      if (thumbs) body.appendChild(thumbs);
-
       const stockInfo = STOCK_META[product.stockStatus] || STOCK_META.unknown;
       if (stockInfo.label !== "Consultar disponibilidad") {
         const stock = document.createElement("p");
@@ -1798,12 +1871,6 @@
         stock.textContent = stockInfo.label;
         body.appendChild(stock);
       }
-
-      const detailsLink = document.createElement("a");
-      detailsLink.className = "catalog-cta romix-btn romix-btn--primary romix-btn--sm";
-      detailsLink.href = productDetailUrl;
-      detailsLink.innerHTML = iconMarkup("ShoppingBag", { size: "sm" }) + "<span>Ver producto</span>";
-      body.appendChild(detailsLink);
 
       card.appendChild(thumb);
       card.appendChild(body);
@@ -1846,6 +1913,9 @@
   }
 
   function matchFilters(product) {
+    if (state.editorialCollection && typeof window.matchesEditorialCollection === "function"
+      && !window.matchesEditorialCollection(product, state.editorialCollection)) return false;
+
     if (state.selected.audiences.size) {
       const selectedAudience = getSingleSelectedValue("audiences");
       const isNinosProduct = product.section === "ninos";
@@ -1877,6 +1947,9 @@
       if (!state.selected.seasons.has(product.seasonKey)) return false;
     }
 
+    if (state.selected.materials.has("lycra") && typeof window.productHasLycra === "function"
+      && !window.productHasLycra(product)) return false;
+
     if (state.selected.sizes.size) {
       const sizeValues = product.sizes.map((entry) => String(entry.value));
       const hasSize = sizeValues.some((value) => state.selected.sizes.has(value));
@@ -1899,11 +1972,31 @@
     if (target) target.checked = checked;
   }
 
+  const exclusiveFilterGroups = new Set(["categories", "seasons"]);
+
+  function syncExclusiveFilterGroup(group) {
+    if (!exclusiveFilterGroups.has(group)) return;
+    const selected = state.selected[group];
+    const selectedValue = selected && selected.size ? Array.from(selected)[0] : "";
+    document.querySelectorAll(".filters-sidebar input[data-group='" + group + "']").forEach((input) => {
+      const isSelected = selectedValue !== "" && String(input.value || "") === String(selectedValue);
+      const hasSelection = selectedValue !== "";
+      input.checked = isSelected;
+      input.disabled = hasSelection && !isSelected;
+      const option = input.closest(".filter-option");
+      if (option) {
+        option.classList.toggle("is-disabled", input.disabled);
+        option.setAttribute("aria-disabled", String(input.disabled));
+      }
+    });
+  }
+
   function renderActiveFilters() {
     const bar = document.getElementById("active-filters-bar");
     const title = document.getElementById("active-filters-title");
     const list = document.getElementById("active-filters-list");
     const clear = document.getElementById("active-filters-clear");
+    const filtersTitle = document.querySelector(".filters-title");
     if (!bar || !title || !list || !clear) return;
 
     const activeFilters = getActiveFilters().sort((a, b) => {
@@ -1911,6 +2004,8 @@
     });
 
     const hasActiveFilters = activeFilters.length > 0;
+    exclusiveFilterGroups.forEach(syncExclusiveFilterGroup);
+    if (filtersTitle) filtersTitle.textContent = "Filtros";
     title.textContent = "Filtros activos (" + activeFilters.length + ")";
     clear.disabled = !hasActiveFilters;
     bar.hidden = !hasActiveFilters;
@@ -1960,7 +2055,7 @@
       "types", "type", "tipos", "tipo", "seasons", "season", "temporada", "temp",
       "sections", "section", "secciones", "seccion", "sizes", "size", "talles", "talle",
       "edad", "edades", "audiencia", "audience", "colors", "color", "colores", "sort", "order",
-      "price_min", "price_max", "sale", "stock"
+      "price_min", "price_max", "sale", "stock", "material", "collection"
     ];
     filterKeys.forEach((key) => params.delete(key));
     const mapping = {
@@ -1970,11 +2065,13 @@
       sections: state.selected.sections,
       sizes: state.selected.sizes,
       audience: state.selected.audiences,
-      colors: state.selected.colors
+      colors: state.selected.colors,
+      materials: state.selected.materials
     };
     Object.entries(mapping).forEach(([key, values]) => {
       const list = Array.from(values || []).sort(compareFilterValues);
-      if (list.length) params.set(key, list.join(","));
+      const paramName = key === "materials" ? "material" : key;
+      if (list.length) params.set(paramName, list.join(","));
     });
 
     if (state.catalogView.mode === "novedades") {
@@ -1990,6 +2087,7 @@
     if (state.priceMin !== "") params.set("price_min", state.priceMin);
     if (state.priceMax !== "") params.set("price_max", state.priceMax);
     if (state.selected.sale.has("1")) params.set("sale", "1");
+    if (state.editorialCollection) params.set("collection", state.editorialCollection);
     if (!state.selected.sale.has("1") && normalizeText(params.get("q") || "") === "oferta") params.delete("q");
     const query = params.toString();
     const nextUrl = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
@@ -2014,6 +2112,14 @@
       return;
     }
 
+    if (exclusiveFilterGroups.has(group)) {
+      state.selected[group].clear();
+      if (input.checked) state.selected[group].add(value);
+      syncExclusiveFilterGroup(group);
+      applyFilters();
+      return;
+    }
+
     if (input.checked) state.selected[group].add(value);
     else state.selected[group].delete(value);
 
@@ -2022,6 +2128,7 @@
 
   function resetFilters() {
     Object.keys(state.selected).forEach((key) => state.selected[key].clear());
+    state.editorialCollection = "";
     state.showAllSizes = false;
     state.priceMin = "";
     state.priceMax = "";
@@ -2034,6 +2141,11 @@
   }
 
   function removeActiveFilter(group, value) {
+    if (group === "collection" && String(value || "") === state.editorialCollection) {
+      state.editorialCollection = "";
+      applyFilters();
+      return;
+    }
     if (group === "price_min") {
       state.priceMin = "";
       renderPriceFilters();
@@ -2059,8 +2171,12 @@
   }
 
   function toggleExtraOptions(group, showAll) {
-    const selector = group === "colors" ? "#color-options .filter-option" : "#size-options .size-chip";
-    const limit = group === "colors" ? COLOR_LIMIT : SIZE_BASE.length;
+    const selector = group === "colors"
+      ? "#color-options .filter-option"
+      : group === "categories"
+        ? "#category-options .filter-option"
+        : "#size-options .size-chip";
+    const limit = group === "colors" ? COLOR_LIMIT : group === "categories" ? 8 : SIZE_BASE.length;
     const rows = Array.from(document.querySelectorAll(selector));
 
     rows.forEach((row, index) => {
@@ -2071,7 +2187,7 @@
       row.classList.toggle("is-hidden", !showAll);
     });
 
-    const buttonId = group === "colors" ? "color-more-btn" : "size-more-btn";
+    const buttonId = group === "colors" ? "color-more-btn" : group === "categories" ? "category-more-btn" : "size-more-btn";
     const button = document.getElementById(buttonId);
     if (!button) return;
 
@@ -2080,6 +2196,38 @@
     if (!hasMore) return;
 
     button.textContent = showAll ? "Ver menos" : "Ver más";
+  }
+
+  function wireFilterSectionToggles() {
+    document.querySelectorAll(".filters-sidebar .filters-group:not(.mobile-sort-group) > h3").forEach((heading) => {
+      if (heading.dataset.filterToggleReady === "true") return;
+      const group = heading.parentElement;
+      if (!group) return;
+
+      heading.dataset.filterToggleReady = "true";
+      heading.setAttribute("role", "button");
+      heading.setAttribute("tabindex", "0");
+
+      const setExpanded = (expanded) => {
+        if (group.classList.contains("is-disabled")) expanded = false;
+        group.classList.toggle("is-collapsed", !expanded);
+        group.dataset.filterCollapsed = expanded ? "false" : "true";
+        heading.setAttribute("aria-expanded", String(expanded));
+      };
+
+      const toggle = () => {
+        if (group.classList.contains("is-disabled")) return;
+        setExpanded(group.classList.contains("is-collapsed"));
+      };
+
+      heading.addEventListener("click", toggle);
+      heading.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        toggle();
+      });
+      setExpanded(!group.classList.contains("is-collapsed"));
+    });
   }
 
   function renderColorFilters() {
@@ -2124,11 +2272,38 @@
   function renderPriceFilters() {
     const minInput = document.getElementById("price-min");
     const maxInput = document.getElementById("price-max");
+    const rangeMin = document.getElementById("price-range-min");
+    const rangeMax = document.getElementById("price-range-max");
     const error = document.getElementById("price-filter-error");
     if (minInput) minInput.value = state.priceMin;
     if (maxInput) maxInput.value = state.priceMax;
+
+    const prices = state.products.map((product) => Number(product.price)).filter((price) => Number.isFinite(price) && price >= 0);
+    const lowerBound = prices.length ? Math.floor(Math.min(...prices) / 100) * 100 : 0;
+    const upperBound = prices.length ? Math.ceil(Math.max(...prices) / 100) * 100 : 100000;
+    const safeUpperBound = upperBound > lowerBound ? upperBound : lowerBound + 100;
+    const selectedMin = state.priceMin === "" ? lowerBound : Math.max(lowerBound, Number(state.priceMin));
+    const selectedMax = state.priceMax === "" ? safeUpperBound : Math.min(safeUpperBound, Number(state.priceMax));
+    if (rangeMin) {
+      rangeMin.min = String(lowerBound);
+      rangeMin.max = String(safeUpperBound);
+      rangeMin.step = "100";
+      rangeMin.value = String(Math.min(selectedMin, selectedMax));
+    }
+    if (rangeMax) {
+      rangeMax.min = String(lowerBound);
+      rangeMax.max = String(safeUpperBound);
+      rangeMax.step = "100";
+      rangeMax.value = String(Math.max(selectedMax, selectedMin));
+    }
     const saleInput = document.querySelector('.filters-sidebar input[data-group="sale"]');
-    if (saleInput) saleInput.checked = state.selected.sale.has("1");
+    if (saleInput) {
+      saleInput.checked = state.selected.sale.has("1");
+      const saleLabel = saleInput.closest(".filter-option");
+      if (saleLabel && !saleLabel.querySelector(".filter-option-count")) {
+        appendFilterCount(saleLabel, state.products.filter(isProductOffer).length);
+      }
+    }
     if (error) error.hidden = true;
   }
 
@@ -2140,9 +2315,9 @@
     state.optionLabels.categories.clear();
     const options = collectCategoryOptions(state.products);
 
-    options.forEach((option) => {
+    options.forEach((option, index) => {
       const label = document.createElement("label");
-      label.className = "filter-option";
+      label.className = "filter-option" + (index >= 8 && !state.showAllCategories ? " is-hidden" : "");
 
       const input = document.createElement("input");
       input.type = "checkbox";
@@ -2156,8 +2331,10 @@
 
       label.appendChild(input);
       label.appendChild(text);
+      appendFilterCount(label, option.count);
       container.appendChild(label);
     });
+    toggleExtraOptions("categories", state.showAllCategories);
   }
 
   function renderSeasonFilters() {
@@ -2168,6 +2345,7 @@
     state.optionLabels.seasons.clear();
 
     SEASON_OPTIONS.forEach((option) => {
+      const count = state.products.filter((product) => product.seasonKey === option.key).length;
       const label = document.createElement("label");
       label.className = "filter-option";
 
@@ -2183,6 +2361,7 @@
 
       label.appendChild(input);
       label.appendChild(text);
+      appendFilterCount(label, count);
       container.appendChild(label);
     });
   }
@@ -2230,6 +2409,7 @@
 
       label.appendChild(input);
       label.appendChild(text);
+      appendFilterCount(label, count);
       container.appendChild(label);
     });
   }
@@ -2240,6 +2420,7 @@
     const group = document.getElementById("size-filter-group");
     const helper = document.getElementById("size-helper");
     const sizeMoreButton = document.getElementById("size-more-btn");
+    const heading = group ? group.querySelector(":scope > h3") : null;
 
     if (state.scope === "catalogo" || state.scope === "novedades") {
       const selectedSection = Array.from(state.selected.sections)[0] || "";
@@ -2256,6 +2437,7 @@
           group.classList.add("is-disabled", "is-collapsed");
           group.setAttribute("aria-disabled", "true");
         }
+        if (heading) heading.setAttribute("aria-expanded", "false");
         if (helper) {
           helper.hidden = false;
           helper.textContent = state.scope === "novedades"
@@ -2269,6 +2451,7 @@
         group.classList.remove("is-disabled", "is-collapsed");
         group.removeAttribute("aria-disabled");
       }
+      if (heading) heading.setAttribute("aria-expanded", "true");
       if (helper) helper.hidden = true;
       if (sizeMoreButton) {
         sizeMoreButton.disabled = false;
@@ -2286,6 +2469,7 @@
         group.classList.remove("is-disabled", "is-collapsed");
         group.removeAttribute("aria-disabled");
       }
+      if (heading) heading.setAttribute("aria-expanded", "true");
       if (helper) helper.hidden = true;
       if (sizeMoreButton) {
         sizeMoreButton.disabled = false;
@@ -2308,6 +2492,20 @@
       return;
     }
 
+    const sizeSource = (state.scope === "catalogo" || state.scope === "novedades")
+      ? state.products.filter((product) => product.section === (Array.from(state.selected.sections)[0] || ""))
+      : state.products;
+    const sizeCounts = new Map();
+    sizeSource.forEach((product) => {
+      const seen = new Set();
+      (Array.isArray(product.sizes) ? product.sizes : []).forEach((entry) => {
+        const size = String(entry?.value || "").trim();
+        if (!size || seen.has(size)) return;
+        seen.add(size);
+        sizeCounts.set(size, (sizeCounts.get(size) || 0) + 1);
+      });
+    });
+
     state.sizeValues.forEach((value, index) => {
       const holder = document.createElement("div");
       holder.className = "size-chip" + (index >= SIZE_BASE.length && !state.showAllSizes ? " is-hidden" : "");
@@ -2321,7 +2519,14 @@
 
       const label = document.createElement("label");
       label.setAttribute("for", input.id);
-      label.textContent = value;
+      const text = document.createElement("span");
+      text.textContent = value;
+      const count = document.createElement("span");
+      count.className = "filter-option-count";
+      count.textContent = "(" + (sizeCounts.get(value) || 0) + ")";
+      count.setAttribute("aria-label", (sizeCounts.get(value) || 0) + " productos");
+      label.appendChild(text);
+      label.appendChild(count);
       setOptionLabel("sizes", value, value);
 
       holder.appendChild(input);
@@ -2336,10 +2541,38 @@
     document.documentElement.classList.add("romix-catalog-js");
     const config = PAGE_CONFIG[state.scope] || PAGE_CONFIG.catalogo;
     const title = document.getElementById("page-title");
-    if (title && !document.body.dataset.categoryPage) {
-      title.textContent = state.scope === "catalogo" ? "Catálogo ROMIX" : config.title;
+    const isOfferView = hasInitialQueryFlag("sale", "1") || normalizeText(readInitialSearchQuery()) === "oferta";
+    const cleanTitle = function (value) {
+      return String(value || "")
+        .replace(/\s+ROMIX\s*$/i, "")
+        .replace(/\s+(?:\(\s*\d+\s*\)|\d+)\s*$/i, "")
+        .trim();
+    };
+    const pageTitle = document.body.dataset.categoryPage
+      ? cleanTitle(title?.textContent || config.title)
+      : (state.scope === "novedades"
+        ? "Novedades"
+        : (isOfferView
+          ? "Ofertas"
+          : (state.scope === "catalogo" ? "Catálogo" : "Ropa para " + config.title.toLowerCase())));
+    if (title) title.textContent = pageTitle;
+    if (!document.body.dataset.categoryPage) document.title = "ROMIX - " + pageTitle.replace(/ ROMIX$/, "");
+
+    let intro = document.querySelector(".catalog-intro");
+    if (!intro && title) {
+      intro = document.createElement("p");
+      intro.className = "catalog-intro";
+      const header = title.closest(".catalog-header");
+      if (header) header.insertAdjacentElement("afterend", intro);
+      else title.insertAdjacentElement("afterend", intro);
     }
-    if (!document.body.dataset.categoryPage) document.title = "ROMIX - " + (state.scope === "catalogo" ? "Catálogo" : config.title);
+    if (intro && !document.body.dataset.categoryPage) {
+      intro.textContent = state.scope === "novedades"
+        ? "Descubrí las últimas prendas incorporadas al catálogo ROMIX y consultá talles, colores y disponibilidad."
+        : isOfferView
+          ? "Aprovechá las ofertas ROMIX y compará precios, talles y colores antes de coordinar tu pedido."
+          : "Explorá el catálogo ROMIX, compará talles, colores y precios, y abrí cada producto para consultar disponibilidad.";
+    }
 
     document.querySelectorAll(".catalog-nav a[data-scope]").forEach((link) => {
       const active = link.dataset.scope === state.scope;
@@ -2395,6 +2628,7 @@
   }
 
   function wireUiEvents() {
+    wireFilterSectionToggles();
     const sortControls = ensureSortControl();
     sortControls.forEach((sortSelect) => {
       if (!sortSelect || sortSelect.dataset.sortBound === "1") return;
@@ -2419,6 +2653,8 @@
     const applyPrice = document.getElementById("apply-price-filter");
     const minPriceInput = document.getElementById("price-min");
     const maxPriceInput = document.getElementById("price-max");
+    const minPriceRange = document.getElementById("price-range-min");
+    const maxPriceRange = document.getElementById("price-range-max");
     const commitPriceFilter = function () {
       const minRaw = String(minPriceInput && minPriceInput.value || "").trim();
       const maxRaw = String(maxPriceInput && maxPriceInput.value || "").trim();
@@ -2435,6 +2671,27 @@
       applyFilters();
     };
     if (applyPrice) applyPrice.addEventListener("click", commitPriceFilter);
+    const syncPriceInputsFromRange = function () {
+      if (!minPriceRange || !maxPriceRange) return;
+      let min = Number(minPriceRange.value);
+      let max = Number(maxPriceRange.value);
+      if (min > max) {
+        if (this === minPriceRange) min = max;
+        else max = min;
+      }
+      if (minPriceRange) minPriceRange.value = String(min);
+      if (maxPriceRange) maxPriceRange.value = String(max);
+      if (minPriceInput) minPriceInput.value = String(min);
+      if (maxPriceInput) maxPriceInput.value = String(max);
+    };
+    [minPriceRange, maxPriceRange].forEach((range) => {
+      if (!range) return;
+      range.addEventListener("input", syncPriceInputsFromRange);
+      range.addEventListener("change", function () {
+        syncPriceInputsFromRange.call(range);
+        commitPriceFilter();
+      });
+    });
     [minPriceInput, maxPriceInput].forEach((input) => {
       if (!input) return;
       input.addEventListener("keydown", function (event) {
@@ -2456,6 +2713,14 @@
         const removeButton = target.closest(".active-filter-chip-remove");
         if (!removeButton) return;
         removeActiveFilter(removeButton.dataset.group, removeButton.dataset.value);
+      });
+    }
+
+    const categoryMore = document.getElementById("category-more-btn");
+    if (categoryMore) {
+      categoryMore.addEventListener("click", function () {
+        state.showAllCategories = !state.showAllCategories;
+        toggleExtraOptions("categories", state.showAllCategories);
       });
     }
 
@@ -2542,6 +2807,7 @@
     state.catalogView = resolveCatalogView();
     state.scope = state.catalogView.scope;
     state.sortBy = readInitialSortKey();
+    state.editorialCollection = readInitialEditorialCollection();
     state.desktopFiltersHidden = readDesktopFiltersHidden();
 
     initPageHeader();

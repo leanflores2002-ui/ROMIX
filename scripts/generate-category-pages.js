@@ -24,6 +24,16 @@ function uniqueColorEntries(colors) {
   });
 }
 
+function badgePresentation(value) {
+  const label = String(value || '').trim();
+  const normalized = normalizeColorKey(label);
+  if (!label) return {label: '', icon: ''};
+  if (normalized.includes('vendido')) return {label: 'Lo más vendido', icon: 'Star'};
+  if (normalized.includes('nuevo') || normalized.includes('novedad')) return {label: 'Nuevo', icon: 'Sparkles'};
+  if (normalized.includes('oferta')) return {label: 'Oferta', icon: 'Tag'};
+  return {label, icon: ''};
+}
+
 function renderCategory(category, catalogHtml, products, origin) {
   const list = publicProducts(products, category.key);
   const cards = renderCards(list);
@@ -34,7 +44,7 @@ function renderCategory(category, catalogHtml, products, origin) {
     .replace(/(<meta (?:name|property)="(description|og:title|og:description|og:url|twitter:title|twitter:description)" content=")[^"]*(")/g,
       (_, before, key, after) => before + escapeHtml(key.endsWith('title') ? category.title : key === 'og:url' ? canonical : category.description) + after)
     .replace('data-catalog-scope="catalogo"', `data-catalog-scope="${category.key}" data-category-page="${category.key}"`)
-    .replace(/(<h1 id="page-title"[^>]*>)[\s\S]*?(<\/h1>)/, (_, before, after) => `${before}Ropa para ${escapeHtml(category.label.toLowerCase())} ROMIX${after}`)
+    .replace(/(<h1 id="page-title"[^>]*>)[\s\S]*?(<\/h1>)/, (_, before, after) => `${before}Ropa para ${escapeHtml(category.label.toLowerCase())}${after}`)
     .replace('<!-- ROMIX:CATEGORY:INTRO -->', () => `<p class="catalog-intro">${escapeHtml(category.intro)}</p>`)
     .replace(/<!-- ROMIX:CATALOG:STATIC:START -->[\s\S]*?<!-- ROMIX:CATALOG:STATIC:END -->|<!-- ROMIX:CATEGORY:PRODUCTS -->/, () => cards)
     .replace(/(<p id="products-summary"[^>]*>)[\s\S]*?(<\/p>)/, (_, before, after) => `${before}${list.length} productos publicados${after}`)
@@ -90,22 +100,36 @@ function renderCards(list) {
         const deferred = index >= 4;
         return `<button type="button" class="product-variant-thumb${index === 0 ? ' is-active' : ''}" data-variant-index="${index}" data-variant-src="${escapeHtml(fallback)}" data-variant-main-src="${escapeHtml(fallback)}" aria-label="Ver variante ${label}" aria-pressed="${index === 0 ? 'true' : 'false'}" aria-current="${index === 0 ? 'true' : 'false'}"${deferred ? ' hidden aria-hidden="true" tabindex="-1"' : ''}>${deferred ? '' : `<img src="${escapeHtml(fallback)}" alt="${label}" width="96" height="128" loading="lazy" decoding="async" />`}</button>`;
       }).join('') : '';
-    const more = colors.length > 1
+    const more = colors.length > 4
       ? `<button type="button" class="product-variant-more" aria-expanded="false" aria-label="Hay ${Math.max(0, colors.length - 4)} variantes adicionales">+${Math.max(0, colors.length - 4)}</button>` : '';
     const colorCount = colors.length;
     const colorCountMarkup = colorCount > 0
       ? `<p class="product-color-count"><span data-romix-icon="Palette" data-romix-icon-size="sm" aria-hidden="true"></span><span>${colorCount}${colorCount === 1 ? ' color disponible' : ' colores disponibles'}</span></p>`
       : '';
-    const badgeLabel = String(product.badge || product.featuredBadge || '').trim();
+    const badge = badgePresentation(product.badge || product.featuredBadge);
+    const originalPrice = Number(product.originalPrice);
+    const currentPrice = uniquePrices[0] || Number(product.price || 0);
+    const isOnSale = Number.isFinite(originalPrice) && originalPrice > currentPrice && currentPrice > 0;
+    const discountPercent = isOnSale ? Math.max(1, Math.round(((originalPrice - currentPrice) / originalPrice) * 100)) : 0;
+    const priceDisplay = isOnSale
+      ? `<div class="romix-price-display romix-price-display--sale">` +
+        `<span class="romix-price-original" aria-label="Precio anterior: $${originalPrice.toLocaleString('es-AR')}">$${originalPrice.toLocaleString('es-AR')}</span>` +
+        `<span class="romix-price-primary"><span class="product-price romix-price-current">${escapeHtml(price)}</span><span class="discount-pill romix-discount-pill" aria-label="${discountPercent} por ciento de descuento">${discountPercent}% OFF</span></span>` +
+        (priceNote ? `<span class="romix-price-range-note">${escapeHtml(priceNote)}</span>` : '') +
+        `</div>`
+      : `<div class="romix-price-display"><span class="romix-price-primary"><span class="product-price romix-price-current">${escapeHtml(price)}</span></span>${priceNote ? `<span class="romix-price-range-note">${escapeHtml(priceNote)}</span>` : ''}</div>`;
     const fields = {
       DETAIL: detailHref(product, productSlug(product)),
-      NAME: product.name, IMAGE: image, PRICE: price,
-      BADGE: badgeLabel ? '<span class="product-tag">' + escapeHtml(badgeLabel) + '</span>' : '',
+      NAME: product.name, IMAGE: image, PRICE_DISPLAY: priceDisplay,
+      BADGE_BODY: badge.label
+        ? '<span class="product-badge product-badge--' + normalizeColorKey(badge.label).replace(/[^a-z0-9]+/g, '-') + '">' +
+          (badge.icon ? '<span class="product-badge__icon" data-romix-icon="' + badge.icon + '" data-romix-icon-size="sm" aria-hidden="true"></span>' : '') +
+          '<span>' + escapeHtml(badge.label) + '</span></span>'
+        : '',
       VARIANTS: variants || more ? '<div class="product-variant-thumbs" aria-label="Variantes fotográficas">' + variants + more + '</div>' : '',
-      PRICE_NOTE: priceNote ? '<span class="romix-price-range-note">' + escapeHtml(priceNote) + '</span>' : '',
       COLOR_COUNT: colorCountMarkup
     };
-    return cardTemplate.replace(/%%([A-Z_]+)%%/g, (_, key) => ['BADGE', 'VARIANTS', 'PRICE_NOTE', 'COLOR_COUNT'].includes(key) ? fields[key] : escapeHtml(fields[key] || ''));
+    return cardTemplate.replace(/%%([A-Z_]+)%%/g, (_, key) => ['BADGE_BODY', 'VARIANTS', 'PRICE_DISPLAY', 'COLOR_COUNT'].includes(key) ? fields[key] : escapeHtml(fields[key] || ''));
   }).join('\n');
 }
 function renderCatalog(html) {

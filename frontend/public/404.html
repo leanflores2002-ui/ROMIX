@@ -11,27 +11,38 @@
   <title>ROMIX - Página no encontrada</title>
   <link rel="icon" href="images/branding/romix-logo-icon.webp" type="image/webp" sizes="180x180" />
   <link rel="apple-touch-icon" href="images/branding/romix-logo-icon.webp" sizes="180x180" />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="assets/css/romix-design-system.css?v=23" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-minimal-theme.css?v=23" />
   <style>
     .not-found-page { min-height:clamp(420px,62vh,640px); display:grid; place-items:center; padding:48px 16px; background:#fff; }
     .not-found-card { width:min(100%,560px); text-align:center; display:grid; justify-items:center; gap:16px; }
     .not-found-icon { color:#F22797; font-family:var(--romix-font-heading); font-size:clamp(3rem,10vw,5rem); font-weight:900; letter-spacing:-.06em; line-height:1; }
-    .not-found-card h1 { margin:0; color:#242426; font-family:"Outfit","Manrope",sans-serif; font-size:clamp(2rem,7vw,3.5rem); line-height:1.05; letter-spacing:-.035em; }
+    .not-found-card h1 { margin:0; color:#242426; font-family:"Poppins",sans-serif; font-size:clamp(2rem,7vw,3.5rem); line-height:1.05; letter-spacing:-.035em; }
     .not-found-card p { margin:0; max-width:42ch; color:#66666b; }
     .not-found-card a { min-height:48px; display:inline-flex; align-items:center; justify-content:center; padding:0 20px; border-radius:10px; background:var(--romix-pink-readable); color:#fff; font-weight:800; text-decoration:none; }
   </style>
-  <link rel="stylesheet" href="assets/css/romix-pricing.css?v=23" />
-  <link rel="stylesheet" href="assets/css/romix-header.css?v=26" />
-  <link rel="stylesheet" href="assets/css/romix-product-card.css?v=4" />
+  <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
+  <link rel="stylesheet" href="assets/css/romix-header.css?v=33" />
+  <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
   <link rel="stylesheet" href="/assets/css/cookie-consent.css?v=2" />
   <link rel="stylesheet" href="assets/css/romix-footer.css?v=23" />
   <script defer src="/assets/js/romix-analytics.js?v=3"></script>
 </head>
 <body>
 <!-- ROMIX:SHELL:HEADER:START -->
-<div class="romix-announcement" role="note">ENV&Iacute;OS Y RETIROS COORDINADOS &middot; CONSULT&Aacute; DISPONIBILIDAD</div>
+<div class="romix-announcement" role="status" aria-live="polite">
+  <span class="romix-announcement__messages">
+    <span class="romix-announcement__message is-active" data-romix-announcement-message aria-hidden="false">
+      <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Truck" data-romix-icon-size="sm"></span></span>
+      <span>ENV&Iacute;OS Y RETIROS COORDINADOS</span>
+    </span>
+    <span class="romix-announcement__message" data-romix-announcement-message aria-hidden="true" hidden>
+      <span class="romix-announcement__icon" aria-hidden="true"><span data-romix-icon="Package" data-romix-icon-size="sm"></span></span>
+      <span>CONSULT&Aacute; DISPONIBILIDAD</span>
+    </span>
+  </span>
+</div>
 <header class="site-header romix-shared-header" data-romix-shell="header-v1">
   <div class="container header-row">
     <a class="brand site-logo-link" href="index.html" aria-label="ROMIX inicio"><picture><source srcset="images/optimized/branding/romix-logo-360.webp 360w, images/optimized/branding/romix-logo-720.webp 720w" sizes="(max-width: 900px) 156px, 184px" type="image/webp" /><img class="site-logo site-logo--header" src="images/optimized/branding/romix-logo-360.webp" alt="ROMIX" width="360" height="120" decoding="async" /></picture></a>
@@ -59,8 +70,7 @@
       <button class="icon-btn romix-icon-btn header-search-desktop" type="button" data-search-toggle="true" aria-label="Abrir buscador" aria-controls="header-search" aria-expanded="false"><span data-romix-icon="Search" data-romix-icon-size="md"></span></button>
       <button class="icon-btn romix-icon-btn header-search-mobile" type="button" data-search-toggle="true" aria-label="Abrir buscador" aria-controls="header-search" aria-expanded="false"><span data-romix-icon="Search" data-romix-icon-size="md"></span></button>
       <a class="cart-pill" href="cart.html" aria-label="Carrito de compras" aria-controls="romix-cart-drawer" aria-expanded="false">
-        <span class="cart-pill__icon" aria-hidden="true"><span data-romix-icon="ShoppingCart" data-romix-icon-size="md"></span></span>
-        <span class="cart-pill__text"><strong>Carrito</strong></span>
+        <span class="cart-pill__icon" aria-hidden="true"><span data-romix-icon="ShoppingBag" data-romix-icon-size="md"></span></span>
         <span class="icon-badge" id="cart-count" aria-hidden="true">0</span>
       </a>
       <button class="icon-btn romix-icon-btn header-utility-menu" id="toggle-utility-menu" type="button" aria-label="Abrir menú de utilidades" aria-controls="header-utility-panel" aria-expanded="false"><span data-romix-icon="Menu" data-romix-icon-size="md"></span></button>
@@ -100,9 +110,9 @@
   </div>
 </header>
 <script src="assets/js/romix-icons.js?v=19"></script>
-  <script src="assets/js/romix-product-card.js?v=4"></script>
-  <script src="assets/js/romix-pricing.js?v=24"></script>
-  <script src="assets/js/romix-cart-recommendations.js?v=3"></script>
+  <script src="assets/js/romix-product-card.js?v=5"></script>
+  <script src="assets/js/romix-pricing.js?v=28"></script>
+  <script src="assets/js/romix-cart-recommendations.js?v=5"></script>
 <!-- ROMIX:SHELL:HEADER:END -->
 
   <main class="not-found-page">
@@ -160,9 +170,9 @@
 <script defer src="/assets/js/cookie-consent.js?v=1"></script>
 <!-- ROMIX:SHELL:FOOTER:END -->
 
-  <script src="assets/js/cart.js?v=24" defer></script>
-  <script src="assets/js/romix-pricing.js?v=24" defer></script>
-  <script src="assets/js/romix-header.js?v=23" defer></script>
+  <script src="assets/js/cart.js?v=26" defer></script>
+  <script src="assets/js/romix-pricing.js?v=28" defer></script>
+  <script src="assets/js/romix-header.js?v=26" defer></script>
   <romix-toast></romix-toast>
   <script type="module" src="assets/js/ts/main.js?v=19"></script>
 </body>

@@ -26,6 +26,16 @@
   const getImageUtils = () => window.romixImageUtils || {};
   const getPricing = () => window.romixPricing || {};
 
+  function badgePresentation(value) {
+    const label = String(value || "").trim();
+    const normalized = normalize(label);
+    if (!label) return { label: "", icon: "" };
+    if (normalized.includes("vendido")) return { label: "Lo más vendido", icon: "Star" };
+    if (normalized.includes("nuevo") || normalized.includes("novedad")) return { label: "Nuevo", icon: "Sparkles" };
+    if (normalized.includes("oferta")) return { label: "Oferta", icon: "Tag" };
+    return { label, icon: "" };
+  }
+
   function normalize(value) {
     const raw = String(value == null ? "" : value).trim();
     try {
@@ -118,21 +128,47 @@
     return `$${Number(value || 0).toLocaleString("es-AR")}`;
   }
 
+  function colorSwatch(value) {
+    const name = String(value || "").trim().toLowerCase();
+    const colors = {
+      negro: "#171719", negra: "#171719", blanco: "#f7f7f7", blanca: "#f7f7f7",
+      bordo: "#7b1433", bordó: "#7b1433", rojo: "#d7193f", rosa: "#e83e8c",
+      fucsia: "#e6007e", violeta: "#7237a7", azul: "#2454a6", celeste: "#60aee8",
+      verde: "#607b43", gris: "#8c8c8c", marron: "#825b42", marrón: "#825b42",
+    };
+    return colors[name] || "#242426";
+  }
+
   function createSelect(label, className, options) {
     const labelElement = document.createElement("label");
     labelElement.className = "romix-cart-drawer-recommendation__field";
+    const isColor = /color/i.test(label);
+    labelElement.dataset.control = isColor ? "color" : "size";
     const labelText = document.createElement("span");
     labelText.className = "sr-only";
     labelText.textContent = label;
+    if (isColor) {
+      const swatch = document.createElement("span");
+      swatch.className = "romix-cart-drawer-recommendation__swatch";
+      swatch.setAttribute("aria-hidden", "true");
+      swatch.style.backgroundColor = colorSwatch(options[0]);
+      labelElement.appendChild(swatch);
+    }
     const select = document.createElement("select");
     select.className = className;
     select.setAttribute("aria-label", label);
     options.forEach((optionValue) => {
       const option = document.createElement("option");
       option.value = optionValue;
-      option.textContent = optionValue;
+      option.textContent = isColor ? optionValue : `Talle: ${optionValue}`;
       select.appendChild(option);
     });
+    if (isColor) {
+      select.addEventListener("change", () => {
+        const swatch = labelElement.querySelector(".romix-cart-drawer-recommendation__swatch");
+        if (swatch) swatch.style.backgroundColor = colorSwatch(select.value);
+      });
+    }
     labelElement.append(labelText, select);
     return { labelElement, select };
   }
@@ -199,14 +235,10 @@
     if (sizeSelect) sizeSelect.addEventListener("change", updatePreview);
     updatePreview();
 
-    const action = colors.length && sizes.length && window.romixCart && typeof window.romixCart.addToCart === "function"
-      ? document.createElement("button")
-      : document.createElement("a");
-    action.className = "romix-cart-drawer-recommendation__action romix-btn romix-btn--primary";
-    if (action.tagName === "A") {
-      action.href = href;
-      action.textContent = "Ver producto";
-    } else {
+    const canAddToCart = colors.length && sizes.length && window.romixCart && typeof window.romixCart.addToCart === "function";
+    if (canAddToCart) {
+      const action = document.createElement("button");
+      action.className = "romix-cart-drawer-recommendation__action romix-btn romix-btn--primary";
       action.type = "button";
       action.innerHTML = iconMarkup("ShoppingBag", { size: "xs" }) + "<span>Agregar al carrito</span>";
       action.addEventListener("click", (event) => {
@@ -230,8 +262,8 @@
           image: variant.mainSrc || variant.src,
         });
       });
+      content.appendChild(action);
     }
-    content.appendChild(action);
     card.append(mediaLink, content);
     return card;
   }
@@ -389,16 +421,33 @@
     thumb.className = "product-thumb";
     thumb.dataset.hoverSrc = firstColor?.hoverSrc || "";
     thumb.appendChild(createPictureImage(product, firstColor, index));
-    const badgeLabel = String(product.badge || product.featuredBadge || "").trim();
-    if (badgeLabel) {
-      const badge = document.createElement("span");
-      badge.className = "product-tag";
-      badge.textContent = badgeLabel;
-      thumb.appendChild(badge);
-    }
-
     const body = document.createElement("div");
     body.className = "product-body";
+
+    if (variants.length > 1) {
+      const thumbs = document.createElement("div");
+      thumbs.className = "product-variant-thumbs";
+      thumbs.setAttribute("aria-label", `Variantes de color de ${product.name}`);
+      variants.forEach((variant, variantIndex) => thumbs.appendChild(createVariantThumb(variant, product, variantIndex)));
+      if (variants.length > 4) {
+        const more = document.createElement("button");
+        more.type = "button";
+        more.className = "product-variant-more";
+        more.textContent = `+${variants.length - 4}`;
+        more.setAttribute("aria-expanded", "false");
+        more.setAttribute("aria-label", `Mostrar ${variants.length - 4} variantes adicionales de ${product.name}`);
+        thumbs.appendChild(more);
+      }
+      body.appendChild(thumbs);
+    }
+
+    const badgeInfo = badgePresentation(product.badge || product.featuredBadge);
+    if (badgeInfo.label) {
+      const badge = document.createElement("span");
+      badge.className = "product-badge product-badge--" + key(badgeInfo.label);
+      badge.innerHTML = (badgeInfo.icon ? iconMarkup(badgeInfo.icon, { size: "sm" }) : "") + `<span>${badgeInfo.label}</span>`;
+      body.appendChild(badge);
+    }
 
     const name = document.createElement("a");
     name.className = "product-name";
@@ -429,29 +478,6 @@
         + `<span>${colors.length}${colors.length === 1 ? " color disponible" : " colores disponibles"}</span>`;
       body.appendChild(colorCount);
     }
-
-    if (variants.length > 1) {
-      const thumbs = document.createElement("div");
-      thumbs.className = "product-variant-thumbs";
-      thumbs.setAttribute("aria-label", `Variantes de color de ${product.name}`);
-      variants.forEach((variant, variantIndex) => thumbs.appendChild(createVariantThumb(variant, product, variantIndex)));
-      if (variants.length > 4) {
-        const more = document.createElement("button");
-        more.type = "button";
-        more.className = "product-variant-more";
-        more.textContent = `+${variants.length - 4}`;
-        more.setAttribute("aria-expanded", "false");
-        more.setAttribute("aria-label", `Mostrar ${variants.length - 4} variantes adicionales de ${product.name}`);
-        thumbs.appendChild(more);
-      }
-      body.appendChild(thumbs);
-    }
-
-    const cta = document.createElement("a");
-    cta.className = "product-cta romix-btn romix-btn--primary romix-btn--sm";
-    cta.href = href;
-    cta.innerHTML = iconMarkup("ShoppingBag", { size: "sm" }) + "<span>Ver producto</span>";
-    body.appendChild(cta);
 
     card.append(thumb, body);
     return card;

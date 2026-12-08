@@ -98,6 +98,13 @@
     camperas: Object.freeze(['campera', 'camperas'])
   });
 
+  const CATALOG_SECTION_ORDER = Object.freeze({ mujer: 0, hombre: 1, ninos: 2 });
+  const CATALOG_CATEGORY_ORDER = Object.freeze({
+    mujer: Object.freeze(['calzas', 'pantalones', 'remeras', 'camperas', 'tops']),
+    hombre: Object.freeze(['pantalones', 'remeras', 'camperas']),
+    ninos: Object.freeze(['pantalones', 'remeras', 'camperas'])
+  });
+
   function normalizeText(value){
     const raw = value === null || value === undefined ? '' : String(value);
     return raw.normalize('NFD').replace(DIACRITICS_RE, '').toLowerCase().trim();
@@ -174,6 +181,102 @@
       .map(function(entry){ return entry.item; });
   }
 
+  function normalizedCatalogSection(product){
+    const section = normalizeText(product && product.section).replace(/[^a-z0-9]+/g, '');
+    if (section === 'mujeres') return 'mujer';
+    if (section === 'hombre' || section === 'varon' || section === 'varones') return 'hombre';
+    if (section === 'nino' || section === 'ninos' || section === 'nina' || section === 'ninas') return 'ninos';
+    return section;
+  }
+
+  function catalogCategoryKey(product){
+    const raw = product && (product.categoryKey || product.category || product.typeKey || product.type);
+    const key = normalizeText(raw).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (!key) return '';
+    if (key.includes('buzo')) return 'buzos';
+    if (key.includes('calza')) return 'calzas';
+    if (key.includes('campera')) return 'camperas';
+    if (key.includes('pantalon') || key.includes('babucha') || key.includes('jogger')) return 'pantalones';
+    if (key.includes('remera') || key.includes('camiseta') || key.includes('musculosa') || key.includes('sudadera')) return 'remeras';
+    if (key.includes('top')) return 'tops';
+    return key;
+  }
+
+  function catalogDefaultSort(list){
+    const source = Array.isArray(list) ? list : [];
+    return source.map(function(item, index){
+      const section = normalizedCatalogSection(item);
+      const category = catalogCategoryKey(item);
+      const categoryOrder = CATALOG_CATEGORY_ORDER[section] || [];
+      const knownCategoryRank = categoryOrder.indexOf(category);
+      return {
+        item: item,
+        index: index,
+        sectionRank: Object.prototype.hasOwnProperty.call(CATALOG_SECTION_ORDER, section)
+          ? CATALOG_SECTION_ORDER[section]
+          : Object.keys(CATALOG_SECTION_ORDER).length,
+        categoryRank: knownCategoryRank >= 0 ? knownCategoryRank : categoryOrder.length,
+        categoryFallback: knownCategoryRank >= 0 ? '' : category
+      };
+    }).sort(function(a, b){
+      if (a.sectionRank !== b.sectionRank) return a.sectionRank - b.sectionRank;
+      if (a.categoryRank !== b.categoryRank) return a.categoryRank - b.categoryRank;
+      if (a.categoryFallback !== b.categoryFallback) return a.categoryFallback.localeCompare(b.categoryFallback, 'es');
+      return a.index - b.index;
+    }).map(function(entry){ return entry.item; });
+  }
+
+  function normalizedSeason(value){
+    const season = normalizeText(value).replace(/[\s_]+/g, '-');
+    if (season.includes('media-estacion') || season === 'media') return 'media-estacion';
+    if (season.includes('verano')) return 'verano';
+    if (season.includes('invierno')) return 'invierno';
+    return season;
+  }
+
+  function productSeason(product){
+    return normalizedSeason(product && (product.seasonKey || product.season));
+  }
+
+  function productHasLycra(product){
+    if (!product) return false;
+    const values = [product.name, product.material, product.composition, product.description, product.descriptionShort];
+    const text = normalizeText(values.filter(Boolean).join(' '));
+    return /(^|[^a-z0-9])lycra([^a-z0-9]|$)/.test(text);
+  }
+
+  function isNewProduct(product){
+    return [product && product.badge, product && product.featuredBadge]
+      .some(function(value){ return normalizeText(value) === 'nuevo'; });
+  }
+
+  function isValidEditorialRemera(product){
+    const type = normalizeText(product && (product.type || product.typeKey || product.category || product.categoryKey));
+    const name = normalizeText(product && product.name);
+    const category = catalogCategoryKey(product);
+    const remeraType = /(^|\s)(remera|remeras|camiseta|camisetas)(\s|$)/.test(type);
+    return category === 'remeras' && remeraType && !type.includes('musculosa') && !name.includes('musculosa');
+  }
+
+  function isEditorialCampera(product){
+    const type = normalizeText(product && (product.type || product.typeKey || product.category || product.categoryKey));
+    return catalogCategoryKey(product) === 'camperas' && type.includes('campera');
+  }
+
+  function matchesEditorialCollection(product, collectionId){
+    if (!product || product.visible === false) return false;
+    const collection = normalizeText(collectionId);
+    const season = productSeason(product);
+    if (collection === 'active') return season === 'verano' && productHasLycra(product);
+    if (collection === 'everyday') return season === 'media-estacion';
+    if (collection === 'elegance') {
+      if (season === 'media-estacion' && catalogCategoryKey(product) === 'pantalones') return true;
+      return isNewProduct(product)
+        && (isValidEditorialRemera(product) || isEditorialCampera(product));
+    }
+    return true;
+  }
+
   function ruleMatches(text, rule){
     const includes = Array.isArray(rule.includes) ? rule.includes : [];
     const excludes = Array.isArray(rule.excludes) ? rule.excludes : [];
@@ -239,4 +342,7 @@
   target.RECOMMENDED_ORDER = RECOMMENDED_ORDER;
   target.normalizeRecommendedCategory = normalizeRecommendedCategory;
   target.recommendedSort = recommendedSort;
+  target.catalogDefaultSort = catalogDefaultSort;
+  target.matchesEditorialCollection = matchesEditorialCollection;
+  target.productHasLycra = productHasLycra;
 })();

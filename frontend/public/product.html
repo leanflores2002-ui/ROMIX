@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/size-guide-drawer.css?v=19">
-  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=45">
+  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=46">
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-header.css?v=34" />
   <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
@@ -2653,20 +2653,10 @@
           window.requestAnimationFrame(syncPagerHeight);
           window.addEventListener('resize', syncPagerHeight, { passive: true });
           mobileQuery.addEventListener?.('change', syncPagerHeight);
-          mobileQuery.addEventListener?.('change', (event) => {
+          mobileQuery.addEventListener?.('change', () => {
             const colorName = activeColor || defaultColorName;
-            if (event.matches) {
-              const selectedGallery = getGallery(product, colorName, { onlyColor: true });
-              const selectedColorKey = variantColorKey(colorName);
-              const matchesSelectedColor = selectedColorKey && selectedGallery.some(item =>
-                variantColorKey(item.colorName || item.label || '') === selectedColorKey
-              );
-              gallery = matchesSelectedColor && selectedGallery.length ? selectedGallery : allColorGallery;
-              activeGalleryIndex = matchesSelectedColor ? 0 : findGalleryIndexForColor(colorName);
-            } else {
-              gallery = allColorGallery;
-              activeGalleryIndex = findGalleryIndexForColor(colorName);
-            }
+            gallery = allColorGallery;
+            activeGalleryIndex = findGalleryIndexForColor(colorName);
             renderGalleryThumbs();
             renderMobileGalleryDots();
             if (zoomApi && typeof zoomApi.setGallery === 'function') zoomApi.setGallery(gallery);
@@ -3021,13 +3011,8 @@
         function setActiveColor(colorName, options = {}){
           const opts = options || {};
           if (mobileGalleryQuery.matches) {
-            const selectedGallery = getGallery(product, colorName, { onlyColor: true });
-            const selectedColorKey = variantColorKey(colorName);
-            const matchesSelectedColor = selectedColorKey && selectedGallery.some(item =>
-              variantColorKey(item.colorName || item.label || '') === selectedColorKey
-            );
-            gallery = matchesSelectedColor && selectedGallery.length ? selectedGallery : allColorGallery;
-            activeGalleryIndex = matchesSelectedColor ? 0 : findGalleryIndexForColor(colorName);
+            gallery = allColorGallery;
+            activeGalleryIndex = findGalleryIndexForColor(colorName);
             renderGalleryThumbs();
             renderMobileGalleryDots();
           }

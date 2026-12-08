@@ -270,6 +270,7 @@
     if (collection === 'active') return season === 'verano' && productHasLycra(product);
     if (collection === 'everyday') return season === 'media-estacion';
     if (collection === 'elegance') {
+      if (season === 'media-estacion' && catalogCategoryKey(product) === 'pantalones') return true;
       return isNewProduct(product)
         && (isValidEditorialRemera(product) || isEditorialCampera(product));
     }

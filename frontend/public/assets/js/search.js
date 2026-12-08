@@ -700,7 +700,9 @@
     input.setAttribute("placeholder", "Encontrá lo que buscás");
 
     const submit = form.querySelector('button[type="submit"]');
-    if (submit) submit.classList.add("romix-search-submit", "romix-btn", "romix-btn--primary");
+    if (submit && !submit.classList.contains("romix-search-icon")) {
+      submit.classList.add("romix-search-submit", "romix-btn", "romix-btn--primary");
+    }
 
     const panel = form.closest(".search-panel") || document.getElementById("header-search");
     let shell = form.querySelector(".romix-search-shell");
@@ -718,7 +720,7 @@
       form.appendChild(shell);
       shell.querySelector(".romix-search-input-wrap").insertBefore(input, shell.querySelector(".romix-search-clear"));
     }
-    if (submit) submit.hidden = true;
+    if (submit && !submit.classList.contains("romix-search-icon")) submit.hidden = true;
 
     SEARCH_STATE = {
       form,
@@ -837,7 +839,7 @@
       clearInterval(searchRunTimer);
       searchRunTimer = null;
     }
-    if (!q) return;
+    if (!q || document.body?.hasAttribute("data-catalog-scope")) return;
     let tries = 0;
     const max = 20;
     searchRunTimer = setInterval(() => {

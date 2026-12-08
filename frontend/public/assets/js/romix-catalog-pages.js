@@ -412,7 +412,8 @@
     }
 
     const requestedSections = readInitialSectionFilterKeys();
-    if (requestedSections.length === 1) {
+    const hasSearchQuery = Boolean(readInitialSearchQuery());
+    if (!hasSearchQuery && requestedSections.length === 1) {
       return { mode: "section", scope: requestedSections[0], sectionKeys: requestedSections };
     }
     if (requestedSections.length > 1) {
@@ -831,6 +832,7 @@
     const fields = [
       product.name, product.type, product.typeLabel, product.badge,
       product.featuredBadge, product.section, product.sectionLabel, product.categoryKey,
+      product.searchText,
       ...(Array.isArray(product.colors) ? product.colors.map((entry) => entry?.name).filter(Boolean) : [])
     ];
     const haystack = normalizeText(fields.join(" "));
@@ -1036,6 +1038,14 @@
     };
   }
 
+  function collectSearchText(value) {
+    if (value == null) return [];
+    if (Array.isArray(value)) return value.flatMap(collectSearchText);
+    if (typeof value === "string" || typeof value === "number") return [String(value)];
+    if (typeof value === "object") return Object.values(value).flatMap(collectSearchText);
+    return [];
+  }
+
   function normalizeProduct(raw) {
     const section = normalizeSection(raw?.section);
     const name = String((raw?.name) || "Producto ROMIX").trim();
@@ -1085,6 +1095,10 @@
       featuredBadge: String((raw?.featuredBadge) || "").trim(),
       seasonKey,
       featured: raw?.featured === true,
+      searchText: [
+        raw?.description, raw?.shortDescription, raw?.longDescription,
+        raw?.material, raw?.materials, raw?.fabric, raw?.composition
+      ].flatMap(collectSearchText).join(" "),
       colors,
       registeredColorCount,
       filterColorKeys,
@@ -1278,7 +1292,18 @@
   function renderSummary() {
     const target = document.getElementById("products-summary");
     if (!target) return;
-
+    const searchSummary = document.getElementById("search-results-summary");
+    if (state.scope === "catalogo" && state.searchQueryRaw) {
+      const count = state.view.length;
+      target.hidden = true;
+      if (searchSummary) {
+        searchSummary.textContent = count === 1 ? "1 producto encontrado" : count + " productos encontrados";
+        searchSummary.hidden = false;
+      }
+      return;
+    }
+    target.hidden = false;
+    if (searchSummary) searchSummary.hidden = true;
     target.innerHTML = "<strong>" + state.view.length + "</strong> resultados";
   }
 
@@ -1568,7 +1593,15 @@
       const empty = document.createElement("div");
       empty.className = "empty-state";
       if (state.searchQueryRaw) {
-        empty.textContent = "No encontramos resultados para \"" + state.searchQueryRaw + "\".";
+        const heading = document.createElement("h2");
+        heading.textContent = "No encontramos productos para \"" + state.searchQueryRaw + "\"";
+        const message = document.createElement("p");
+        message.textContent = "Probá con otra palabra o explorá nuestro catálogo completo.";
+        const link = document.createElement("a");
+        link.className = "romix-btn romix-btn--outline";
+        link.href = "catalogo.html";
+        link.textContent = "Ver catálogo completo";
+        empty.append(heading, message, link);
       } else {
         empty.textContent = "No hay productos para los filtros seleccionados.";
       }
@@ -2542,19 +2575,24 @@
     const config = PAGE_CONFIG[state.scope] || PAGE_CONFIG.catalogo;
     const title = document.getElementById("page-title");
     const isOfferView = hasInitialQueryFlag("sale", "1") || normalizeText(readInitialSearchQuery()) === "oferta";
+    const searchQuery = readInitialSearchQuery();
+    const isSearchResults = Boolean(state.scope === "catalogo" && searchQuery && normalizeText(searchQuery) !== "oferta");
+    title?.closest(".catalog-title-row")?.closest(".catalog-header")?.classList.toggle("has-search-results", isSearchResults);
     const cleanTitle = function (value) {
       return String(value || "")
         .replace(/\s+ROMIX\s*$/i, "")
         .replace(/\s+(?:\(\s*\d+\s*\)|\d+)\s*$/i, "")
         .trim();
     };
-    const pageTitle = document.body.dataset.categoryPage
-      ? cleanTitle(title?.textContent || config.title)
-      : (state.scope === "novedades"
-        ? "Novedades"
-        : (isOfferView
-          ? "Ofertas"
-          : (state.scope === "catalogo" ? "Catálogo" : "Ropa para " + config.title.toLowerCase())));
+    const pageTitle = isSearchResults
+      ? 'Resultados para "' + searchQuery + '"'
+      : document.body.dataset.categoryPage
+        ? cleanTitle(title?.textContent || config.title)
+        : (state.scope === "novedades"
+          ? "Novedades"
+          : (isOfferView
+            ? "Ofertas"
+            : (state.scope === "catalogo" ? "Catálogo" : "Ropa para " + config.title.toLowerCase())));
     if (title) title.textContent = pageTitle;
     if (!document.body.dataset.categoryPage) document.title = "ROMIX - " + pageTitle.replace(/ ROMIX$/, "");
 
@@ -2567,6 +2605,7 @@
       else title.insertAdjacentElement("afterend", intro);
     }
     if (intro && !document.body.dataset.categoryPage) {
+      intro.hidden = isSearchResults;
       intro.textContent = state.scope === "novedades"
         ? "Descubrí las últimas prendas incorporadas al catálogo ROMIX y consultá talles, colores y disponibilidad."
         : isOfferView

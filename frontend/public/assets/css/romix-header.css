@@ -3236,8 +3236,14 @@ header.romix-shared-header .global-search.romix-search-form {
   height: 20px;
   color: #59535a;
   transform: translateY(-50%);
-  pointer-events: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  line-height: 0;
+  cursor: pointer;
 }
+.romix-search-icon:focus-visible { border-radius: 4px; outline: 2px solid #f22797; outline-offset: 3px; }
 
 .romix-search-icon::before {
   content: "";

@@ -120,6 +120,55 @@ async function main() {
   assert(novedadesWindow.location.search.includes('sections=hombre'), 'El público seleccionado debe conservarse en la URL');
   novedadesWindow.close();
 
+  const searchFixtures = [
+    { id: 'search-calza', name: 'Calza térmica mujer', section: 'mujer', type: 'calzas', description: 'Tejido algodón suave', material: 'modal', price: 12000, image: 'images/logo-romix.png', colors: [{ name: 'Negro', hex: '#000000' }], sizes: ['2'], visible: true },
+    { id: 'search-pantalon-mujer', name: 'Pantalón recto Mujer', section: 'mujer', type: 'pantalones', description: 'Lino natural', material: 'Lino', price: 18000, image: 'images/logo-romix.png', colors: [{ name: 'Arena', hex: '#c9b79f' }], sizes: ['2'], visible: true },
+    { id: 'search-pantalon-hombre', name: 'Pantalón deportivo Hombre', section: 'hombre', type: 'pantalones', description: 'Tejido flexible', material: 'poliéster', price: 14000, image: 'images/logo-romix.png', colors: [{ name: 'Azul', hex: '#1e4ed8' }], sizes: ['M'], visible: true },
+    { id: 'search-hidden', name: 'Pantalón oculto', section: 'mujer', type: 'pantalones', price: 10000, image: 'images/logo-romix.png', visible: false }
+  ];
+  const accentedSearch = await renderCatalog('http://localhost/catalogo.html?q=pantal%C3%B3n', searchFixtures);
+  assert(accentedSearch.document.querySelector('#page-title').textContent === 'Resultados para "pantalón"', 'La página debe mostrar el término buscado original');
+  assert(accentedSearch.document.querySelector('#search-results-summary').textContent === '2 productos encontrados', 'El conteo debe incluir solo coincidencias publicadas');
+  assert(accentedSearch.document.querySelectorAll('#product-grid .product-card').length === 2, 'La búsqueda con tilde debe encontrar coincidencias de todas las secciones');
+  assert(accentedSearch.document.title === 'ROMIX - Resultados para "pantalón"', 'El título del documento debe reflejar la búsqueda activa');
+  accentedSearch.close();
+
+  const uppercaseSearch = await renderCatalog('http://localhost/catalogo.html?q=CALZA', searchFixtures);
+  assert(uppercaseSearch.document.querySelectorAll('#product-grid .product-card').length === 1, 'La búsqueda no debe distinguir mayúsculas ni minúsculas');
+  uppercaseSearch.close();
+
+  const scopedSearch = await renderCatalog('http://localhost/catalogo.html?q=pantalon&sections=mujer', searchFixtures);
+  assert(scopedSearch.document.querySelectorAll('#product-grid .product-card').length === 1, 'La sección seleccionada debe combinarse con la búsqueda');
+  assert(scopedSearch.document.querySelector('#search-results-summary').textContent === '1 producto encontrado', 'El conteo filtrado debe usar singular');
+  assert(scopedSearch.location.search.includes('q=pantalon'), 'El filtro debe conservar la búsqueda compartible en la URL');
+  scopedSearch.close();
+
+  const sortedSearch = await renderCatalog('http://localhost/catalogo.html?q=pantalon&sort=price-asc', searchFixtures);
+  const sortedNames = () => Array.from(sortedSearch.document.querySelectorAll('#product-grid .product-name')).map((element) => element.textContent.trim());
+  assert(JSON.stringify(sortedNames()) === JSON.stringify(['Pantalón deportivo Hombre', 'Pantalón recto Mujer']), 'El orden por precio debe aplicarse solo a las coincidencias');
+  const sortControl = sortedSearch.document.getElementById('products-sort');
+  sortControl.value = 'price-desc';
+  sortControl.dispatchEvent(new sortedSearch.Event('change', { bubbles: true }));
+  await new Promise((resolve) => sortedSearch.setTimeout(resolve, 10));
+  assert(JSON.stringify(sortedNames()) === JSON.stringify(['Pantalón recto Mujer', 'Pantalón deportivo Hombre']), 'Cambiar el orden debe conservar el conjunto buscado');
+  assert(sortedSearch.location.search.includes('q=pantalon'), 'Cambiar el orden debe conservar el término en la URL');
+  sortedSearch.close();
+
+  const materialSearch = await renderCatalog('http://localhost/catalogo.html?q=modal', searchFixtures);
+  assert(materialSearch.document.querySelectorAll('#product-grid .product-card').length === 1, 'La búsqueda debe incluir materiales y descripciones disponibles');
+  materialSearch.close();
+
+  const multipleWordsSearch = await renderCatalog('http://localhost/catalogo.html?q=pantalon%20hombre', searchFixtures);
+  assert(multipleWordsSearch.document.querySelectorAll('#product-grid .product-card').length === 1, 'La búsqueda por varias palabras debe exigir coincidencia de todos los términos');
+  multipleWordsSearch.close();
+
+  const noResultsSearch = await renderCatalog('http://localhost/catalogo.html?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E', searchFixtures);
+  assert(noResultsSearch.document.querySelector('#search-results-summary').textContent === '0 productos encontrados', 'El estado vacío debe informar cero productos');
+  assert(noResultsSearch.document.querySelector('#product-grid .empty-state h2').textContent.includes('<script>'), 'El término de búsqueda se debe mostrar como texto seguro');
+  assert(noResultsSearch.document.querySelector('#product-grid .empty-state a').getAttribute('href') === 'catalogo.html', 'El estado vacío debe enlazar el catálogo completo');
+  assert(!noResultsSearch.document.querySelector('#product-grid script'), 'El término no debe crear HTML ejecutable');
+  noResultsSearch.close();
+
   window.close();
   console.log('catalogFilterTests: passed');
 }

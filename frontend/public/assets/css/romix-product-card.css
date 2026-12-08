@@ -1931,9 +1931,10 @@
   }
 }
 
-/* Catalog-only mobile cleanup: remove card color thumbnails and their layout space. */
+/* Catalog and home product cards hide color thumbnails on mobile. */
 @media (max-width: 640px) {
-  #product-grid .romix-product-card .product-variant-thumbs {
+  #product-grid .romix-product-card .product-variant-thumbs,
+  .home .products-row .romix-product-card .product-variant-thumbs {
     display: none !important;
   }
 }

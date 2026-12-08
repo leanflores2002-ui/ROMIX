@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/size-guide-drawer.css?v=19">
-  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=44">
+  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=45">
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-header.css?v=33" />
   <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
@@ -1415,6 +1415,7 @@
         let lockedScrollY = 0;
         let bodyLockSnapshot = null;
         let inertedSiblings = [];
+        let suppressMainImageClick = false;
 
         function getFocusable(){
           const nodes = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
@@ -1560,8 +1561,9 @@
           if (isOpen) return;
           lastActive = trigger || document.activeElement || openBtn;
           const src = mainImage.currentSrc || mainImage.src;
+          const preferredIndex = currentIndex;
           const idx = items.findIndex(item => item.src === src);
-          currentIndex = idx >= 0 ? idx : 0;
+          currentIndex = idx >= 0 ? idx : Math.max(0, Math.min(preferredIndex, total - 1));
           syncImage();
           lockBackground();
           modal.classList.add('is-open');
@@ -1591,10 +1593,10 @@
           }
         }
 
-        function setGallery(nextGallery){
+        function setGallery(nextGallery, selectedIndex = 0){
           items = normalizeZoomItems(nextGallery);
           total = items.length || 1;
-          currentIndex = 0;
+          currentIndex = Math.max(0, Math.min(Number(selectedIndex) || 0, total - 1));
           prevBtn.style.display = total > 1 ? 'block' : 'none';
           nextBtn.style.display = total > 1 ? 'block' : 'none';
           counterEl.textContent = '1 / ' + total;
@@ -1614,7 +1616,15 @@
           evt.stopPropagation();
           open(openBtn);
         });
-        mainImage.addEventListener('click', () => open(mainImage));
+        mainImage.addEventListener('click', (evt) => {
+          if (suppressMainImageClick) {
+            suppressMainImageClick = false;
+            evt.preventDefault();
+            evt.stopImmediatePropagation();
+            return;
+          }
+          open(mainImage);
+        });
         mainImage.addEventListener('keydown', (evt) => {
           if (evt.key === 'Enter' || evt.key === ' ') {
             evt.preventDefault();
@@ -1782,7 +1792,12 @@
         window.addEventListener('resize', resetForViewportChange);
         if (window.visualViewport) window.visualViewport.addEventListener('resize', resetForViewportChange);
 
-        return { setGallery, reset, close };
+        function suppressNextImageClick(){
+          suppressMainImageClick = true;
+          window.setTimeout(() => { suppressMainImageClick = false; }, 700);
+        }
+
+        return { setGallery, reset, close, suppressNextImageClick };
       }
 
       function hasProductValue(value){
@@ -2150,6 +2165,8 @@
         const galleryPagerNext = detail.querySelector('#gallery-pager-next');
         const mobileGalleryDots = detail.querySelector('#mobile-gallery-dots');
         let activeGalleryIndex = 0;
+        const allColorGallery = gallery;
+        const mobileGalleryQuery = window.matchMedia('(max-width: 640px)');
         let colorPickerApi = null;
         const zoomApi = setupZoomModal(detail, gallery);
         setupProductShareModal(detail);
@@ -2219,7 +2236,7 @@
         let activeColor = defaultColorName;
         let activeSize = '';
 
-        function setActiveThumb(targetIndex) {
+        function setActiveThumb(targetIndex, options = {}) {
           activeGalleryIndex = targetIndex;
           if (!thumbContainer) return;
           const thumbs = Array.from(thumbContainer.querySelectorAll('[data-index]'));
@@ -2229,7 +2246,7 @@
             el.setAttribute('aria-selected', isActive ? 'true' : 'false');
           });
           const target = thumbs[targetIndex];
-          if (target) {
+          if (target && !options.skipThumbScroll) {
             target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
           }
           if (mobileGalleryDots) {
@@ -2238,6 +2255,11 @@
               dot.classList.toggle('is-active', active);
               dot.setAttribute('aria-selected', active ? 'true' : 'false');
             });
+          const activeDot = mobileGalleryDots.querySelector('.mobile-gallery-dot.is-active');
+          if (activeDot && mobileGalleryDots.scrollWidth > mobileGalleryDots.clientWidth + 1) {
+            const left = activeDot.offsetLeft - (mobileGalleryDots.clientWidth - activeDot.offsetWidth) / 2;
+            mobileGalleryDots.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+          }
           }
           if (galleryPagerPrev && galleryPagerNext) {
             galleryPagerPrev.disabled = targetIndex <= 0;
@@ -2334,6 +2356,12 @@
           if (alt != null) mainImage.alt = alt;
         }
 
+        function renderGalleryThumbs(){
+          if (!thumbContainer) return;
+          thumbContainer.innerHTML = gallery.map((image, index) => `<img src="${image.thumbSrc || image.src}" alt="${image.label || product.name}" data-index="${index}" data-color="${image.label || ''}" data-color-key="${image.colorKey || ''}" data-full="${image.src}" width="${thumbImageSize.width}" height="${thumbImageSize.height}" sizes="${THUMB_IMAGE_SIZES}" ${index === activeGalleryIndex ? 'class="active"' : ''} role="option" tabindex="0" aria-label="Ver imagen ${index + 1} de ${gallery.length}" aria-selected="${index === activeGalleryIndex ? 'true' : 'false'}" loading="lazy" decoding="async"/>`).join('');
+          bindGalleryThumbs();
+        }
+
         function bindGalleryThumbs() {
           if (!thumbContainer) return;
           const thumbs = Array.from(thumbContainer.querySelectorAll('[data-index]'));
@@ -2411,7 +2439,7 @@
           currentSelectedSize = '';
           clearSizeError();
 
-          setActiveThumb(targetIndex);
+          setActiveThumb(targetIndex, options);
           syncSwatchesForVariant(item, options);
           if (selectedColorNameEl && !options.skipLabelUpdate) {
             selectedColorNameEl.textContent = displayName || colorName || '';
@@ -2424,19 +2452,34 @@
             variantSources,
             displayName ? `${product.name || 'Producto'} - ${displayName}` : (product.name || 'Producto')
           );
+          if (zoomApi && typeof zoomApi.setGallery === 'function') zoomApi.setGallery(gallery, targetIndex);
           renderSizesForColor(colorName);
           updateSizesStateForColor(product, colorName);
           updatePriceForSize(product, '');
           window.requestAnimationFrame(updateThumbNav);
         }
 
-        function setupMobileGallery() {
-          if (!mobileGalleryDots || gallery.length < 2) {
+        function renderMobileGalleryDots(){
+          if (!mobileGalleryDots) return;
+          if (gallery.length < 2) {
+            mobileGalleryDots.innerHTML = '';
+            mobileGalleryDots.hidden = true;
             if (galleryPager) galleryPager.hidden = true;
             return;
           }
+          if (galleryPager) galleryPager.hidden = false;
+          mobileGalleryDots.hidden = false;
+          mobileGalleryDots.innerHTML = gallery.map((item, index) => `
+            <button type="button" class="mobile-gallery-dot${index === activeGalleryIndex ? ' is-active' : ''}" data-gallery-index="${index}" role="tab" aria-selected="${index === activeGalleryIndex ? 'true' : 'false'}" aria-label="Ver imagen ${index + 1} de ${gallery.length}"></button>
+          `).join('');
+          mobileGalleryDots.querySelectorAll('button').forEach((dot) => {
+            dot.addEventListener('click', () => selectVariant(Number(dot.dataset.galleryIndex) || 0, { skipThumbScroll: true }));
+          });
+        }
+
+        function setupMobileGallery() {
           const mainImageFrame = detail.querySelector('.main-image');
-          const mobileQuery = window.matchMedia('(max-width: 640px)');
+          const mobileQuery = mobileGalleryQuery;
           const syncPagerHeight = () => {
             if (!galleryPager || !mainImageFrame) return;
             if (mobileQuery.matches) {
@@ -2445,37 +2488,60 @@
               galleryPager.style.removeProperty('height');
             }
           };
-          if (galleryPager) galleryPager.hidden = false;
-          mobileGalleryDots.hidden = false;
-          mobileGalleryDots.innerHTML = gallery.map((item, index) => `
-            <button type="button" class="mobile-gallery-dot${index === 0 ? ' is-active' : ''}" data-gallery-index="${index}" role="tab" aria-selected="${index === 0 ? 'true' : 'false'}" aria-label="Ver imagen ${index + 1} de ${gallery.length}"></button>
-          `).join('');
-          mobileGalleryDots.querySelectorAll('button').forEach((dot) => {
-            dot.addEventListener('click', () => selectVariant(Number(dot.dataset.galleryIndex) || 0));
-          });
-          galleryPagerPrev?.addEventListener('click', () => selectVariant(activeGalleryIndex - 1));
-          galleryPagerNext?.addEventListener('click', () => selectVariant(activeGalleryIndex + 1));
+          renderMobileGalleryDots();
+          galleryPagerPrev?.addEventListener('click', () => selectVariant(activeGalleryIndex - 1, { skipThumbScroll: true }));
+          galleryPagerNext?.addEventListener('click', () => selectVariant(activeGalleryIndex + 1, { skipThumbScroll: true }));
           setActiveThumb(activeGalleryIndex);
 
-          let touchStartX = null;
-          mainImage?.addEventListener('touchstart', (event) => {
-            touchStartX = event.touches?.[0]?.clientX ?? null;
+          let touchStart = null;
+          mainImageFrame?.addEventListener('touchstart', (event) => {
+            if (!mobileQuery.matches || event.touches?.length !== 1 || event.target?.closest?.('#zoom-open')) {
+              touchStart = null;
+              return;
+            }
+            const touch = event.touches[0];
+            touchStart = { x: touch.clientX, y: touch.clientY, id: touch.identifier };
           }, { passive: true });
-          mainImage?.addEventListener('touchend', (event) => {
-            if (touchStartX == null) return;
-            const endX = event.changedTouches?.[0]?.clientX ?? touchStartX;
-            const delta = endX - touchStartX;
-            touchStartX = null;
-            if (Math.abs(delta) < 42) return;
-            const currentIndex = gallery.findIndex((item) => item.src === mainImage.src || item.webpSrc === mainImage.currentSrc);
-            const nextIndex = Math.max(0, Math.min(gallery.length - 1, (currentIndex < 0 ? 0 : currentIndex) + (delta < 0 ? 1 : -1)));
-            if (nextIndex !== currentIndex) selectVariant(nextIndex);
+          mainImageFrame?.addEventListener('touchend', (event) => {
+            if (!mobileQuery.matches || !touchStart || !event.changedTouches?.length) {
+              touchStart = null;
+              return;
+            }
+            const touch = Array.from(event.changedTouches).find(item => item.identifier === touchStart.id) || event.changedTouches[0];
+            const deltaX = touch.clientX - touchStart.x;
+            const deltaY = touch.clientY - touchStart.y;
+            touchStart = null;
+            if (gallery.length < 2 || Math.abs(deltaX) < 42 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.2) return;
+            const direction = deltaX < 0 ? 1 : -1;
+            const nextIndex = (activeGalleryIndex + direction + gallery.length) % gallery.length;
+            if (zoomApi && typeof zoomApi.suppressNextImageClick === 'function') zoomApi.suppressNextImageClick();
+            selectVariant(nextIndex, { skipThumbScroll: true });
           }, { passive: true });
+          mainImageFrame?.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 
           syncPagerHeight();
           window.requestAnimationFrame(syncPagerHeight);
           window.addEventListener('resize', syncPagerHeight, { passive: true });
           mobileQuery.addEventListener?.('change', syncPagerHeight);
+          mobileQuery.addEventListener?.('change', (event) => {
+            const colorName = activeColor || defaultColorName;
+            if (event.matches) {
+              const selectedGallery = getGallery(product, colorName, { onlyColor: true });
+              const selectedColorKey = variantColorKey(colorName);
+              const matchesSelectedColor = selectedColorKey && selectedGallery.some(item =>
+                variantColorKey(item.colorName || item.label || '') === selectedColorKey
+              );
+              gallery = matchesSelectedColor && selectedGallery.length ? selectedGallery : allColorGallery;
+              activeGalleryIndex = matchesSelectedColor ? 0 : findGalleryIndexForColor(colorName);
+            } else {
+              gallery = allColorGallery;
+              activeGalleryIndex = findGalleryIndexForColor(colorName);
+            }
+            renderGalleryThumbs();
+            renderMobileGalleryDots();
+            if (zoomApi && typeof zoomApi.setGallery === 'function') zoomApi.setGallery(gallery);
+            selectVariant(activeGalleryIndex, { colorName, skipPickerSync: true, skipThumbScroll: true });
+          });
           if (mainImageFrame && typeof ResizeObserver === 'function') {
             new ResizeObserver(syncPagerHeight).observe(mainImageFrame);
           }
@@ -2824,11 +2890,23 @@
 
         function setActiveColor(colorName, options = {}){
           const opts = options || {};
+          if (mobileGalleryQuery.matches) {
+            const selectedGallery = getGallery(product, colorName, { onlyColor: true });
+            const selectedColorKey = variantColorKey(colorName);
+            const matchesSelectedColor = selectedColorKey && selectedGallery.some(item =>
+              variantColorKey(item.colorName || item.label || '') === selectedColorKey
+            );
+            gallery = matchesSelectedColor && selectedGallery.length ? selectedGallery : allColorGallery;
+            activeGalleryIndex = matchesSelectedColor ? 0 : findGalleryIndexForColor(colorName);
+            renderGalleryThumbs();
+            renderMobileGalleryDots();
+          }
           if (zoomApi && typeof zoomApi.setGallery === 'function') zoomApi.setGallery(gallery);
           selectVariant(findGalleryIndexForColor(colorName), {
             colorName,
             skipPickerSync: !!opts.skipPickerSync,
-            skipLabelUpdate: !!opts.skipLabelUpdate
+            skipLabelUpdate: !!opts.skipLabelUpdate,
+            skipThumbScroll: true
           });
         }
 

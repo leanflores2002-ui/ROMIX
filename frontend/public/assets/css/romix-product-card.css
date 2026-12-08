@@ -1930,3 +1930,10 @@
     margin-top: 10px;
   }
 }
+
+/* Catalog-only mobile cleanup: remove card color thumbnails and their layout space. */
+@media (max-width: 640px) {
+  #product-grid .romix-product-card .product-variant-thumbs {
+    display: none !important;
+  }
+}

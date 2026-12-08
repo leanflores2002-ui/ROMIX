@@ -5486,48 +5486,33 @@ header.romix-shared-header .global-search.romix-search-form {
   min-width: 0;
 }
 
-.romix-search-icon {
+#global-search-form .romix-search-icon {
   position: absolute;
   top: 50%;
   left: 17px;
   z-index: 1;
+  display: grid;
+  place-items: center;
   width: 20px;
+  min-width: 20px;
   height: 20px;
-  color: #59535a;
-  transform: translateY(-50%);
+  min-height: 20px;
+  margin: 0;
   padding: 0;
   border: 0;
+  border-radius: 50%;
+  color: #343036;
   background: transparent;
-  appearance: none;
+  box-shadow: none;
+  font-size: 0;
   line-height: 0;
+  transform: translateY(-50%);
+  appearance: none;
   cursor: pointer;
 }
-.romix-search-icon:focus-visible { border-radius: 4px; outline: 2px solid #f22797; outline-offset: 3px; }
-
-.romix-search-icon::before {
-  content: "";
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 12px;
-  height: 12px;
-  border: 1.8px solid currentColor;
-  border-radius: 50%;
-}
-
-.romix-search-icon::after {
-  content: "";
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  width: 7px;
-  height: 1.8px;
-  border-radius: 999px;
-  background: currentColor;
-  transform: rotate(45deg);
-  transform-origin: left center;
-}
-
+.romix-search-icon:focus-visible { outline: 2px solid #f22797; outline-offset: 3px; }
+.romix-search-icon > span { display: grid; width: 20px; height: 20px; place-items: center; }
+.romix-search-icon svg { display: block; width: 20px; height: 20px; stroke-width: 2; }
 .site-header .global-search.romix-search-form input[type="search"],
 .site-header .global-search.romix-search-form input[name="q"],
 header.romix-shared-header .global-search.romix-search-form input[type="search"],
@@ -5558,8 +5543,8 @@ header.romix-shared-header .global-search.romix-search-form input[type="search"]
 .site-header .global-search.romix-search-form input[name="q"]:focus,
 header.romix-shared-header .global-search.romix-search-form input[type="search"]:focus,
 header.romix-shared-header .global-search.romix-search-form input[name="q"]:focus {
-  border-color: #f22797;
-  outline: 3px solid rgba(242, 39, 151, .13);
+  border-color: #bdb8be;
+  outline: 2px solid rgba(52, 48, 54, .08);
   outline-offset: 0;
 }
 
@@ -5616,8 +5601,8 @@ header.romix-shared-header .global-search.romix-search-form .romix-search-cancel
 
 .site-header .global-search.romix-search-form .romix-search-cancel:hover,
 header.romix-shared-header .global-search.romix-search-form .romix-search-cancel:hover {
-  color: #f22797;
-  background: #fff7fa;
+  color: #242426;
+  background: transparent;
 }
 
 .romix-search-clear:focus-visible,
@@ -6007,14 +5992,14 @@ header.romix-shared-header .global-search.romix-search-form .romix-search-result
   header.romix-shared-header .global-search.romix-search-form input[type="search"],
   header.romix-shared-header .global-search.romix-search-form input[name="q"] {
     height: 46px;
-    padding: 0 43px 0 42px;
+    padding: 0 43px 0 50px;
     border-color: #d6d1d6;
     border-radius: 999px;
     font-size: 16px;
   }
 
   .romix-search-icon {
-    left: 15px;
+    left: 17px;
   }
 
   .site-header .global-search.romix-search-form .romix-search-clear,

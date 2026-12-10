@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="assets/css/romix-design-system.css?v=24" />
   <link rel="stylesheet" href="assets/css/size-guide-drawer.css?v=19">
-  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=46">
+  <link rel="stylesheet" href="assets/css/romix-product-detail.css?v=47">
   <link rel="stylesheet" href="assets/css/romix-pricing.css?v=24" />
   <link rel="stylesheet" href="assets/css/romix-header.css?v=35" />
   <link rel="stylesheet" href="assets/css/romix-product-card.css?v=22" />
@@ -2392,8 +2392,9 @@
           }
           }
           if (galleryPagerPrev && galleryPagerNext) {
-            galleryPagerPrev.disabled = targetIndex <= 0;
-            galleryPagerNext.disabled = targetIndex >= Math.max(0, gallery.length - 1);
+            const isDesktopGallery = window.matchMedia('(min-width: 1024px)').matches;
+            galleryPagerPrev.disabled = !isDesktopGallery && targetIndex <= 0;
+            galleryPagerNext.disabled = !isDesktopGallery && targetIndex >= Math.max(0, gallery.length - 1);
           }
         }
 
@@ -2619,8 +2620,16 @@
             }
           };
           renderMobileGalleryDots();
-          galleryPagerPrev?.addEventListener('click', () => selectVariant(activeGalleryIndex - 1, { skipThumbScroll: true }));
-          galleryPagerNext?.addEventListener('click', () => selectVariant(activeGalleryIndex + 1, { skipThumbScroll: true }));
+          galleryPagerPrev?.addEventListener('click', () => {
+            if (gallery.length < 2) return;
+            const previousIndex = (activeGalleryIndex - 1 + gallery.length) % gallery.length;
+            selectVariant(previousIndex, { skipThumbScroll: true });
+          });
+          galleryPagerNext?.addEventListener('click', () => {
+            if (gallery.length < 2) return;
+            const nextIndex = (activeGalleryIndex + 1) % gallery.length;
+            selectVariant(nextIndex, { skipThumbScroll: true });
+          });
           setActiveThumb(activeGalleryIndex);
 
           let touchStart = null;

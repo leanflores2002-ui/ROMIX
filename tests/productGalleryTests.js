@@ -24,7 +24,10 @@ assert(!productHtml.includes("addEventListener('wheel'"), 'No debe quedar wheel 
 assert(productHtml.includes('zoomApi.setGallery(gallery)'), 'El cambio de color debe mantener sincronizado el lightbox');
 assert(productCss.includes('height: clamp(560px, 64vh, 620px)'), 'Desktop debe dar más presencia a la foto principal');
 assert(productCss.includes('height: min(620px, calc(100dvh - 160px))'), 'Las miniaturas deben compartir la altura controlada de la galería');
-assert(productCss.includes('.product-detail-page .gallery-pager__button { display: none; }'), 'Las flechas no deben flotar sobre la galería');
+const desktopGalleryCss = productCss.split('/* Desktop product gallery controls. Mobile gallery styling remains unchanged. */')[1] || '';
+assert(desktopGalleryCss.includes('@media (min-width: 1024px)'), 'Los controles nuevos deben limitarse a escritorio');
+assert(/\.product-detail-page \.gallery-pager__button\s*\{\s*display: grid;/m.test(desktopGalleryCss), 'Las flechas de escritorio deben mostrarse sobre la imagen');
+assert(desktopGalleryCss.includes('.product-detail-page .gallery-pager .mobile-gallery-dots {') && desktopGalleryCss.includes('display: flex;'), 'Los indicadores deben mostrarse bajo la imagen en escritorio');
 assert(productCss.includes('.product-detail-page .product-tab-panels {') && productCss.includes('display: block;'), 'El panel de pestañas debe estar visible en escritorio');
 assert(productCss.includes('overflow-y: auto; overflow-x: hidden'), 'Las miniaturas desktop deben scrollear internamente');
 assert(productCss.includes('flex-direction: row'), 'Las miniaturas mobile deben ser horizontales');
@@ -39,7 +42,7 @@ assert(!productHtml.includes('gallery = matchesSelectedColor && selectedGallery.
 assert(productHtml.includes('if (gallery.length < 2)') && productHtml.includes('mobileGalleryDots.hidden = true;'), 'Los indicadores deben ocultarse cuando solo queda una foto navegable');
 assert(productCss.includes('bottom: 16px;') && productCss.includes('padding: 8px 12px;') && productCss.includes('gap: 7px;'), 'La cápsula de indicadores debe quedar dentro del borde inferior de la foto con el espaciado de referencia');
 assert(productCss.includes('flex: 0 0 7px;') && productCss.includes('background: rgba(255, 255, 255, .82);'), 'Los puntos móviles deben tener el diámetro y la cápsula blanca semitransparente previstos');
-assert(productHtml.includes('activeGalleryIndex - 1') && productHtml.includes('activeGalleryIndex + 1'), 'Las flechas deben cambiar la imagen activa');
+assert(productHtml.includes('(activeGalleryIndex - 1 + gallery.length) % gallery.length') && productHtml.includes('(activeGalleryIndex + 1) % gallery.length'), 'Las flechas deben navegar circularmente con el índice compartido de la galería');
 assert(productCss.includes('.gallery-pager__button') && productCss.includes('.gallery-pager .mobile-gallery-dot'), 'El paginador debe tener estilos propios responsive');
 assert(productCss.includes('position: static; width: auto; height: auto'), 'La imagen del zoom no debe ocupar el stage por absolute 100%');
 assert(productCss.includes('max-width: calc(100vw - 140px)'), 'La imagen desktop debe respetar los controles laterales');

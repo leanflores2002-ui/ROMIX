@@ -9938,3 +9938,11 @@ header.romix-shared-header .cart-pill__text { display: none; }
     margin-top: 10px;
   }
 }
+
+/* Catalog and home product cards hide color thumbnails on mobile. */
+@media (max-width: 640px) {
+  #product-grid .romix-product-card .product-variant-thumbs,
+  .home .products-row .romix-product-card .product-variant-thumbs {
+    display: none !important;
+  }
+}

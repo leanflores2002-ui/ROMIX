@@ -1109,10 +1109,19 @@
     };
   }
 
+  function getProductCardSaleInfo(product) {
+    if (!product || typeof pricing.getSaleInfo !== "function") return null;
+    const entries = typeof pricing.getCardPriceEntries === "function"
+      ? pricing.getCardPriceEntries(product)
+      : [];
+    const prices = entries.map((entry) => Number(entry.value)).filter((value) => Number.isFinite(value) && value > 0);
+    const cardPrice = prices.length ? Math.min(...prices) : Number(product.price);
+    return pricing.getSaleInfo(product, cardPrice);
+  }
+
   function isProductOffer(product) {
-    if (!product) return false;
-    const badge = normalizeText(product.badge || product.featuredBadge || "");
-    return badge === "oferta" || badge.includes("oferta") || (Number(product.originalPrice) > Number(product.price));
+    const saleInfo = getProductCardSaleInfo(product);
+    return Boolean(saleInfo && saleInfo.isOnSale);
   }
 
   function badgePresentation(value) {
@@ -1616,6 +1625,9 @@
     visibleProducts.forEach((product, index) => {
       const card = document.createElement("article");
       card.className = "product-card romix-product-card";
+      const saleInfo = getProductCardSaleInfo(product);
+      const isOnSale = Boolean(saleInfo && saleInfo.isOnSale);
+      if (isOnSale) card.classList.add("product-card--sale");
       const productDetailUrl = detailUrl(product);
       card.setAttribute("role", "link");
       card.setAttribute("tabindex", "0");
@@ -1639,6 +1651,12 @@
 
       const thumb = document.createElement("div");
       thumb.className = "product-thumb";
+      if (isOnSale) {
+        const saleBadge = document.createElement("span");
+        saleBadge.className = "product-sale-badge";
+        saleBadge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3.5 11.5 8-8H19a2 2 0 0 1 2 2V12l-8 8-9.5-8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="1.2" fill="currentColor"/></svg><span>Oferta</span>';
+        thumb.appendChild(saleBadge);
+      }
       let selectedColor = getFirstColor(product);
       thumb.dataset.hoverSrc = typeof imageUtils.getProductHoverImage === "function"
         ? imageUtils.getProductHoverImage(product, selectedColor)
@@ -1852,7 +1870,7 @@
 
       if (thumbs) body.appendChild(thumbs);
 
-      const badgeInfo = badgePresentation(product.badge || product.featuredBadge);
+      const badgeInfo = isOnSale ? { label: "", icon: "" } : badgePresentation(product.badge || product.featuredBadge);
       if (badgeInfo.label) {
         const badge = document.createElement("span");
         badge.className = "product-badge product-badge--" + normalizeText(badgeInfo.label).replace(/[^a-z0-9]+/g, "-");

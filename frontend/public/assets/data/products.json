@@ -4147,6 +4147,60 @@
   {
     "section": "mujer",
     "type": "shorts",
+    "name": "Short holgado algodon rustico con lycra dama",
+    "season": "verano",
+    "image": "images/products/short_holgado_algodon_rustico_con_lycra_negro.webp",
+    "price": 11000,
+    "priceByGroup": {
+      "common": 11000,
+      "special": 11800
+    },
+    "specialSizes": [
+      6,
+      7,
+      8
+    ],
+    "colors": [
+      {
+        "name": "Negro",
+        "hex": "#000",
+        "image": "images/products/short_holgado_algodon_rustico_con_lycra_negro.webp"
+      },
+      {
+        "name": "Gris melange",
+        "hex": "#666",
+        "image": "images/products/short_holgado_algodon_rustico_con_lycra_gris_melange.webp"
+      },
+      {
+        "name": "Violeta",
+        "hex": "#7F00FF",
+        "image": "images/products/short_holgado_algodon_rustico_con_lycra_violeta.webp"
+      },
+      {
+        "name": "Gris oscuro",
+        "hex": "#686868",
+        "image": "images/products/short_holgado_algodon_rustico_con_lycra_dama_gris_oscuro.webp"
+      },
+      {
+        "name": "Verde",
+        "hex": "#00A86B",
+        "image": "images/products/short_holgado_algodon_rustico_con_lycra_dama_verde.webp"
+      }
+    ],
+    "sizes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  {
+    "section": "mujer",
+    "type": "shorts",
     "name": "Short lycra morley",
     "season": "verano",
     "image": "images/products/short_lycra_morley_negro.webp",
@@ -4374,7 +4428,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/ciclista_algodon_lycra_gris_oscuro.webp"
       },
       {
@@ -4495,7 +4549,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/ciclista_jaspeado_saplex_gris_oscuro.webp"
       }
     ],
@@ -5054,7 +5108,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/remera_lycra_dry_dama_gris_oscuro.webp"
       },
       {
@@ -5237,7 +5291,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/remera_algodon_jaspeado_dama_gris_oscuro.webp"
       },
       {
@@ -5281,7 +5335,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/remera_algodon_jaspeado_combinado_dama_gris_oscuro.webp"
       },
       {
@@ -5411,7 +5465,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/remera_peinado_dama_gris_oscuro_delivery.webp"
       },
       {
@@ -5612,7 +5666,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/musculosa_con_tira_modal_gris_oscuro.webp"
       },
       {
@@ -6244,7 +6298,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/babucha_rustico_lycra_hombre_gris_oscuro.webp"
       }
     ],
@@ -6285,7 +6339,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/babucha_lycra_jogger_hombre_gris_oscuro_jaspeado.webp"
       }
     ],
@@ -6329,7 +6383,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/babucha_termica_jogger_hombre_gris_oscuro.webp"
       }
     ],
@@ -6447,7 +6501,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/pantalon_rustico_cierre_bolsillo_hombre_gris_oscuro.webp"
       }
     ],
@@ -6496,7 +6550,7 @@
       },
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/pantalon_algodon_frizado_cierre_bolsillos_hombre_gris_oscuro.webp"
       }
     ],
@@ -6531,7 +6585,7 @@
     "colors": [
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/campera_jaspeado_saplex_hombre_gris_oscuro_jaspeado.webp"
       },
       {
@@ -6643,7 +6697,7 @@
     "colors": [
       {
         "name": "Gris oscuro",
-        "hex": "#4B4B4B",
+        "hex": "#686868",
         "image": "images/products/campera_termica_jaspeado_saplex_hombre_gris_oscuro.webp"
       },
       {
